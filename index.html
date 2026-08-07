@@ -1,261 +1,939 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Vũ Điệp & Hải Đăng</title>
+    <link rel="stylesheet" href="./style.css?v=19.9" />
+    <link rel="stylesheet" href="./style2.css?v=19.9" />
+    <link rel="stylesheet" href="./quylam.css?v=19.9" />
+    <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
+    <script src="js.js?v=19.9"></script>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leaflet Group Select</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <style>
-        #map {
-            height: 100vh;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Newsreader:opsz,wght@6..72,500&family=Noto+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
 
-        .buttons {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            z-index: 1000;
-        }
-    </style>
-</head>
+    <meta property="og:title" content="Lễ Thành Hôn Vũ Điệp & Hải Đăng" />
+    <meta property="og:description" content="Thiệp mời dự Lễ Thành Hôn" />
+    <meta
+      property="og:image"
+      content="https://thiepcuoitienlan.id.vn/./anh/22.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thiepcuoitienlan.id.vn" />
+    <link rel="icon" href="source/favicon.png" type="image/png" />
 
-<body>
-    <div class="buttons">
-        <button id="drawRectangle">Draw Selection</button>
-        <button id="clearSelection" style="display: none;">Clear Selection</button>
+    <!-- <link rel="preload" as="audio" href="./source/music.mp3" type="audio/mpeg" /> -->
+
+    <!-- intro QuyLam -->
+    <link
+      rel="preload"
+      as="image"
+      href="./quylam/images/untitled-1_0001_layer-1-20250801095835-raafo-1.png"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./quylam/images/untitled-1_0000_layer-2-20250801095842-1l7ga-1.png"
+    />
+  </head>
+
+  <audio id="myAudio" autoplay>
+    <!-- <source src="./source/music.mp3" type="audio/mpeg"> -->
+    Trình duyệt của bạn không hỗ trợ audio.
+  </audio>
+
+  <body>
+    <div id="audioIndicator">
+      <img src="./source/volume.svg" alt="" />
     </div>
-    <div id="map"></div>
+
+    <div class="gt_container">
+      <div class="gt_des font_montserrat">Giới thiệu</div>
+      <div class="gt_des2 font_thanh_dam">Chú Rể và Cô Dâu</div>
+      <div class="gt_img">
+        <img src="./anh/4.png" alt="" />
+        <!-- <p class="caption font_thanh_dam">Hải Đăng</p> -->
+      </div>
+      <div class="gt_img">
+        <img src="./anh/5.png" alt="" />
+        <!-- <p class="caption font_thanh_dam">Vũ Điệp</p> -->
+      </div>
+    </div>
+
+        <!-- intro QuyLam (bê từ thiepcuoi/QuyLam/index-1.htm) -->
+    <div class="quylam-scope ladi-scope">
+      <div class="quylam-stage">
+        <div class="ladi-wraper">
+          <div id="SECTION1" class="ladi-section">
+            <div class="ladi-section-background"></div>
+            <div class="ladi-container">
+              <div id="IMAGE1" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE11" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="HEADLINE3" class="ladi-element">
+                <p class="ladi-headline ladi-transition">
+                  Hải Đăng &amp; Vũ Điệp
+                </p>
+              </div>
+              <div id="HEADLINE4" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Save the date</p>
+              </div>
+              <div id="IMAGE4" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="GROUP4" class="ladi-element">
+                <div class="ladi-group">
+                  <div id="IMAGE6" class="ladi-element">
+                    <div class="ladi-image">
+                      <div class="ladi-image-background"></div>
+                    </div>
+                  </div>
+                  <div id="BOX1" class="ladi-element">
+                    <div class="ladi-box ladi-transition"></div>
+                  </div>
+                </div>
+              </div>
+              <div id="IMAGE8" class="ladi-element">
+                <div class="ladi-image ladi-transition">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE12" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE5" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                  <p id="dear-text"></p>
+                </div>
+              </div>
+              <a href="#thiep" id="IMAGE9" class="ladi-element js_quylam_next">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </a>
+              <a href="#thiep" id="IMAGE10" class="ladi-element js_quylam_next">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </a>
+              <div id="HEADLINE5" class="ladi-element">
+                <p class="ladi-headline ladi-transition">30.11.2025</p>
+                <p class="ladi-headline ladi-transition quylam_am_lich">
+                  Tức ngày 11.10 năm Ất Tỵ
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- thiệp -->
+    <div class="thiep thiep--quylam" id="thiep">
+      <div class="quylam-thiep ladi-scope">
+        <div class="ladi-wraper">
+          <div id="SECTION3" class="ladi-section">
+            <div class="ladi-section-background"></div>
+            <div class="ladi-container">
+              <div id="IMAGE28" class="ladi-element">
+                <div class="ladi-image ladi-transition">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE45" class="ladi-element">
+                <div class="ladi-image ladi-transition">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE29" class="ladi-element">
+                <div class="ladi-image ladi-transition">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE27" class="ladi-element">
+                <div class="ladi-image ladi-transition">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="GROUP5" data-ql-reveal class="ladi-element">
+                <div class="ladi-group">
+                  <div id="BOX5" class="ladi-element">
+                    <div class="ladi-box ladi-transition"></div>
+                  </div>
+                  <div id="IMAGE4" class="ladi-element">
+                    <div class="ladi-image">
+                      <div class="ladi-image-background"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="GROUP23" data-ql-reveal class="ladi-element">
+                <div class="ladi-group">
+                  <div id="BOX6" class="ladi-element">
+                    <div class="ladi-box ladi-transition"></div>
+                  </div>
+                  <div id="IMAGE3" class="ladi-element">
+                    <div class="ladi-image">
+                      <div class="ladi-image-background"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="HEADLINE48" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">
+                  Trân trọng kính mời bạn
+                </p>
+                <p
+                  class="ladi-headline ladi-transition"
+                  style="white-space: nowrap; font-size: 16px"
+                >
+                  Tới dự bữa cơm thân mật <br />Chung vui cùng gia đình chúng
+                  mình
+                </p>
+              </div>
+              <div id="HEADLINE49" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">Hải Đăng</p>
+              </div>
+              <div id="HEADLINE50" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">Vũ Điệp</p>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/Y6dAN9TDE3wUh5Sz8?g_st=ic"
+                target="_blank"
+                id="GROUP10"
+                data-ql-reveal
+                class="ladi-element"
+              >
+                <div class="ladi-group">
+                  <div id="HEADLINE60" class="ladi-element">
+                    <p class="ladi-headline ladi-transition">Chỉ đường<br /></p>
+                  </div>
+                  <div id="IMAGE6" class="ladi-element">
+                    <div class="ladi-image">
+                      <div class="ladi-image-background"></div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <div id="HEADLINE108" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">Tại Gia<br /></p>
+              </div>
+              <div id="HEADLINE109" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline">
+                  Địa chỉ: Thôn Cốc Hạ, Xã Quảng Bị, Thành Phố Hà Nội
+                </p>
+              </div>
+              <div
+                id="HEADLINE109"
+                data-ql-reveal
+                class="ladi-element"
+                style="top: 1020px"
+              >
+                <p
+                  class="ladi-headline"
+                  style="font-size: 18px; text-align: center"
+                >
+                  Rất hân hạnh được đón tiếp!<br />
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    align-items: center;
+                    font-family: &quot;Alex Brush&quot;, cursive;
+                    text-align: center;
+                    color: rgb(131, 4, 13);
+                    margin-top: 20px;
+                  "
+                >
+                  <p
+                    class="ladi-headline"
+                    style="font-size: 26px; text-align: center"
+                  >
+                    Lễ Thành Hôn
+                  </p>
+                  <p
+                    class="ladi-headline"
+                    style="
+                      text-align: center;
+                      font-size: 16px;
+                      margin-top: 10px;
+                    "
+                  >
+                    Được tổ chức vào lúc 13 giờ 30 phút
+                  </p>
+                  <div
+                    id="HEADLINE104"
+                    data-ql-reveal
+                    class="ladi-element"
+                    style="top: 180px; left: 110px"
+                  >
+                    <p class="ladi-headline">Chủ nhật</p>
+                    <div
+                      id="HEADLINE105"
+                      data-ql-reveal
+                      class="ladi-element"
+                      style="top: 25px; left: 25px"
+                    >
+                      <p class="ladi-headline">30</p>
+                    </div>
+                    <div
+                      id="GROUP31"
+                      data-ql-reveal
+                      class="ladi-element"
+                      style="top: 35px; left: -70px"
+                    >
+                      <div class="ladi-group">
+                        <div id="LINE9" class="ladi-element">
+                          <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                          </div>
+                        </div>
+                        <div
+                          id="HEADLINE106"
+                          data-ql-reveal
+                          class="ladi-element"
+                        >
+                          <p class="ladi-headline ladi-transition">
+                            Tháng 11<br />
+                          </p>
+                        </div>
+                        <div id="LINE10" class="ladi-element">
+                          <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      id="GROUP32"
+                      data-ql-reveal
+                      class="ladi-element"
+                      style="top: 35px; left: 100px"
+                    >
+                      <div class="ladi-group">
+                        <div id="LINE11" class="ladi-element">
+                          <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                          </div>
+                        </div>
+                        <div
+                          id="HEADLINE107"
+                          data-ql-reveal
+                          class="ladi-element"
+                        >
+                          <p class="ladi-headline ladi-transition">
+                            Năm 2025<br />
+                          </p>
+                        </div>
+                        <div id="LINE12" class="ladi-element">
+                          <div class="ladi-line">
+                            <div class="ladi-line-container"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    id="HEADLINE103"
+                    data-ql-reveal
+                    class="ladi-element"
+                    style="top: 275px; left: 50px"
+                  >
+                    <p class="ladi-headline">
+                      (Tức ngày 11 tháng 10 năm Ất Tỵ)<br />
+                    </p>
+                    <p
+                      class="ladi-headline"
+                      style="
+                        font-size: 20px;
+                        text-align: center;
+                        margin-top: 6px;
+                      "
+                    >
+                      Tại Gia
+                    </p>
+                    <p
+                      class="ladi-headline"
+                      style="font-size: 18px; text-align: center"
+                    >
+                      Thôn Cốc Hạ, xã Quảng Bị, Thành Phố Hà Nội
+                    </p>
+                    <div
+                      id="IMAGE14"
+                      class="ladi-element"
+                      style="top: 125px; left: 104px"
+                    >
+                      <div class="ladi-image">
+                        <div class="ladi-image-background"></div>
+                      </div>
+                    </div>
+                    <p
+                      class="ladi-headline"
+                      style="
+                        font-size: 18px;
+                        text-align: center;
+                        margin-top: 60px;
+                      "
+                    >
+                      Sự hiện diện của bạn là lời chúc phúc ý nghĩa và đáng nhớ
+                      nhất dành cho chúng mình ❤ !
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div id="HEADLINE102" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">
+                  Tiệc nhà trai được tổ chức<br />Vào lúc 8 giờ 00 phút<br />
+                </p>
+              </div>
+              <div id="GROUP30" class="ladi-element">
+                <div class="ladi-group">
+                  <div id="HEADLINE103" data-ql-reveal class="ladi-element">
+                    <p class="ladi-headline">
+                      (Tức ngày 11 tháng 10 năm Ất Tỵ)<br />
+                    </p>
+                  </div>
+                  <div id="HEADLINE104" data-ql-reveal class="ladi-element">
+                    <p class="ladi-headline">Chủ Nhật</p>
+                  </div>
+                  <div id="HEADLINE105" data-ql-reveal class="ladi-element">
+                    <p class="ladi-headline">30</p>
+                  </div>
+                  <div id="GROUP31" data-ql-reveal class="ladi-element">
+                    <div class="ladi-group">
+                      <div id="LINE9" class="ladi-element">
+                        <div class="ladi-line">
+                          <div class="ladi-line-container"></div>
+                        </div>
+                      </div>
+                      <div id="HEADLINE106" data-ql-reveal class="ladi-element">
+                        <p class="ladi-headline ladi-transition">
+                          Tháng 11<br />
+                        </p>
+                      </div>
+                      <div id="LINE10" class="ladi-element">
+                        <div class="ladi-line">
+                          <div class="ladi-line-container"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="GROUP32" data-ql-reveal class="ladi-element">
+                    <div class="ladi-group">
+                      <div id="LINE11" class="ladi-element">
+                        <div class="ladi-line">
+                          <div class="ladi-line-container"></div>
+                        </div>
+                      </div>
+                      <div id="HEADLINE107" data-ql-reveal class="ladi-element">
+                        <p class="ladi-headline ladi-transition">
+                          Năm 2025<br />
+                        </p>
+                      </div>
+                      <div id="LINE12" class="ladi-element">
+                        <div class="ladi-line">
+                          <div class="ladi-line-container"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="GROUP43" class="ladi-element">
+                <div class="ladi-group">
+                  <div id="LINE13" class="ladi-element">
+                    <div class="ladi-line">
+                      <div class="ladi-line-container"></div>
+                    </div>
+                  </div>
+                  <div id="GROUP41" class="ladi-element">
+                    <div class="ladi-group">
+                      <div id="HEADLINE112" class="ladi-element">
+                        <p class="ladi-headline">Nhà gái<br /></p>
+                      </div>
+                      <div id="HEADLINE113" class="ladi-element">
+                        <p class="ladi-headline">
+                          Ông: Hoàng Văn Hà <br />Bà: Nguyễn Thị Đông<br />Cô
+                          dâu: Hoàng Vũ Điệp<br />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="GROUP42" class="ladi-element">
+                    <div class="ladi-group">
+                      <div id="HEADLINE110" class="ladi-element">
+                        <p class="ladi-headline">Nhà trai<br /></p>
+                      </div>
+                      <div id="HEADLINE111" class="ladi-element">
+                        <p class="ladi-headline">
+                          Ông: Nguyễn Văn Hải <br />Bà: Trịnh Thị Thanh<br />Chú
+                          rể: Nguyễn Hải Đăng<br />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="IMAGE54" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="IMAGE55" class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+
+              <div id="BOX31" class="ladi-element">
+                <div class="ladi-box ladi-transition"></div>
+              </div>
+              <div id="HEADLINE121" data-ql-reveal class="ladi-element">
+                <p class="ladi-headline ladi-transition">Tháng 11</p>
+              </div>
+              <div id="HEADLINE122" class="ladi-element" style="opacity: 0.5">
+                <p class="ladi-headline ladi-transition">29<br /></p>
+              </div>
+              <div id="HEADLINE123" class="ladi-element" style="opacity: 0.5">
+                <p class="ladi-headline ladi-transition">30<br /></p>
+              </div>
+              <div id="HEADLINE124" class="ladi-element" style="opacity: 0.5">
+                <p class="ladi-headline ladi-transition">31<br /></p>
+              </div>
+              <div id="HEADLINE125" class="ladi-element">
+                <p class="ladi-headline ladi-transition">1<br /></p>
+              </div>
+              <div id="HEADLINE126" class="ladi-element">
+                <p class="ladi-headline ladi-transition">2<br /></p>
+              </div>
+              <div id="HEADLINE127" class="ladi-element">
+                <p class="ladi-headline ladi-transition">3<br /></p>
+              </div>
+              <div id="HEADLINE128" class="ladi-element">
+                <p class="ladi-headline ladi-transition">4<br /></p>
+              </div>
+              <div id="HEADLINE129" class="ladi-element">
+                <p class="ladi-headline ladi-transition">5<br /></p>
+              </div>
+              <div id="HEADLINE130" class="ladi-element">
+                <p class="ladi-headline ladi-transition">6<br /></p>
+              </div>
+              <div id="HEADLINE131" class="ladi-element">
+                <p class="ladi-headline ladi-transition">7<br /></p>
+              </div>
+              <div id="HEADLINE132" class="ladi-element">
+                <p class="ladi-headline ladi-transition">8<br /></p>
+              </div>
+              <div id="HEADLINE133" class="ladi-element">
+                <p class="ladi-headline ladi-transition">9<br /></p>
+              </div>
+              <div id="HEADLINE134" class="ladi-element">
+                <p class="ladi-headline ladi-transition">10<br /></p>
+              </div>
+              <div id="HEADLINE135" class="ladi-element">
+                <p class="ladi-headline ladi-transition">11<br /></p>
+              </div>
+              <div id="HEADLINE136" class="ladi-element">
+                <p class="ladi-headline ladi-transition">12<br /></p>
+              </div>
+              <div id="HEADLINE137" class="ladi-element">
+                <p class="ladi-headline ladi-transition">13<br /></p>
+              </div>
+              <div id="HEADLINE138" class="ladi-element">
+                <p class="ladi-headline ladi-transition">28<br /></p>
+              </div>
+              <div id="HEADLINE138a" class="ladi-element">
+                <p class="ladi-headline ladi-transition">29<br /></p>
+              </div>
+              <div id="HEADLINE138b" class="ladi-element">
+                <p class="ladi-headline ladi-transition">30<br /></p>
+              </div>
+              <div id="IMAGE56" data-ql-reveal class="ladi-element">
+                <div class="ladi-image">
+                  <div class="ladi-image-background"></div>
+                </div>
+              </div>
+              <div id="HEADLINE139" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Mon<br /></p>
+              </div>
+              <div id="HEADLINE140" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Tue<br /></p>
+              </div>
+              <div id="HEADLINE141" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Wed</p>
+              </div>
+              <div id="HEADLINE142" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Thur<br /></p>
+              </div>
+              <div id="HEADLINE143" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Fri<br /></p>
+              </div>
+              <div id="HEADLINE144" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Sat<br /></p>
+              </div>
+              <div id="HEADLINE145" class="ladi-element">
+                <p class="ladi-headline ladi-transition">Sun<br /></p>
+              </div>
+              <div id="HEADLINE146" class="ladi-element">
+                <p class="ladi-headline ladi-transition">21<br /></p>
+              </div>
+              <div id="HEADLINE147" class="ladi-element">
+                <p class="ladi-headline ladi-transition">22<br /></p>
+              </div>
+              <div id="HEADLINE148" class="ladi-element">
+                <p class="ladi-headline ladi-transition">23<br /></p>
+              </div>
+              <div id="HEADLINE149" class="ladi-element">
+                <p class="ladi-headline ladi-transition">24<br /></p>
+              </div>
+              <div id="HEADLINE150" class="ladi-element">
+                <p class="ladi-headline ladi-transition">25<br /></p>
+              </div>
+              <div id="HEADLINE151" class="ladi-element">
+                <p class="ladi-headline ladi-transition">26<br /></p>
+              </div>
+              <div id="HEADLINE152" class="ladi-element">
+                <p class="ladi-headline ladi-transition">27<br /></p>
+              </div>
+              <div id="HEADLINE153" class="ladi-element">
+                <p class="ladi-headline ladi-transition">14<br /></p>
+              </div>
+              <div id="HEADLINE154" class="ladi-element">
+                <p class="ladi-headline ladi-transition">15<br /></p>
+              </div>
+              <div id="HEADLINE155" class="ladi-element">
+                <p class="ladi-headline ladi-transition">16<br /></p>
+              </div>
+              <div id="HEADLINE156" class="ladi-element">
+                <p class="ladi-headline ladi-transition">17<br /></p>
+              </div>
+              <div id="HEADLINE157" class="ladi-element">
+                <p class="ladi-headline ladi-transition">18<br /></p>
+              </div>
+              <div id="HEADLINE158" class="ladi-element">
+                <p class="ladi-headline ladi-transition">19<br /></p>
+              </div>
+              <div id="HEADLINE159" class="ladi-element">
+                <p class="ladi-headline ladi-transition">20<br /></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mời -->
+    <div class="moi_container">
+      <div class="moi_desc1 font_fancy">Thư mời</div>
+      <div class="moi_desc2 font_tnr">
+        Tham dự Lễ cưới của Hải Đăng & Vũ Điệp
+      </div>
+      <div class="moi_img">
+        <img class="img_small js_l js_left" src="./anh/6.png" alt="" />
+        <img class="img_big js_center" src="./anh/7.png" alt="" />
+        <img class="img_small js_r js_right" src="./anh/8.png" alt="" />
+      </div>
+
+      <div class="moi_desc3 font_tnr">
+        Tình yêu là nguồn sáng soi rọi mọi khoảnh khắc. Và những khoảnh khắc ấy
+        đã trở thành vĩnh cửu khi chúng tôi quyết định dành trọn quãng đời còn
+        lại bên nhau. Chúng tôi, bằng cả tấm lòng, xin chân thành mời bạn đến
+        chung vui trong ngày lễ trọng đại này. Sự hiện diện của bạn sẽ làm cho
+        ngày vui của chúng tôi càng thêm phần ý nghĩa!
+      </div>
+    </div>
+
+    <!-- confirm -->
+    <div class="cf_container nhay-shadow">
+      <div class="cf_desc1">Lễ Thành Hôn</div>
+      <div class="cf_desc2">Thứ Ba | 11h00</div>
+      <div class="cf_desc3">29.04.2025</div>
+      <div class="cf_desc4">(Tức Ngày 2 Tháng 4 Năm Ất Tỵ)</div>
+      <button class="cf_btn js_qr font_tnr">Gửi quà mừng</button>
+    </div>
+
+    <!-- pop-up -->
+    <div class="popup">
+      <div class="popup_container hide-horizontal-scrollbar">
+        <div class="popup_item popup_item1">
+          <img src="./source/ngang/qr_anh.svg" alt="" />
+          <div class="copy copy_anh" data-copy="107877815585"></div>
+        </div>
+        <div class="popup_item popup_item2">
+          <img src="./source/ngang/qr_chi.svg" alt="" />
+          <div class="copy copy_chi" data-copy="3624205122197"></div>
+        </div>
+      </div>
+    </div>
+    <!-- album -->
+    <div id="copy-toast">Đã copy!</div>
+
+    <div class="album_header">
+      <span>Album ảnh cưới</span>
+      <div class="line"></div>
+    </div>
+    <div class="album_container">
+      <img class="js_album album_left" src="./anh/9.png" alt="" />
+      <img class="js_album album_left" src="./anh/10.png" alt="" />
+      <img class="js_album album_left" src="./anh/11.png" alt="" />
+      <img class="js_album album_left" src="./anh/12.png" alt="" />
+      <img class="js_album album_left" src="./anh/7.png" alt="" />
+      <img class="js_album album_left" src="./anh/13.png" alt="" />
+      <img class="js_album album_right" src="./anh/14.png" alt="" />
+      <img class="js_album album_right" src="./anh/15.png" alt="" />
+      <img class="js_album album_right" src="./anh/16.png" alt="" />
+      <img class="js_album album_right" src="./anh/17.png" alt="" />
+      <img class="js_album album_right" src="./anh/18.png" alt="" />
+      <img class="js_album album_right" src="./anh/19.png" alt="" />
+    </div>
+
+    <!-- Thanks -->
+    <div class="thank_container">
+      <div class="thank_desc">
+        <img src="./source/thank.svg" alt="" />
+        <p>Rất hân hạnh được đón tiếp!</p>
+      </div>
+    </div>
+
     <script>
-        let map = L.map('map', {
-            dragging: true
-        }).setView([51.505, -0.09], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
+      (function () {
+        // --- Khung mở đầu và khung thiệp đều vẽ cứng trên artboard 420px ---
+        var OVERLAY = document.querySelector(".quylam-scope");
+        var INTRO = {
+          el: document.querySelector(".quylam-stage"),
+          w: 420,
+          h: 761.5,
+        };
+        var THIEP = {
+          el: document.querySelector(".quylam-thiep"),
+          w: 420,
+          h: 1768,
+        };
 
-        let groupLayers = new L.FeatureGroup().addTo(map);
-        let allLayers = new L.FeatureGroup().addTo(map);
-        let selectionBox;
-        let copiedLayers = [];
-        let isDragging = false;
-        let dragStart;
-        let rectangleStart = null;
-        let drawingRectangle = false;
-
-        document.getElementById('drawRectangle').addEventListener('click', () => {
-            drawingRectangle = true;
-        });
-        const getCurrrentPositionLayerGroup = (group) => {
-            let oldGroupLayers = []
-            group.eachLayer(layer => {
-                const typeDraw = layer.typeDraw
-                if (typeDraw === 'count' || typeDraw === 'design') {
-                    let newPos = layer.getLatLng();
-                    const dataCopy = {
-                        id: layer._id,
-                        position: newPos,
-                        typeDraw
-                    }
-                    oldGroupLayers.push(dataCopy);
-                } else if (typeDraw === 'area' || typeDraw === 'length' || typeDraw === 'highlight') {
-                    let newLatLngs = layer.getLatLngs()
-                    const dataCopy = {
-                        id: layer._id,
-                        position: newLatLngs,
-                        typeDraw
-                    }
-                    oldGroupLayers.push(dataCopy);
-                }
-            });
-            return oldGroupLayers;
+        // Khung mở đầu: thu theo cạnh chật hơn (ngang HOẶC dọc) để cả tấm
+        // thiệp luôn lọt trọn màn hình, không bao giờ phải cuộn.
+        // Khung thiệp nằm trong luồng trang: chỉ cần khớp bề ngang.
+        function fit(t, contain) {
+          if (!t.el) return;
+          var w = t.el.clientWidth;
+          if (!w) return;
+          var s = w / t.w;
+          if (contain) {
+            var byHeight = t.el.clientHeight / t.h;
+            if (byHeight > 0) s = Math.min(s, byHeight);
+          }
+          if (s > 0 && s !== t.last) {
+            t.last = s;
+            t.el.style.setProperty("--quylam-scale", s);
+          }
         }
-        const drawNewLayer = (arraylayer, offset) => {
-            let arrayNewLayer = [];
-            arraylayer.forEach(layerData => {
-                let newLayer;
-                let newPos;
-                const typeDraw = layerData.typeDraw
-                if (typeDraw === 'count' || typeDraw === 'design') {
-                    newPos = L.latLng(layerData.position.lat + (offset ? offset[0] : 0), layerData.position.lng + (offset ? offset[1] : 0));
-                    newLayer = L.marker(newPos).addTo(allLayers);
-                } else if (typeDraw === 'area' || typeDraw === 'length' || typeDraw === 'highlight') {
-                    newPos = layerData.position.map(latlngGroup => {
-                        if (Array.isArray(latlngGroup)) {
-                            return latlngGroup.map(latlng => L.latLng(latlng.lat + (offset ? offset[0] : 0), latlng.lng + (offset ? offset[1] : 0)));
-                        }
-                        return L.latLng(latlngGroup.lat + (offset ? offset[0] : 0), latlngGroup.lng + (offset ? offset[1] : 0));
-                    });
-                    if (typeDraw === 'area') {
-                        newLayer = L.polygon(newPos).addTo(allLayers)
-                    } else if (typeDraw === 'length') {
-                        newLayer = L.polyline(newPos).addTo(allLayers)
-                    } else if (typeDraw === 'highlight') {
-                        newLayer = L.polygon(newPos).addTo(allLayers)
-                    }
-                }
-                if (newLayer) {
-                    newLayer.typeDraw = typeDraw;
-                    arrayNewLayer.push(newLayer);
-                }
-            });
-            return arrayNewLayer;
+        function fitAll() {
+          fit(INTRO, true);
+          fit(THIEP, false);
         }
-        document.getElementById('clearSelection').addEventListener('click', () => {
-            if (selectionBox) {
-                map.removeLayer(selectionBox);
-                selectionBox = null;
-            }
-            let oldGroupLayers = getCurrrentPositionLayerGroup(groupLayers);
-            groupLayers.clearLayers();
-            const newArrayOldGroupLayer = drawNewLayer(oldGroupLayers, false);
-            copiedLayers = [];
-            drawingRectangle = false;
-            document.getElementById('clearSelection').style.display = 'none';
+        fitAll();
+        window.addEventListener("resize", fitAll);
+        window.addEventListener("orientationchange", fitAll);
+        if (window.ResizeObserver) {
+          var ro = new ResizeObserver(fitAll);
+          [INTRO, THIEP].forEach(function (t) {
+            if (t.el) ro.observe(t.el);
+          });
+        }
+
+        // --- Hiện dần: thay cho runtime LadiPage, vì runtime đó ghi đè thẻ
+        // viewport thành width=420 và sẽ làm hỏng phần còn lại của trang.
+        // Kiểm tra bằng getBoundingClientRect theo scroll (giống js.js) chứ
+        // không dùng IntersectionObserver: khi lớp phủ còn khoá cuộn thì các
+        // phần tử bên dưới bị cắt, observer coi là ngoài màn hình và sau khi
+        // bỏ khoá nó không phát lại, nên thông tin sẽ kẹt ở trạng thái ẩn. ---
+        var pending = [
+          "SECTION1",
+          "HEADLINE3",
+          "HEADLINE4",
+          "HEADLINE5",
+          "GROUP4",
+          "IMAGE9",
+          "IMAGE10",
+        ]
+          .map(function (id) {
+            return document.getElementById(id);
+          })
+          .filter(Boolean)
+          .concat(
+            [].slice.call(
+              document.querySelectorAll(".quylam-thiep [data-ql-reveal]"),
+            ),
+          );
+
+        // Đọc xong toạ độ của TẤT CẢ rồi mới gắn class. Không được vừa đo
+        // vừa gắn: gắn cho #SECTION1 là animation slideInUp đẩy nó xuống
+        // 2000px ngay, các phần tử bên trong đo sau sẽ ra toạ độ ngoài màn
+        // hình và kẹt ẩn vĩnh viễn.
+        function checkReveal() {
+          if (!pending.length) return;
+          var h = window.innerHeight;
+          var show = [],
+            keep = [];
+          pending.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            (r.top < h && r.bottom >= 0 ? show : keep).push(el);
+          });
+          pending = keep;
+          show.forEach(function (el) {
+            el.classList.add("ladi-animation");
+          });
+        }
+        checkReveal();
+        window.addEventListener("scroll", checkReveal, { passive: true });
+        window.addEventListener("resize", checkReveal);
+
+        // --- Lời chào riêng: index.html?to=Tên khách ---
+        var dear = document.getElementById("dear-text");
+        var guest = new URLSearchParams(window.location.search).get("to");
+        if (dear) {
+          if (guest) {
+            dear.innerText = "Thân gửi: " + guest;
+            document.title = "Thân gửi " + guest;
+          } else {
+            dear.style.display = "none";
+          }
+        }
+
+        // --- Khoá cuộn khi màn mở đầu còn che, mở ra khi bấm dấu niêm phong ---
+        var root = document.documentElement;
+        if (OVERLAY) {
+          root.classList.add("quylam-locked");
+          document.body.classList.add("quylam-locked");
+        }
+
+        function openThiep(event) {
+          if (event) event.preventDefault();
+          if (!OVERLAY || OVERLAY.classList.contains("quylam-closing")) return;
+          OVERLAY.classList.add("quylam-closing");
+          root.classList.remove("quylam-locked");
+          document.body.classList.remove("quylam-locked");
+          window.scrollTo(0, 0);
+          checkReveal();
+          setTimeout(function () {
+            OVERLAY.classList.add("quylam-closed");
+            checkReveal();
+          }, 600);
+        }
+
+        document.querySelectorAll(".js_quylam_next").forEach(function (el) {
+          el.addEventListener("click", openThiep);
         });
-
-        map.on('click', function (e) {
-            if (drawingRectangle) {
-                if (!rectangleStart) {
-                    rectangleStart = e.latlng;
-                } else {
-                    let bounds = L.latLngBounds(rectangleStart, e.latlng);
-                    selectionBox = L.rectangle(bounds, { color: 'blue', weight: 1 }).addTo(map);
-                    rectangleStart = null;
-                    groupLayers.clearLayers();
-                    allLayers.eachLayer(layer => {
-                        const typeDraw = layer.typeDraw;
-                        if (typeDraw === 'count' || typeDraw === 'design') {
-                            if (bounds.contains(layer.getLatLng())) {
-                                groupLayers.addLayer(layer);
-                            }
-                        } else if (typeDraw === 'area' || typeDraw === 'length' || typeDraw === 'highlight') {
-                            if (bounds.intersects(layer.getBounds())) {
-                                groupLayers.addLayer(layer);
-                            }
-                        }
-                    });
-                    setTimeout(() => {
-                        map.removeLayer(selectionBox);
-                        selectionBox = null;
-                    }, 1000);
-                    document.getElementById('clearSelection').style.display = 'block';
-                    drawingRectangle = false;
-                }
-            }
-        });
-
-        groupLayers.on('mousedown', function (e) {
-            isDragging = true;
-            dragStart = e.latlng;
-            map.dragging.disable();
-        });
-
-        map.on('mousemove', function (e) {
-            if (isDragging) {
-                let offset = [e.latlng.lat - dragStart.lat, e.latlng.lng - dragStart.lng];
-                groupLayers.eachLayer(layer => {
-                    if (layer.typeDraw === 'count' || layer.typeDraw === 'design') {
-                        let newPos = L.latLng(layer.getLatLng().lat + offset[0], layer.getLatLng().lng + offset[1]);
-                        layer.setLatLng(newPos);
-                    } else if (layer.typeDraw === 'area' || layer.typeDraw === 'length' || layer.typeDraw === 'highlight') {
-                        let newLatLngs = layer.getLatLngs().map(latlngGroup => {
-                            if (Array.isArray(latlngGroup)) {
-                                return latlngGroup.map(latlng => L.latLng(latlng.lat + offset[0], latlng.lng + offset[1]));
-                            } else {
-                                return L.latLng(latlngGroup.lat + offset[0], latlngGroup.lng + offset[1]);
-                            }
-                        });
-                        layer.setLatLngs(newLatLngs);
-                    }
-                });
-
-                dragStart = e.latlng;
-            }
-        });
-
-        map.on('mouseup', function () {
-            isDragging = false;
-            map.dragging.enable();
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.key === 'c') {
-                copiedLayers = getCurrrentPositionLayerGroup(groupLayers);
-            }
-        });
-
-        map.on('mousemove', function (e) {
-            if (copiedLayers.length > 0) {
-                window.pastePosition = e.latlng;
-            }
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.key === 'v' && copiedLayers.length > 0) {
-                if (!window.pastePosition) return;
-                let firstLayer = copiedLayers[0];
-                let firstPos = Array.isArray(firstLayer.position) ? firstLayer.position[0] : firstLayer.position;
-                let offset = [
-                    window.pastePosition.lat - firstPos.lat,
-                    window.pastePosition.lng - firstPos.lng
-                ];
-                let oldGroupLayers = getCurrrentPositionLayerGroup(groupLayers);
-                groupLayers.clearLayers();
-                const newArrayOldGroupLayer = drawNewLayer(oldGroupLayers);
-                const newArrayGroupLayer = drawNewLayer(copiedLayers, offset);
-                newArrayGroupLayer.map(x => {
-                    groupLayers.addLayer(x);
-                })
-            }
-        });
-
-
-        let layer1 = L.marker([51.505, -0.09]).addTo(allLayers);
-        layer1.typeDraw = 'count';
-        let layer2 = L.marker([51.51, -0.1]).addTo(allLayers);
-        layer2.typeDraw = 'count';
-        let layer3 = L.marker([51.515, -0.095]).addTo(allLayers);
-        layer3.typeDraw = 'count';
-
-        let polygon1 = L.polygon([
-            [51.509, -0.08],
-            [51.503, -0.06],
-            [51.51, -0.047]
-        ]).addTo(allLayers);
-        polygon1.typeDraw = 'area';
-        let polyline1 = L.polyline([
-            [51.505, -0.09],
-            [51.51, -0.1],
-            [51.51, -0.12]
-        ]).addTo(allLayers);
-        polyline1.typeDraw = 'length';
-        let polygon2 = L.polygon([
-            [51.52, -0.1],
-            [51.525, -0.12],
-            [51.53, -0.1]
-        ]).addTo(allLayers);
-        polygon2.typeDraw = 'area';
-        let polygon3 = L.polygon([
-            [51.515, -0.13],
-            [51.52, -0.15],
-            [51.525, -0.13]
-        ]).addTo(allLayers);
-        polygon3.typeDraw = 'area';
-        let polyline2 = L.polyline([
-            [51.52, -0.09],
-            [51.525, -0.1],
-            [51.53, -0.12]
-        ]).addTo(allLayers);
-        polyline2.typeDraw = 'length';
-        let polyline3 = L.polyline([
-            [51.515, -0.11],
-            [51.52, -0.13],
-            [51.525, -0.15]
-        ]).addTo(allLayers);
-        polyline3.typeDraw = 'length';
+      })();
     </script>
-</body>
-
+  </body>
 </html>
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".thiep_item");
+    const container = document.querySelector(".thiep_date_box");
+    if (items.length === 2 && container) {
+      const left = items[0].getBoundingClientRect().left;
+      const right = items[1].getBoundingClientRect().right;
+      const containerLeft = container.getBoundingClientRect().left;
+      const width = right - left;
+
+      const hr = document.querySelector(".hr-wrapper");
+      hr.style.width = width + "px";
+      hr.style.left = left - containerLeft + "px";
+      hr.style.transform = "none";
+
+      const hr_add = document.querySelector(".hr-add");
+      hr_add.style.width = width + "px";
+      hr_add.style.left = left - containerLeft + "px";
+      hr_add.style.transform = "none";
+    }
+  });
+
+  const btn_qr = document.querySelector(".js_qr");
+  const pop_up = document.querySelector(".popup");
+  const pop_up_ctn = document.querySelector(".popup_container");
+  const pop_up_item1 = document.querySelector(".popup_item1");
+  const pop_up_item2 = document.querySelector(".popup_item2");
+
+  function show_pop_up() {
+    pop_up.classList.add("show");
+  }
+
+  function hide_pop_up() {
+    pop_up.classList.remove("show");
+  }
+
+  btn_qr.addEventListener("click", show_pop_up);
+  pop_up.addEventListener("click", hide_pop_up);
+  pop_up_item1.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+  pop_up_item2.addEventListener("click", function (event) {
+    event.stopPropagation();
+  });
+
+  // xử lý kích thước pop up
+  const items = document.querySelectorAll(".popup_item");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const ratio = entry.intersectionRatio; // 0 -> 1
+        const value = 0.8 + 0.2 * ratio; // map từ 0.5 -> 1
+        entry.target.style.opacity = value.toFixed(2);
+        entry.target.style.transform = `scale(${value.toFixed(2)})`;
+      });
+    },
+    {
+      root: document.querySelector(".popup_container"),
+      threshold: Array.from({ length: 101 }, (_, i) => i / 100),
+    },
+  );
+
+  items.forEach((item) => observer.observe(item));
+
+  // copyyyyyyyyyyy
+  function showToast() {
+    const toast = document.getElementById("copy-toast");
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 1000);
+  }
+
+  document.querySelectorAll(".copy").forEach((copyBtn) => {
+    copyBtn.addEventListener("click", function () {
+      const text = this.dataset.copy;
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          showToast();
+          console.log(`Đã copy: ${text}`);
+        })
+        .catch((err) => {
+          console.error("Copy thất bại: ", err);
+        });
+    });
+  });
+</script>

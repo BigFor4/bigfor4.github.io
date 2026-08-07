@@ -1,0 +1,1261 @@
+/* ==========================================================================
+   Chi tiết lễ cưới - bê nguyên SECTION3 từ thiepcuoi/QuyLam/index2.html
+   Bản gốc vẽ trên khung cứng 420 x 1768px; --quylam-scale (script trong
+   index.html tính) phóng cho bằng bề ngang trang wedding.
+   Primitives (.ladi-*) dùng chung, khai báo trong quylam.css.
+
+   Đã đổi cho đồng bộ với trang wedding: font gốc của LadiPage -> Noto Serif
+   Display / Alex Brush / Montserrat, chữ đỏ rgb(131,4,13) -> xanh rêu rgb(131, 4, 13)
+   (đúng màu .moi_container), cỡ chữ x0.78 cho đỡ to. Các file font gốc vẫn
+   nằm trong quylam/fonts nếu cần quay lại.
+   ========================================================================== */
+/* ----- khung ngoài: rộng bằng trang wedding, ôm artboard 420px đã phóng ----- */
+.quylam-thiep {
+  --quylam-scale: 1;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f0f8ff;;
+  height: calc(1768px * var(--quylam-scale));
+}
+
+.quylam-thiep > .ladi-wraper {
+  width: 420px;
+  height: 1768px;
+  overflow: hidden;
+  touch-action: manipulation;
+  transform-origin: top left;
+  transform: scale(var(--quylam-scale));
+}
+
+/* ----- primitives riêng của SECTION3 ----- */
+.quylam-thiep .ladi-line {
+  position: relative;
+}
+.quylam-thiep .ladi-line .ladi-line-container {
+  border-bottom: 0 !important;
+  border-right: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+
+/* Chặn kéo ngang trên điện thoại ngay tại nguồn: trạng thái chờ hiệu ứng của
+   trang wedding (.album_right translateX(100px), .js_right translateX(80px))
+   thò ra khỏi khung nhìn. Ôm gọn ngay trong khung cha thay vì đặt overflow-x
+   trên body - làm vậy sẽ biến body thành vùng cuộn riêng và hỏng cuộn dọc.
+   Ảnh vẫn trượt vào như cũ vì đích của chuyển động là translateX(0). */
+.moi_img,
+.album_container {
+  overflow: hidden;
+}
+
+/* nền back_thiep.svg của .thiep giờ bị SECTION3 che kín hoàn toàn -> tắt cho đỡ tải */
+.thiep--quylam::before {
+  display: none;
+}
+
+.thiep--quylam {
+  display: block;
+}
+
+/* ----- các phần tử ẩn sẵn, hiện dần khi cuộn tới ----- */
+.quylam-thiep [data-ql-reveal] {
+  opacity: 0;
+}
+
+.quylam-thiep [data-ql-reveal].ladi-animation {
+  opacity: 1;
+  transition: opacity 700ms ease;
+}
+
+/* ----- SECTION3 ----- */
+.quylam-thiep #IMAGE28 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE45 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE29 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE27 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE4,
+.quylam-thiep #IMAGE4 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE3,
+.quylam-thiep #IMAGE3 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE6 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE54 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE55 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE56 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE14 > .ladi-image > .ladi-image-background {
+  top: 0px;
+  left: 0px;
+}
+.quylam-thiep #BOX31 > .ladi-box,
+.quylam-thiep #BOX5 > .ladi-box,
+.quylam-thiep #BOX6 > .ladi-box {
+  border-radius: 0px;
+}
+.quylam-thiep #IMAGE28:hover > .ladi-image,
+.quylam-thiep #IMAGE45:hover > .ladi-image,
+.quylam-thiep #BOX31 > .ladi-box:hover,
+.quylam-thiep #IMAGE29:hover > .ladi-image,
+.quylam-thiep #IMAGE27:hover > .ladi-image,
+.quylam-thiep #HEADLINE48 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE49 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE50 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE60 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE108 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE102 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE106 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE107 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE121 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE122 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE123 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE124 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE125 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE126 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE127 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE128 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE129 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE130 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE131 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE132 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE133 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE134 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE135 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE136 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE137 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE138 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE138a > .ladi-headline:hover,
+.quylam-thiep #HEADLINE138b > .ladi-headline:hover,
+.quylam-thiep #HEADLINE139 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE140 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE141 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE142 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE143 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE144 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE145 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE146 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE147 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE148 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE149 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE150 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE151 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE152 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE153 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE154 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE155 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE156 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE157 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE158 > .ladi-headline:hover,
+.quylam-thiep #HEADLINE159 > .ladi-headline:hover {
+  opacity: 1;
+}
+.quylam-thiep #IMAGE28,
+.quylam-thiep #IMAGE28 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE27,
+.quylam-thiep #IMAGE27 > .ladi-image > .ladi-image-background {
+  width: 420px;
+  height: 900px;
+}
+.quylam-thiep #IMAGE28 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE45 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE29 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE27 > .ladi-image > .ladi-image-background {
+  background: #f0f8ff;
+}
+.quylam-thiep #IMAGE45 > .ladi-image,
+.quylam-thiep #IMAGE29 > .ladi-image,
+.quylam-thiep #IMAGE27 > .ladi-image {
+  transform: perspective(1000px) rotateX(180deg);
+}
+.quylam-thiep #HEADLINE48.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE108.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE109.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE102.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE103.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE104.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE105.ladi-animation > .ladi-headline {
+  animation-name: ql-fadeInUp;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #SECTION3 {
+  height: 1768px;
+}
+.quylam-thiep #IMAGE28 {
+  top: 250px;
+  left: 0px;
+}
+.quylam-thiep #IMAGE45 {
+  width: 420px;
+  height: 705px;
+  top: 603px;
+  left: 1px;
+}
+.quylam-thiep #IMAGE45 > .ladi-image > .ladi-image-background,
+.quylam-thiep #IMAGE29,
+.quylam-thiep #IMAGE29 > .ladi-image > .ladi-image-background {
+  width: 420px;
+  height: 900px;
+}
+.quylam-thiep #BOX31 {
+  width: 420px;
+  height: 381px;
+  top: 1780px;
+  left: 0px;
+}
+.quylam-thiep #BOX31 > .ladi-box {
+  background: #f0f8ff;;
+}
+.quylam-thiep #IMAGE29 {
+  top: 300px;
+  left: 0px;
+}
+.quylam-thiep #IMAGE27 {
+  top: 200px;
+  left: 0px;
+}
+.quylam-thiep #GROUP5,
+.quylam-thiep #IMAGE4,
+.quylam-thiep #IMAGE4 > .ladi-image > .ladi-image-background {
+  width: 280px;
+  height: 280px;
+}
+.quylam-thiep #GROUP5 {
+  top: 259.3px;
+  left: 164.5px;
+}
+.quylam-thiep #GROUP5.ladi-animation > .ladi-group {
+  animation-name: ql-rotateInDownRight;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #BOX5 {
+  width: 175px;
+  height: 200px;
+  top: 22px;
+  left: 55.5px;
+}
+.quylam-thiep #BOX5 > .ladi-box {
+  /* background-image: url("https://w.ladicdn.com/s500x550/6322a62f2dad980013bb5005/uypw3298-20250508125641-9n8z2.jpg"); */
+  background-image: url("./anh/2.png");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: 50% 0%;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  transform: rotate(9deg);
+}
+.quylam-thiep #BOX5 > .ladi-box:hover,
+.quylam-thiep #BOX6 > .ladi-box:hover {
+  transform: rotate(0deg);
+  opacity: 1;
+}
+.quylam-thiep #IMAGE4 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/gedgvdf-20250323082653-8an0w.png");
+}
+.quylam-thiep #GROUP23,
+.quylam-thiep #IMAGE3,
+.quylam-thiep #IMAGE3 > .ladi-image > .ladi-image-background {
+  width: 302.75px;
+  height: 302.75px;
+}
+.quylam-thiep #GROUP23 {
+  top: 291.8px;
+  left: -14.25px;
+}
+.quylam-thiep #GROUP23.ladi-animation > .ladi-group {
+  animation-name: ql-rotateInDownLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #BOX6 {
+  width: 190px;
+  height: 216px;
+  top: 23.2px;
+  left: 47.25px;
+}
+.quylam-thiep #BOX6 > .ladi-box {
+  /* background-image: url("https://w.ladicdn.com/s500x550/6322a62f2dad980013bb5005/uypw2977-20250508125640-vkzhs.jpg"); */
+  background-image: url("./anh/3.png");
+  background-size: cover;
+  background-origin: content-box;
+  background-position: 50% 0%;
+  background-repeat: repeat;
+  background-attachment: scroll;
+  transform: rotate(-9deg);
+}
+.quylam-thiep #IMAGE3 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/gedgvdf-20250323082614-an3s6.png");
+}
+.quylam-thiep #HEADLINE48,
+.quylam-thiep #HEADLINE102 {
+  width: 383px;
+}
+.quylam-thiep #HEADLINE48 {
+  top: 31x;
+  left: 18.5px;
+}
+.quylam-thiep #HEADLINE48 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 14.82px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE49 {
+  width: 377px;
+  top: 94px;
+  left: 22.5px;
+}
+.quylam-thiep #HEADLINE49 > .ladi-headline,
+.quylam-thiep #HEADLINE50 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 36.66px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE49.ladi-animation > .ladi-headline,
+.quylam-thiep #GROUP32.ladi-animation > .ladi-group {
+  animation-name: ql-fadeInLeft;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #HEADLINE50 {
+  width: 373px;
+  top: 160px;
+  left: 24.5px;
+}
+.quylam-thiep #HEADLINE50.ladi-animation > .ladi-headline,
+.quylam-thiep #GROUP31.ladi-animation > .ladi-group,
+.quylam-thiep #HEADLINE106.ladi-animation > .ladi-headline,
+.quylam-thiep #HEADLINE107.ladi-animation > .ladi-headline {
+  animation-name: ql-fadeInRight;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #HEADLINE51,
+.quylam-thiep #HEADLINE113,
+.quylam-thiep #HEADLINE111 {
+  width: 195px;
+}
+.quylam-thiep #HEADLINE51 {
+  top: 27.3px;
+  left: 138.5px;
+}
+.quylam-thiep #HEADLINE51 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 134.57px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+  opacity: 0.3;
+}
+.quylam-thiep #GROUP10 {
+  width: 159px;
+  height: 29px;
+  top: 980px;
+  left: 131.5px;
+}
+.quylam-thiep #GROUP10.ladi-animation > .ladi-group,
+.quylam-thiep #IMAGE56.ladi-animation > .ladi-image {
+  animation-name: ql-pulse;
+  animation-delay: 0s;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.quylam-thiep #HEADLINE60 {
+  width: 139px;
+  top: 5px;
+  left: 20px;
+}
+.quylam-thiep #HEADLINE60 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 14.82px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #IMAGE6,
+.quylam-thiep #IMAGE6 > .ladi-image > .ladi-image-background {
+  width: 24.5px;
+  height: 24.5px;
+}
+.quylam-thiep #IMAGE6 {
+  top: 2.5px;
+  left: 0px;
+}
+.quylam-thiep #IMAGE6 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/untitled-3-20250420023802-nwxb4.png");
+  filter: hue-rotate(240deg) saturate(2) brightness(0.7) contrast(1.3);
+}
+.quylam-thiep #HEADLINE108 {
+  width: 392px;
+  top: 900px;
+  left: 14px;
+}
+.quylam-thiep #HEADLINE108 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 16.38px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE109 {
+  width: 356px;
+  top: 935px;
+  left: 32.5px;
+}
+.quylam-thiep #HEADLINE109 > .ladi-headline,
+.quylam-thiep #HEADLINE103 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 13.26px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE102 {
+  top: 706.1px;
+  left: 18px;
+}
+.quylam-thiep #HEADLINE102 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 16.38px;
+  line-height: 1.5;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #GROUP30 {
+  width: 290.5px;
+  height: 123.82px;
+  top: 765px;
+  left: 65.75px;
+}
+.quylam-thiep #HEADLINE103 {
+  width: 273px;
+  top: 96.82px;
+  left: 11.75px;
+}
+.quylam-thiep #HEADLINE104,
+.quylam-thiep #HEADLINE121 {
+  width: 143px;
+}
+.quylam-thiep #HEADLINE104 {
+  top: 10px;
+  left: 76px;
+}
+.quylam-thiep #HEADLINE104 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 15.6px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE105 {
+  width: 91px;
+  top: 23.5px;
+  left: 101.5px;
+}
+.quylam-thiep #HEADLINE105 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 36.3px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #GROUP31,
+.quylam-thiep #GROUP32 {
+  width: 117px;
+  height: 53px;
+}
+.quylam-thiep #GROUP31 {
+  top: 37px;
+  left: 0px;
+}
+.quylam-thiep #LINE9,
+.quylam-thiep #LINE10,
+.quylam-thiep #LINE11,
+.quylam-thiep #LINE12 {
+  width: 96px;
+}
+.quylam-thiep #LINE9,
+.quylam-thiep #LINE11 {
+  top: 0px;
+  left: 9.5px;
+}
+.quylam-thiep #LINE9 > .ladi-line > .ladi-line-container,
+.quylam-thiep #LINE10 > .ladi-line > .ladi-line-container,
+.quylam-thiep #LINE11 > .ladi-line > .ladi-line-container,
+.quylam-thiep #LINE12 > .ladi-line > .ladi-line-container {
+  border-top: 1px solid rgb(131, 4, 13);
+  border-right: 1px solid rgb(131, 4, 13);
+  border-bottom: 1px solid rgb(131, 4, 13);
+  border-left: 0px !important;
+}
+.quylam-thiep #LINE9 > .ladi-line,
+.quylam-thiep #LINE10 > .ladi-line,
+.quylam-thiep #LINE11 > .ladi-line,
+.quylam-thiep #LINE12 > .ladi-line {
+  width: 100%;
+  padding: 8px 0px;
+}
+.quylam-thiep #HEADLINE106,
+.quylam-thiep #HEADLINE107 {
+  width: 117px;
+  top: 13px;
+  left: 0px;
+}
+.quylam-thiep #HEADLINE106 > .ladi-headline,
+.quylam-thiep #HEADLINE107 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 15.6px;
+  line-height: 1.4;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #LINE10,
+.quylam-thiep #LINE12 {
+  top: 36px;
+  left: 9.5px;
+}
+.quylam-thiep #GROUP32 {
+  top: 37px;
+  left: 173.5px;
+}
+.quylam-thiep #GROUP43 {
+  width: 379px;
+  height: 110px;
+  top: 1595px;
+  left: 22px;
+}
+.quylam-thiep #LINE13 {
+  height: 110px;
+  top: 0px;
+  left: 182px;
+}
+.quylam-thiep #LINE13 > .ladi-line > .ladi-line-container {
+  border-top: 0px !important;
+  border-right: 2px solid rgb(131, 4, 13);
+  border-bottom: 2px solid rgb(131, 4, 13);
+  border-left: 2px solid rgb(131, 4, 13);
+}
+.quylam-thiep #LINE13 > .ladi-line {
+  height: 100%;
+  padding: 0px 8px;
+}
+.quylam-thiep #GROUP41,
+.quylam-thiep #GROUP42 {
+  width: 170px;
+  height: 106.2px;
+}
+.quylam-thiep #GROUP41 {
+  top: 0px;
+  left: 209px;
+}
+.quylam-thiep #HEADLINE112,
+.quylam-thiep #HEADLINE110 {
+  width: 106px;
+  top: 0px;
+  left: 33px;
+}
+.quylam-thiep #HEADLINE112 > .ladi-headline,
+.quylam-thiep #HEADLINE110 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 13.26px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE113,
+.quylam-thiep #HEADLINE111 {
+  top: 29.2px;
+  left: -10px;
+}
+.quylam-thiep #HEADLINE113 > .ladi-headline,
+.quylam-thiep #HEADLINE111 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 12.48px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #GROUP42 {
+  top: 0px;
+  left: 0px;
+}
+.quylam-thiep #IMAGE54,
+.quylam-thiep #IMAGE54 > .ladi-image > .ladi-image-background {
+  width: 106.5px;
+  height: 66.0641px;
+}
+.quylam-thiep #IMAGE54 {
+  top: 612px;
+  left: 153.25px;
+}
+.quylam-thiep #IMAGE54 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/untitled-1_0002_untitled-1_0005_vector-smart-object-20250619035202-hmuce-1-20250804081821-l2w1o.png");
+  filter: hue-rotate(240deg) saturate(2) brightness(0.7) contrast(1.3);
+}
+.quylam-thiep #IMAGE55,
+.quylam-thiep #IMAGE55 > .ladi-image > .ladi-image-background {
+  width: 64.9616px;
+  height: 58.2083px;
+}
+.quylam-thiep #IMAGE55 {
+  top: 1138px;
+  left: 178.519px;
+}
+.quylam-thiep #IMAGE55 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/untitled-1_0001_untitled-1_0004_vector-smart-object-20250619035202-sifjn-20250804081821-6svto.png");
+  filter: hue-rotate(240deg) saturate(2) brightness(0.7) contrast(1.3);
+}
+.quylam-thiep #HEADLINE121 {
+  top: 1825px;
+  left: 138.5px;
+}
+.quylam-thiep #HEADLINE121 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 29.37px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE121.ladi-animation > .ladi-headline {
+  animation-name: ql-pulse;
+  animation-delay: 1s;
+  animation-duration: 1s;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.quylam-thiep #HEADLINE122,
+.quylam-thiep #HEADLINE123,
+.quylam-thiep #HEADLINE124,
+.quylam-thiep #HEADLINE125,
+.quylam-thiep #HEADLINE126,
+.quylam-thiep #HEADLINE127,
+.quylam-thiep #HEADLINE128,
+.quylam-thiep #HEADLINE129,
+.quylam-thiep #HEADLINE130,
+.quylam-thiep #HEADLINE131,
+.quylam-thiep #HEADLINE132,
+.quylam-thiep #HEADLINE133,
+.quylam-thiep #HEADLINE134,
+.quylam-thiep #HEADLINE135,
+.quylam-thiep #HEADLINE136,
+.quylam-thiep #HEADLINE137,
+.quylam-thiep #HEADLINE138,
+.quylam-thiep #HEADLINE138a,
+.quylam-thiep #HEADLINE138b,
+.quylam-thiep #HEADLINE146,
+.quylam-thiep #HEADLINE147,
+.quylam-thiep #HEADLINE148,
+.quylam-thiep #HEADLINE149,
+.quylam-thiep #HEADLINE150,
+.quylam-thiep #HEADLINE151,
+.quylam-thiep #HEADLINE152,
+.quylam-thiep #HEADLINE153,
+.quylam-thiep #HEADLINE154,
+.quylam-thiep #HEADLINE155,
+.quylam-thiep #HEADLINE156,
+.quylam-thiep #HEADLINE157,
+.quylam-thiep #HEADLINE158,
+.quylam-thiep #HEADLINE159 {
+  width: 29px;
+}
+.quylam-thiep #HEADLINE122 {
+  top: 1925px;
+  left: 143px;
+}
+.quylam-thiep #HEADLINE122 > .ladi-headline,
+.quylam-thiep #HEADLINE123 > .ladi-headline,
+.quylam-thiep #HEADLINE124 > .ladi-headline,
+.quylam-thiep #HEADLINE125 > .ladi-headline,
+.quylam-thiep #HEADLINE126 > .ladi-headline,
+.quylam-thiep #HEADLINE127 > .ladi-headline,
+.quylam-thiep #HEADLINE128 > .ladi-headline,
+.quylam-thiep #HEADLINE129 > .ladi-headline,
+.quylam-thiep #HEADLINE130 > .ladi-headline,
+.quylam-thiep #HEADLINE131 > .ladi-headline,
+.quylam-thiep #HEADLINE132 > .ladi-headline,
+.quylam-thiep #HEADLINE133 > .ladi-headline,
+.quylam-thiep #HEADLINE134 > .ladi-headline,
+.quylam-thiep #HEADLINE135 > .ladi-headline,
+.quylam-thiep #HEADLINE136 > .ladi-headline,
+.quylam-thiep #HEADLINE137 > .ladi-headline,
+.quylam-thiep #HEADLINE138 > .ladi-headline,
+.quylam-thiep #HEADLINE138a > .ladi-headline,
+.quylam-thiep #HEADLINE138b > .ladi-headline,
+.quylam-thiep #HEADLINE146 > .ladi-headline,
+.quylam-thiep #HEADLINE147 > .ladi-headline,
+.quylam-thiep #HEADLINE148 > .ladi-headline,
+.quylam-thiep #HEADLINE149 > .ladi-headline,
+.quylam-thiep #HEADLINE150 > .ladi-headline,
+.quylam-thiep #HEADLINE151 > .ladi-headline,
+.quylam-thiep #HEADLINE152 > .ladi-headline,
+.quylam-thiep #HEADLINE153 > .ladi-headline,
+.quylam-thiep #HEADLINE154 > .ladi-headline,
+.quylam-thiep #HEADLINE155 > .ladi-headline,
+.quylam-thiep #HEADLINE156 > .ladi-headline,
+.quylam-thiep #HEADLINE157 > .ladi-headline,
+.quylam-thiep #HEADLINE158 > .ladi-headline,
+.quylam-thiep #HEADLINE159 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 12.48px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE123 {
+  top: 1925px;
+  left: 195.75px;
+}
+.quylam-thiep #HEADLINE124 {
+  top: 1925px;
+  left: 248.5px;
+}
+.quylam-thiep #HEADLINE125 {
+  top: 1925px;
+  left: 301.25px;
+}
+.quylam-thiep #HEADLINE126 {
+  top: 1925px;
+  left: 354px;
+}
+.quylam-thiep #HEADLINE127 {
+  top: 1965px;
+  left: 37.5px;
+}
+.quylam-thiep #HEADLINE128 {
+  top: 1965px;
+  left: 90.25px;
+}
+.quylam-thiep #HEADLINE129 {
+  top: 1965px;
+  left: 143px;
+}
+.quylam-thiep #HEADLINE130 {
+  top: 1965px;
+  left: 195.75px;
+}
+.quylam-thiep #HEADLINE131 {
+  top: 1965px;
+  left: 248.5px;
+}
+.quylam-thiep #HEADLINE132 {
+  top: 1965px;
+  left: 301.25px;
+}
+.quylam-thiep #HEADLINE133 {
+  top: 1965px;
+  left: 354px;
+}
+.quylam-thiep #HEADLINE134 {
+  top: 2005px;
+  left: 37.5px;
+}
+.quylam-thiep #HEADLINE135 {
+  top: 2005px;
+  left: 90.25px;
+}
+.quylam-thiep #HEADLINE136 {
+  top: 2005px;
+  left: 143px;
+}
+.quylam-thiep #HEADLINE137 {
+  top: 2005px;
+  left: 195.75px;
+}
+.quylam-thiep #HEADLINE138 {
+  top: 2085px;
+  left: 248.5px;
+}
+.quylam-thiep #HEADLINE138a {
+  top: 2085px;
+  left: 300px;
+}
+.quylam-thiep #HEADLINE138b {
+  top: 2085px;
+  left: 353.5px;
+}
+.quylam-thiep #IMAGE56,
+.quylam-thiep #IMAGE56 > .ladi-image > .ladi-image-background {
+  width: 43.8px;
+  height: 43.8px;
+}
+.quylam-thiep #IMAGE56 {
+  top: 2075.25px;
+  left: 347.6px;
+}
+.quylam-thiep #IMAGE56 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/png-clipart-computer-icons-arrow-miscellaneous-angle-20250323082200-ub0dm.png");
+}
+.quylam-thiep #HEADLINE139,
+.quylam-thiep #HEADLINE140,
+.quylam-thiep #HEADLINE141,
+.quylam-thiep #HEADLINE142,
+.quylam-thiep #HEADLINE143,
+.quylam-thiep #HEADLINE144,
+.quylam-thiep #HEADLINE145 {
+  width: 52px;
+}
+.quylam-thiep #HEADLINE139 {
+  top: 1885px;
+  left: 25.5px;
+}
+.quylam-thiep #HEADLINE139 > .ladi-headline,
+.quylam-thiep #HEADLINE140 > .ladi-headline,
+.quylam-thiep #HEADLINE141 > .ladi-headline,
+.quylam-thiep #HEADLINE142 > .ladi-headline,
+.quylam-thiep #HEADLINE143 > .ladi-headline,
+.quylam-thiep #HEADLINE144 > .ladi-headline,
+.quylam-thiep #HEADLINE145 > .ladi-headline {
+  font-family: "Alex Brush", cursive;
+  font-size: 12.48px;
+  line-height: 1.6;
+  color: rgb(131, 4, 13);
+  text-align: center;
+}
+.quylam-thiep #HEADLINE140 {
+  top: 1885px;
+  left: 78.3333px;
+}
+.quylam-thiep #HEADLINE141 {
+  top: 1885px;
+  left: 131.167px;
+}
+.quylam-thiep #HEADLINE142 {
+  top: 1885px;
+  left: 184px;
+}
+.quylam-thiep #HEADLINE143 {
+  top: 1885px;
+  left: 236.833px;
+}
+.quylam-thiep #HEADLINE144 {
+  top: 1885px;
+  left: 289.667px;
+}
+.quylam-thiep #HEADLINE145 {
+  top: 1885px;
+  left: 342.5px;
+}
+.quylam-thiep #HEADLINE146 {
+  top: 2045px;
+  left: 248.5px;
+}
+.quylam-thiep #HEADLINE147 {
+  top: 2045px;
+  left: 301.25px;
+}
+.quylam-thiep #HEADLINE148 {
+  top: 2045px;
+  left: 354px;
+}
+.quylam-thiep #HEADLINE149 {
+  top: 2085px;
+  left: 37.5px;
+}
+.quylam-thiep #HEADLINE150 {
+  top: 2085px;
+  left: 90.25px;
+}
+.quylam-thiep #HEADLINE151 {
+  top: 2085px;
+  left: 143px;
+}
+.quylam-thiep #HEADLINE152 {
+  top: 2085px;
+  left: 195.75px;
+}
+.quylam-thiep #HEADLINE153 {
+  top: 2005px;
+  left: 248.5px;
+}
+.quylam-thiep #HEADLINE154 {
+  top: 2005px;
+  left: 301.25px;
+}
+.quylam-thiep #HEADLINE155 {
+  top: 2005px;
+  left: 354px;
+}
+.quylam-thiep #HEADLINE156 {
+  top: 2045px;
+  left: 37.5px;
+}
+.quylam-thiep #HEADLINE157 {
+  top: 2045px;
+  left: 90.25px;
+}
+.quylam-thiep #HEADLINE158 {
+  top: 2045px;
+  left: 143px;
+}
+.quylam-thiep #HEADLINE159 {
+  top: 2045px;
+  left: 195.75px;
+}
+.quylam-thiep #IMAGE14,
+.quylam-thiep #IMAGE14 > .ladi-image > .ladi-image-background {
+  width: 58.377px;
+  height: 58.377px;
+}
+.quylam-thiep #IMAGE14 {
+  top: 12.333px;
+  left: 0px;
+}
+.quylam-thiep #IMAGE14 > .ladi-image > .ladi-image-background {
+  background-image: url("./quylam/images/untitled-5-20250420024050-0e1lg.png");
+  filter: hue-rotate(255deg) saturate(2) brightness(1) contrast(1.3);
+}
+
+/* ----- keyframes (đổi tên ql-* tránh trùng với style.css) ----- */
+
+@-webkit-keyframes ql-flipInX {
+  0% {
+    -webkit-transform: perspective(400px) rotateX(90deg);
+    transform: perspective(400px) rotateX(90deg);
+    opacity: 0;
+  }
+
+  40% {
+    -webkit-transform: perspective(400px) rotateX(-10deg);
+    transform: perspective(400px) rotateX(-10deg);
+  }
+
+  70% {
+    -webkit-transform: perspective(400px) rotateX(10deg);
+    transform: perspective(400px) rotateX(10deg);
+  }
+
+  100% {
+    -webkit-transform: perspective(400px) rotateX(0);
+    transform: perspective(400px) rotateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ql-flipInX {
+  0% {
+    -webkit-transform: perspective(400px) rotateX(90deg);
+    -ms-transform: perspective(400px) rotateX(90deg);
+    transform: perspective(400px) rotateX(90deg);
+    opacity: 0;
+  }
+
+  40% {
+    -webkit-transform: perspective(400px) rotateX(-10deg);
+    -ms-transform: perspective(400px) rotateX(-10deg);
+    transform: perspective(400px) rotateX(-10deg);
+  }
+
+  70% {
+    -webkit-transform: perspective(400px) rotateX(10deg);
+    -ms-transform: perspective(400px) rotateX(10deg);
+    transform: perspective(400px) rotateX(10deg);
+  }
+
+  100% {
+    -webkit-transform: perspective(400px) rotateX(0);
+    -ms-transform: perspective(400px) rotateX(0);
+    transform: perspective(400px) rotateX(0);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes ql-fadeInUp {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateY(20px);
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes ql-fadeInUp {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateY(20px);
+    -ms-transform: translateY(20px);
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@-webkit-keyframes ql-flipInY {
+  0% {
+    -webkit-transform: perspective(400px) rotateY(90deg);
+    transform: perspective(400px) rotateY(90deg);
+    opacity: 0;
+  }
+
+  40% {
+    -webkit-transform: perspective(400px) rotateY(-10deg);
+    transform: perspective(400px) rotateY(-10deg);
+  }
+
+  70% {
+    -webkit-transform: perspective(400px) rotateY(10deg);
+    transform: perspective(400px) rotateY(10deg);
+  }
+
+  100% {
+    -webkit-transform: perspective(400px) rotateY(0);
+    transform: perspective(400px) rotateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ql-flipInY {
+  0% {
+    -webkit-transform: perspective(400px) rotateY(90deg);
+    -ms-transform: perspective(400px) rotateY(90deg);
+    transform: perspective(400px) rotateY(90deg);
+    opacity: 0;
+  }
+
+  40% {
+    -webkit-transform: perspective(400px) rotateY(-10deg);
+    -ms-transform: perspective(400px) rotateY(-10deg);
+    transform: perspective(400px) rotateY(-10deg);
+  }
+
+  70% {
+    -webkit-transform: perspective(400px) rotateY(10deg);
+    -ms-transform: perspective(400px) rotateY(10deg);
+    transform: perspective(400px) rotateY(10deg);
+  }
+
+  100% {
+    -webkit-transform: perspective(400px) rotateY(0);
+    -ms-transform: perspective(400px) rotateY(0);
+    transform: perspective(400px) rotateY(0);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes ql-rotateInDownRight {
+  0% {
+    -webkit-transform-origin: right bottom;
+    transform-origin: right bottom;
+    -webkit-transform: rotate(90deg);
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform-origin: right bottom;
+    transform-origin: right bottom;
+    -webkit-transform: rotate(0);
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ql-rotateInDownRight {
+  0% {
+    -webkit-transform-origin: right bottom;
+    -ms-transform-origin: right bottom;
+    transform-origin: right bottom;
+    -webkit-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform-origin: right bottom;
+    -ms-transform-origin: right bottom;
+    transform-origin: right bottom;
+    -webkit-transform: rotate(0);
+    -ms-transform: rotate(0);
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes ql-rotateInDownLeft {
+  0% {
+    -webkit-transform-origin: left bottom;
+    transform-origin: left bottom;
+    -webkit-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform-origin: left bottom;
+    transform-origin: left bottom;
+    -webkit-transform: rotate(0);
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ql-rotateInDownLeft {
+  0% {
+    -webkit-transform-origin: left bottom;
+    -ms-transform-origin: left bottom;
+    transform-origin: left bottom;
+    -webkit-transform: rotate(-90deg);
+    -ms-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform-origin: left bottom;
+    -ms-transform-origin: left bottom;
+    transform-origin: left bottom;
+    -webkit-transform: rotate(0);
+    -ms-transform: rotate(0);
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes ql-fadeInLeft {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateX(-20px);
+    transform: translateX(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes ql-fadeInLeft {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateX(-20px);
+    -ms-transform: translateX(-20px);
+    transform: translateX(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+
+@-webkit-keyframes ql-fadeInRight {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateX(20px);
+    transform: translateX(20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes ql-fadeInRight {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateX(40px);
+    -ms-transform: translateX(40px);
+    transform: translateX(40px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+  }
+}
+
+@-webkit-keyframes ql-pulse {
+  0% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+
+  50% {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes ql-pulse {
+  0% {
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    transform: scale(1);
+  }
+
+  50% {
+    -webkit-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    transform: scale(1.1);
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@-webkit-keyframes ql-fadeInDown {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateY(-20px);
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes ql-fadeInDown {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateY(-20px);
+    -ms-transform: translateY(-20px);
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
