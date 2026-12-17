@@ -1,0 +1,7 @@
+khach-moi/
+*.xlsx
+~$*
+__pycache__/
+.codegraph/
+.DS_Store
+Thumbs.db

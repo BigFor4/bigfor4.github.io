@@ -1,0 +1,463 @@
+/* Thiệp cưới — logic theo URL (?vitri=nhatrai|nhagai&khachmoi=Tên)
+ * Dữ liệu nằm trong config.js (window.WEDDING). */
+(function () {
+  "use strict";
+  var W = window.WEDDING;
+  if (!W) return;
+
+  // ---------- 1. Đọc URL ----------
+  var params = new URLSearchParams(window.location.search);
+  var vitri = normalizeSide(params.get("vitri") || params.get("ben"));
+  var khach = cleanName(params.get("khachmoi") || params.get("to") || "");
+  var ben = W.ben[vitri];
+
+  function normalizeSide(v) {
+    v = (v || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[^a-z]/g, "");
+    return v === "nhagai" || v === "gai" || v === "codau" ? "nhagai" : "nhatrai";
+  }
+
+  // "e khánh" -> "E Khánh" (chỉ viết hoa chữ đầu mỗi từ, giữ nguyên phần còn lại)
+  function cleanName(s) {
+    s = s.replace(/\s+/g, " ").trim().slice(0, 60);
+    return s.replace(/(^|\s)(\S)/g, function (m, sp, c) {
+      return sp + c.toUpperCase();
+    });
+  }
+
+  // ---------- 2. Dữ liệu hiển thị ----------
+  function vnDate(iso) {
+    var p = iso.split("-");
+    return p[2] + "." + p[1] + "." + p[0];
+  }
+  function gioChu(hhmm) {
+    var p = hhmm.split(":");
+    var g = +p[0] + " giờ";
+    return +p[1] ? g + " " + p[1] : g + " 00";
+  }
+
+  var le = Object.assign({}, ben.le, {
+    ngayVn: vnDate(ben.le.ngay),
+    gioChu: gioChu(ben.le.gio).toUpperCase(),
+  });
+  var tiec = Object.assign({}, W.tiec, { ngayVn: vnDate(W.tiec.ngay) });
+  var thangLe = +ben.le.ngay.split("-")[1];
+  var namLe = +ben.le.ngay.split("-")[0];
+
+  var data = {
+    khach: khach || "Quý Khách",
+    chuRe: W.chuRe,
+    coDau: W.coDau,
+    tenCapDoi: W.chuRe + " & " + W.coDau,
+    noiToChuc: ben.noiToChuc,
+    diaChi: ben.diaChi,
+    taiTuGia: "Tại tư gia " + ben.tenBen.toLowerCase(),
+    le: le,
+    tiec: tiec,
+    giaDinh: W.giaDinh,
+    qua: (W.qua || {})[vitri] || {},
+    lich: { tieuDe: "Tháng " + thangLe + " / " + namLe },
+  };
+
+  function lookup(path) {
+    return path.split(".").reduce(function (o, k) {
+      return o == null ? o : o[k];
+    }, data);
+  }
+
+  document.querySelectorAll("[data-bind]").forEach(function (el) {
+    var v = lookup(el.getAttribute("data-bind"));
+    if (v != null) el.textContent = v;
+  });
+  document.documentElement.setAttribute("data-vitri", vitri);
+  document.title =
+    (khach ? "Thân mời " + khach + " tham dự" : "Trân trọng kính mời tham dự") +
+    " lễ cưới " + W.chuRe + " & " + W.coDau;
+
+  // ---------- 3. Lịch tháng ----------
+  (function renderCalendar() {
+    var box = document.getElementById("tcCalendar");
+    if (!box) return;
+    var y = namLe, m = thangLe - 1;
+    var highlight = {};
+    [W.tiec.ngay, ben.le.ngay].forEach(function (d) {
+      var p = d.split("-");
+      if (+p[0] === y && +p[1] === m + 1) highlight[+p[2]] = true;
+    });
+    var mainDay = +ben.le.ngay.split("-")[2];
+    var html = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
+      .map(function (d) { return '<span class="tc_cal_h">' + d + "</span>"; })
+      .join("");
+    var first = (new Date(y, m, 1).getDay() + 6) % 7; // thứ 2 = 0
+    var days = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < first; i++) html += "<span></span>";
+    for (var d = 1; d <= days; d++) {
+      var cls = d === mainDay ? "tc_cal_main" : highlight[d] ? "tc_cal_mark" : "";
+      html += '<span class="' + cls + '">' + d + "</span>";
+    }
+    box.innerHTML = html;
+  })();
+
+  // ---------- 4. Đếm ngược + thêm vào lịch + chỉ đường ----------
+  function toDate(iso, hhmm) {
+    // giờ Việt Nam (UTC+7)
+    return new Date(iso + "T" + hhmm + ":00+07:00");
+  }
+  var leDate = toDate(ben.le.ngay, ben.le.gio);
+
+  (function countdown() {
+    var box = document.getElementById("tcCountdown");
+    if (!box) return;
+    var el = {};
+    box.querySelectorAll("[data-cd]").forEach(function (b) {
+      el[b.getAttribute("data-cd")] = b;
+    });
+    function tick() {
+      var s = Math.max(0, Math.floor((leDate - Date.now()) / 1000));
+      el.d.textContent = Math.floor(s / 86400);
+      el.h.textContent = Math.floor((s % 86400) / 3600);
+      el.m.textContent = Math.floor((s % 3600) / 60);
+      el.s.textContent = s % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  function gcalStamp(d) {
+    return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  }
+  var addCal = document.getElementById("tcAddCal");
+  if (addCal) {
+    addCal.href =
+      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(ben.le.ten + " " + W.chuRe + " & " + W.coDau) +
+      "&dates=" + gcalStamp(leDate) + "/" + gcalStamp(new Date(+leDate + 3 * 3600e3)) +
+      "&location=" + encodeURIComponent(ben.noiToChuc + ", " + ben.diaChi) +
+      "&details=" + encodeURIComponent(
+        tiec.ten + ": " + tiec.gio + " " + tiec.thu + " " + tiec.ngayVn + "\n" +
+        ben.le.ten + ": " + ben.le.gio + " " + ben.le.thu + " " + le.ngayVn
+      );
+  }
+  var dir = document.getElementById("tcDirection");
+  if (dir) dir.href = ben.map.link;
+  var mapFrame = document.getElementById("tcMap");
+  if (mapFrame) {
+    mapFrame.src =
+      "https://maps.google.com/maps?q=" + ben.map.lat + "," + ben.map.lng +
+      "&hl=vi&z=16&output=embed";
+  }
+
+  // ---------- 5. Hiện dần các khối khi cuộn ----------
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".tc_reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".tc_reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  // ---------- 6. Form xác nhận + lời chúc -> Google Forms ----------
+  var GF = W.googleForm || {};
+  var form = document.getElementById("rsvpForm");
+  var msg = document.getElementById("rsvpMsg");
+  if (form) {
+    form.ten.value = khach;
+    document.getElementById("rsvpBen").value = ben.tenBen === "Nhà Gái" ? "Nhà gái" : "Nhà trai";
+
+    var soNguoiRow = document.getElementById("rsvpSoNguoiRow");
+    form.querySelectorAll('input[name="thamDu"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        soNguoiRow.style.display = form.thamDu.value === "Có đi" ? "" : "none";
+      });
+    });
+
+    var ideaIdx = Math.floor(Math.random() * 100);
+    document.getElementById("rsvpIdea").addEventListener("click", function () {
+      var list = W.goiYLoiChuc || [];
+      if (!list.length) return;
+      form.loiChuc.value = list[ideaIdx++ % list.length];
+    });
+
+    var sentKey = "thiep_da_gui_" + vitri + "_" + khach;
+    if (localStorage.getItem(sentKey)) {
+      showMsg("Bạn đã gửi lời chúc rồi, cảm ơn bạn rất nhiều ❤ (gửi thêm vẫn được nhé)", true);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var entry = {
+        ten: form.ten.value.trim(),
+        ben: form.ben.value,
+        thamDu: form.thamDu.value,
+        soNguoi: form.thamDu.value === "Có đi" ? form.soNguoi.value : "0",
+        loiChuc: form.loiChuc.value.trim(),
+      };
+      if (!entry.ten || !entry.loiChuc) return;
+      var btn = document.getElementById("rsvpSubmit");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi...";
+
+      sendToGoogleForm(entry)
+        .then(function () {
+          localStorage.setItem(sentKey, "1");
+          showMsg(
+            entry.thamDu === "Có đi"
+              ? "Cảm ơn " + entry.ten + "! Hẹn gặp bạn trong ngày vui nhé ❤"
+              : "Cảm ơn lời chúc của " + entry.ten + " ❤",
+            true
+          );
+          form.loiChuc.value = "";
+          Wishes.pushNow({ ten: entry.ten, loiChuc: entry.loiChuc });
+        })
+        .catch(function () {
+          showMsg("Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp mình nhé!", false);
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Gửi lời chúc";
+        });
+    });
+  }
+
+  function showMsg(t, ok) {
+    if (!msg) return;
+    msg.textContent = t;
+    msg.className = "rsvp_msg " + (ok ? "ok" : "err");
+  }
+
+  function sendToGoogleForm(entry) {
+    if (!GF.formAction) {
+      console.warn("[thiệp] Chưa cấu hình googleForm.formAction trong config.js — lời chúc không được lưu.");
+      return new Promise(function (r) { setTimeout(r, 400); });
+    }
+    var body = new URLSearchParams();
+    Object.keys(GF.fields || {}).forEach(function (k) {
+      if (GF.fields[k]) body.append(GF.fields[k], entry[k] || "");
+    });
+    // Google Forms không trả CORS header => dùng no-cors (không đọc được phản hồi, nhưng dữ liệu vẫn vào form)
+    return fetch(GF.formAction, { method: "POST", mode: "no-cors", body: body });
+  }
+
+  // ---------- 7. Lời chúc chạy dần (đọc từ Google Sheet CSV) ----------
+  var Wishes = (function () {
+    var box = document.getElementById("wishes");
+    var toggle = document.getElementById("wishesToggle");
+    var list = [];
+    var idx = 0;
+    var timer = null;
+    var MAX = window.innerWidth < 500 ? 3 : 4;
+
+    // Ẩn bong bóng khi khách đang ở phần form để không che ô nhập
+    var rsvpEl = document.getElementById("rsvp");
+    if (rsvpEl && box && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        box.classList.toggle("over-form", es[0].isIntersecting);
+      }, { threshold: 0.05 }).observe(rsvpEl);
+    }
+    var hidden = localStorage.getItem("thiep_an_loi_chuc") === "1";
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function add(w) {
+      if (!box) return;
+      var el = document.createElement("div");
+      el.className = "wish";
+      el.innerHTML = "<b>" + esc(w.ten) + ":</b> " + esc(w.loiChuc);
+      box.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add("show"); });
+      var items = box.querySelectorAll(".wish:not(.out)");
+      // không hiện trùng một lời chúc 2 lần cùng lúc
+      if (items.length > Math.min(MAX, Math.max(list.length, 1))) {
+        var old = items[0];
+        old.classList.add("out");
+        setTimeout(function () { old.remove(); }, 600);
+      }
+    }
+
+    function next() {
+      if (!list.length) return;
+      add(list[idx % list.length]);
+      idx++;
+    }
+
+    function start() {
+      if (timer || !list.length) return;
+      next();
+      timer = setInterval(next, 2600);
+    }
+
+    function setHidden(h) {
+      hidden = h;
+      localStorage.setItem("thiep_an_loi_chuc", h ? "1" : "0");
+      if (box) box.classList.toggle("hidden", h);
+      if (toggle) toggle.classList.toggle("off", h);
+    }
+    setHidden(hidden);
+    if (toggle) toggle.addEventListener("click", function () { setHidden(!hidden); });
+
+    return {
+      set: function (arr) {
+        list = arr.filter(function (w) { return w.ten && w.loiChuc; });
+      },
+      start: start,
+      pushNow: function (w) {
+        list.splice(idx % (list.length || 1), 0, w);
+        add(w);
+        idx++;
+        if (!timer) start();
+      },
+    };
+  })();
+
+  function parseCsv(text) {
+    var rows = [], row = [], cur = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+        else if (c === '"') q = false;
+        else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cur); rows.push(row); row = []; cur = "";
+      } else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function loadWishes() {
+    var fallback = (W.loiChucMau || []).slice();
+    if (!W.wishesCsvUrl) return Promise.resolve(fallback);
+    var url = W.wishesCsvUrl + (W.wishesCsvUrl.indexOf("?") < 0 ? "?" : "&") + "_=" + Date.now();
+    return fetch(url)
+      .then(function (r) { if (!r.ok) throw r; return r.text(); })
+      .then(function (t) {
+        var rows = parseCsv(t);
+        if (rows.length < 2) return fallback;
+        var head = rows[0].map(function (h) { return h.toLowerCase(); });
+        var iTen = head.findIndex(function (h) { return h.indexOf("tên") >= 0; });
+        var iChuc = head.findIndex(function (h) { return h.indexOf("chúc") >= 0; });
+        if (iTen < 0 || iChuc < 0) return fallback;
+        var out = rows.slice(1).map(function (r) {
+          return { ten: (r[iTen] || "").trim(), loiChuc: (r[iChuc] || "").trim() };
+        }).filter(function (w) { return w.ten && w.loiChuc; });
+        return out.length ? out.reverse() : fallback; // mới nhất trước
+      })
+      .catch(function () { return fallback; });
+  }
+
+  // ---------- 8. Modal quà mừng: 1 ảnh của đúng bên ----------
+  (function gift() {
+    var modal = document.getElementById("gift");
+    if (!modal) return;
+    var q = data.qua;
+    var img = document.getElementById("giftImg");
+    function open() {
+      if (!img.src && q.anh) img.src = q.anh;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function close() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    document.querySelectorAll(".js_qr").forEach(function (b) { b.addEventListener("click", open); });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.closest(".gift_close")) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    var copyBtn = document.getElementById("giftCopy");
+    if (copyBtn) {
+      if (!q.soTaiKhoan) copyBtn.style.display = "none";
+      copyBtn.addEventListener("click", function () {
+        var done = function () { toast("Đã sao chép số tài khoản"); };
+        if (navigator.clipboard) navigator.clipboard.writeText(q.soTaiKhoan).then(done, done);
+        else done();
+      });
+    }
+  })();
+
+  function toast(t) {
+    var el = document.getElementById("copy-toast");
+    if (!el) return;
+    el.textContent = t;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("show"); }, 1400);
+  }
+
+  // ---------- 8b. Nút bật/tắt nhạc (cạnh nút lời chúc) ----------
+  (function music() {
+    var audio = document.getElementById("myAudio");
+    var btn = document.getElementById("musicToggle");
+    if (!audio || !btn) return;
+    function sync() {
+      var on = !audio.paused;
+      btn.classList.toggle("off", !on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.title = on ? "Tắt nhạc" : "Bật nhạc";
+    }
+    ["play", "playing", "pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, sync); });
+    btn.addEventListener("click", function (e) {
+      // không để sự kiện này lọt xuống js.js (nó tự phát nhạc khi bấm bất kỳ đâu)
+      e.stopPropagation();
+      if (audio.paused) {
+        window.__nhacDaTat = false;
+        audio.play().catch(function () {});
+      } else {
+        window.__nhacDaTat = true;
+        audio.pause();
+      }
+    });
+    sync();
+  })();
+
+  // ---------- 9. Cánh hoa rơi (nhà trai: lá xanh + hoa trắng, nhà gái: cánh đỏ + trắng) ----------
+  (function petals() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var layer = document.createElement("div");
+    layer.className = "petals";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+    var kinds = vitri === "nhagai"
+      ? ["p-red", "p-red", "p-rose", "p-white"]
+      : ["p-leaf", "p-leaf", "p-white", "p-white"];
+    var N = window.innerWidth < 500 ? 14 : 22;
+    for (var i = 0; i < N; i++) {
+      var p = document.createElement("i");
+      var size = 8 + Math.random() * 10;
+      p.className = "petal " + kinds[i % kinds.length];
+      p.style.left = Math.random() * 100 + "%";
+      p.style.width = size + "px";
+      p.style.height = size * 1.3 + "px";
+      p.style.animationDuration = 9 + Math.random() * 9 + "s, " + (2.5 + Math.random() * 2.5) + "s";
+      p.style.animationDelay = -Math.random() * 18 + "s, " + -Math.random() * 4 + "s";
+      p.style.opacity = 0.55 + Math.random() * 0.4;
+      layer.appendChild(p);
+    }
+  })();
+
+  var wishesReady = loadWishes().then(function (arr) { Wishes.set(arr); });
+  function startWishes() { wishesReady.then(Wishes.start); }
+  // Bắt đầu chạy lời chúc khi khách mở thiệp (bấm dấu niêm phong)
+  document.addEventListener("thiep:open", function () { setTimeout(startWishes, 1200); });
+  if (!document.querySelector(".quylam-scope")) startWishes();
+})();

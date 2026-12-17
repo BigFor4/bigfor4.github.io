@@ -114,7 +114,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const indicator = document.getElementById('audioIndicator');
   
     const playAudio = () => {
-      if (!audio.paused) return;
+      if (!audio.paused || window.__nhacDaTat) return; // khách đã chủ động tắt nhạc
   
       audio.play()
         .then(() => {
