@@ -5,3 +5,7 @@ __pycache__/
 .codegraph/
 .DS_Store
 Thumbs.db
+# ảnh gốc 1.5MB, trang dùng bản nén trong source/overlay/
+source/*Overlay*.png
+source/*overlay*.png
+source/*header*.png

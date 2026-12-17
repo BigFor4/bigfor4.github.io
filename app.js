@@ -118,10 +118,18 @@
     });
     function tick() {
       var s = Math.max(0, Math.floor((leDate - Date.now()) / 1000));
-      el.d.textContent = Math.floor(s / 86400);
-      el.h.textContent = Math.floor((s % 86400) / 3600);
-      el.m.textContent = Math.floor((s % 3600) / 60);
-      el.s.textContent = s % 60;
+      set(el.d, Math.floor(s / 86400));
+      set(el.h, Math.floor((s % 86400) / 3600));
+      set(el.m, Math.floor((s % 3600) / 60));
+      set(el.s, s % 60);
+    }
+    function set(node, v) {
+      v = String(v);
+      if (node.textContent === v) return;
+      node.textContent = v;
+      node.classList.remove("tick");
+      void node.offsetWidth; // chạy lại animation
+      node.classList.add("tick");
     }
     tick();
     setInterval(tick, 1000);
@@ -274,18 +282,60 @@
 
     function add(w) {
       if (!box) return;
-      var el = document.createElement("div");
-      el.className = "wish";
-      el.innerHTML = "<b>" + esc(w.ten) + ":</b> " + esc(w.loiChuc);
-      box.appendChild(el);
-      requestAnimationFrame(function () { el.classList.add("show"); });
-      var items = box.querySelectorAll(".wish:not(.out)");
-      // không hiện trùng một lời chúc 2 lần cùng lúc
-      if (items.length > Math.min(MAX, Math.max(list.length, 1))) {
-        var old = items[0];
+      var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+      var canAnimate = typeof Element !== "undefined" && Element.prototype.animate;
+
+      // F (First): nhớ vị trí các bong bóng đang hiện
+      var live = [].slice.call(box.querySelectorAll(".wish:not(.out)"));
+      var before = live.map(function (n) { return n.getBoundingClientRect().top; });
+
+      // Bong bóng cũ nhất rời đi: tách khỏi dòng chảy (absolute) để không kéo giật cả cột
+      var limit = Math.min(MAX, Math.max(list.length, 1));
+      if (live.length + 1 > limit) {
+        var old = live.shift();
+        before.shift();
+        var boxTop = box.getBoundingClientRect().top;
+        var r = old.getBoundingClientRect();
         old.classList.add("out");
-        setTimeout(function () { old.remove(); }, 600);
+        old.style.top = r.top - boxTop + "px";
+        old.style.width = r.width + "px";
+        if (canAnimate) {
+          old.animate(
+            [
+              { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
+              { opacity: 0, transform: "translateY(-36px) scale(0.92)", filter: "blur(3px)" },
+            ],
+            { duration: 900, easing: EASE, fill: "forwards" }
+          );
+        }
+        setTimeout(function () { old.remove(); }, 900);
       }
+
+      // Thêm bong bóng mới ở dưới cùng
+      var el = document.createElement("div");
+      el.className = "wish show";
+      el.innerHTML = '<span class="wish_heart">♥</span><b>' + esc(w.ten) + ":</b> " + esc(w.loiChuc);
+      box.appendChild(el);
+
+      // L + I + P: các bong bóng cũ trượt từ chỗ cũ lên chỗ mới thật mượt
+      if (!canAnimate) return;
+      live.forEach(function (n, i) {
+        var dy = before[i] - n.getBoundingClientRect().top;
+        if (Math.abs(dy) > 0.5) {
+          n.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "translateY(0)" }], {
+            duration: 900,
+            easing: EASE,
+          });
+        }
+      });
+      el.animate(
+        [
+          { opacity: 0, transform: "translateY(40px) scale(0.85)", filter: "blur(4px)" },
+          { opacity: 1, transform: "translateY(-4px) scale(1.02)", filter: "blur(0)", offset: 0.7 },
+          { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
+        ],
+        { duration: 1000, easing: EASE }
+      );
     }
 
     function next() {
@@ -297,7 +347,7 @@
     function start() {
       if (timer || !list.length) return;
       next();
-      timer = setInterval(next, 2600);
+      timer = setInterval(next, 3200);
     }
 
     function setHidden(h) {
@@ -429,6 +479,51 @@
     });
     sync();
   })();
+
+  // ---------- 8c. Lấp lánh trên ảnh bìa ----------
+  (function sparkles() {
+    var box = document.querySelector(".sparkles");
+    if (!box) return;
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("i");
+      var size = 6 + Math.random() * 10;
+      s.style.left = 8 + Math.random() * 84 + "%";
+      s.style.top = 10 + Math.random() * 70 + "%";
+      s.style.width = s.style.height = size + "px";
+      s.style.animationDelay = Math.random() * 3 + "s";
+      s.style.animationDuration = 2 + Math.random() * 2 + "s";
+      box.appendChild(s);
+    }
+  })();
+
+  // ---------- 8d. Nổ cánh hoa khi bấm dấu niêm phong ----------
+  document.addEventListener("thiep:open", function () {
+    if (!Element.prototype.animate) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = vitri === "nhagai"
+      ? ["#e2313e", "#b3141f", "#f7a3ac", "#fff", "#f3d9a4"]
+      : ["#9bb46a", "#6b8a3a", "#fff", "#f4f1e4", "#d8c58a"];
+    var burst = document.createElement("div");
+    burst.className = "burst";
+    document.body.appendChild(burst);
+    for (var i = 0; i < 36; i++) {
+      var p = document.createElement("i");
+      p.style.background = colors[i % colors.length];
+      burst.appendChild(p);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 120 + Math.random() * 220;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 80;
+      p.animate(
+        [
+          { transform: "translate(0,0) rotate(0) scale(0.4)", opacity: 1 },
+          { transform: "translate(" + dx + "px," + dy + "px) rotate(" + (Math.random() * 540) + "deg) scale(1)", opacity: 1, offset: 0.55 },
+          { transform: "translate(" + dx * 1.1 + "px," + (dy + 260) + "px) rotate(" + (Math.random() * 720) + "deg) scale(0.8)", opacity: 0 },
+        ],
+        { duration: 1800 + Math.random() * 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      );
+    }
+    setTimeout(function () { burst.remove(); }, 3000);
+  });
 
   // ---------- 9. Cánh hoa rơi (nhà trai: lá xanh + hoa trắng, nhà gái: cánh đỏ + trắng) ----------
   (function petals() {
