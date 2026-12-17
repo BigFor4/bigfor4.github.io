@@ -226,6 +226,7 @@
           );
           form.loiChuc.value = "";
           Wishes.pushNow({ ten: entry.ten, loiChuc: entry.loiChuc });
+          document.dispatchEvent(new Event("thiep:sent"));
         })
         .catch(function () {
           showMsg("Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp mình nhé!", false);
@@ -266,11 +267,15 @@
     var MAX = window.innerWidth < 500 ? 3 : 4;
 
     // Ẩn bong bóng khi khách đang ở phần form để không che ô nhập
-    var rsvpEl = document.getElementById("rsvp");
-    if (rsvpEl && box && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        box.classList.toggle("over-form", es[0].isIntersecting);
-      }, { threshold: 0.05 }).observe(rsvpEl);
+    // Ẩn bong bóng khi đang ở form hoặc phần cảm ơn cuối trang
+    var quiet = [document.getElementById("rsvp"), document.querySelector(".thank_container")].filter(Boolean);
+    if (quiet.length && box && "IntersectionObserver" in window) {
+      var seen = new Set();
+      var qio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+        box.classList.toggle("over-form", seen.size > 0);
+      }, { threshold: 0.05 });
+      quiet.forEach(function (el) { qio.observe(el); });
     }
     var hidden = localStorage.getItem("thiep_an_loi_chuc") === "1";
 
