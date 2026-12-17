@@ -709,7 +709,10 @@ html[data-vitri="nhagai"] {
 }
 .fab_group .wishes_toggle { color: var(--c-main) !important; }
 .fab_group .wishes_toggle.off { opacity: 0.55; filter: none; }
-html.quylam-locked .fab_group { display: none; }
+/* Màn phong bì: vẫn hiện nút nhạc (nổi trên lớp mở đầu), chỉ ẩn nút lời chúc */
+html.quylam-locked .fab_group { z-index: 9600; }
+html.quylam-locked .fab_group .wishes_toggle { display: none; }
+.fab_group .wishes_toggle { animation: tc-fade-up 0.6s var(--ease) both; }
 
 /* ---------- cánh hoa rơi ---------- */
 .petals {

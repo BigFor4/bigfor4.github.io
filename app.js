@@ -465,15 +465,27 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.title = on ? "Tắt nhạc" : "Bật nhạc";
     }
+    // Lần trước khách đã tắt nhạc => giữ tắt (js.js sẽ không tự phát nữa)
+    var KEY = "thiep_nhac";
+    if (localStorage.getItem(KEY) === "tat") {
+      window.__nhacDaTat = true;
+      audio.autoplay = false;
+      audio.removeAttribute("autoplay");
+      audio.pause();
+    }
     ["play", "playing", "pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, sync); });
+    // phòng trường hợp trình duyệt vẫn tự phát khi khách đã chọn tắt
+    audio.addEventListener("play", function () { if (window.__nhacDaTat) audio.pause(); });
     btn.addEventListener("click", function (e) {
       // không để sự kiện này lọt xuống js.js (nó tự phát nhạc khi bấm bất kỳ đâu)
       e.stopPropagation();
       if (audio.paused) {
         window.__nhacDaTat = false;
+        localStorage.setItem(KEY, "bat");
         audio.play().catch(function () {});
       } else {
         window.__nhacDaTat = true;
+        localStorage.setItem(KEY, "tat");
         audio.pause();
       }
     });
