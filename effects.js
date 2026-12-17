@@ -11,6 +11,81 @@
     ? ["#e2313e", "#b3141f", "#f7a3ac", "#ffffff", "#f3d9a4"]
     : ["#9bb46a", "#6b8a3a", "#ffffff", "#f4f1e4", "#d8c58a"];
 
+  // ---------- 0. Hoạ tiết trang trí nền: trăng khuyết, sao, vòng tròn, tim, hoa ----------
+  var SHAPES = {
+    moon: '<path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    star4: '<path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/>',
+    star5: '<path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/>',
+    ring: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    dashed: '<circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>',
+    dot: '<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+    heart: '<path fill="currentColor" d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5.7-8 11-8 11z"/>',
+    flower:
+      '<g fill="currentColor"><ellipse cx="12" cy="5.5" rx="3.2" ry="5"/><ellipse cx="12" cy="5.5" rx="3.2" ry="5" transform="rotate(72 12 12)"/>' +
+      '<ellipse cx="12" cy="5.5" rx="3.2" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="5.5" rx="3.2" ry="5" transform="rotate(216 12 12)"/>' +
+      '<ellipse cx="12" cy="5.5" rx="3.2" ry="5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.6" fill="#fff" opacity=".85"/>',
+    orbit:
+      '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 1.6"/>' +
+      '<circle cx="12" cy="2" r="1.1" fill="currentColor"/><circle cx="21.5" cy="15" r=".7" fill="currentColor"/>',
+  };
+  // số ngẫu nhiên có hạt giống => mỗi lần mở bố cục hoạ tiết giống nhau
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var MOTIONS = ["spin", "float", "twinkle", "sway"];
+  function decorate(el, opt) {
+    if (!el) return;
+    var R = rng(opt.seed || 7);
+    var layer = document.createElement("div");
+    layer.className = "deco" + (opt.dark ? " deco--dark" : "");
+    layer.setAttribute("aria-hidden", "true");
+    var kinds = opt.kinds || ["moon", "star4", "star5", "ring", "dot", "heart", "flower", "dashed"];
+    var html = "";
+    // vòng lớn quay chậm ở 2 góc + trăng khuyết lớn
+    (opt.big === false ? [] : [
+      { k: "orbit", x: -18, y: -14, s: opt.bigSize || 170, m: "spin", d: 60 },
+      { k: "dashed", x: 78, y: 70, s: (opt.bigSize || 170) * 0.8, m: "spin-r", d: 45 },
+      { k: "moon", x: 84, y: 6, s: 42, m: "sway", d: 9 },
+    ]).forEach(function (b) {
+      html += item(b.k, b.x, b.y, b.s, b.m, b.d, 0, "big");
+    });
+    for (var i = 0; i < (opt.count || 12); i++) {
+      var edge = R() < 0.75; // phần lớn nằm sát hai mép, ít che chữ
+      var x = edge ? (R() < 0.5 ? R() * 16 : 84 + R() * 14) : 18 + R() * 64;
+      var y = R() * 96;
+      var k = kinds[(R() * kinds.length) | 0];
+      var s = (k === "dot" ? 5 : 10) + R() * (edge ? 22 : 10);
+      var m = MOTIONS[(R() * MOTIONS.length) | 0];
+      html += item(k, x, y, s, m, 5 + R() * 9, -R() * 8, R() < 0.5 ? "c1" : "c2");
+    }
+    layer.innerHTML = html;
+    el.classList.add("has-deco");
+    el.insertBefore(layer, el.firstChild);
+  }
+  function item(k, x, y, s, m, d, delay, cls) {
+    return (
+      '<i class="d-' + m + " " + cls + '" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + "%;width:" + s.toFixed(0) +
+      "px;height:" + s.toFixed(0) + "px;--d:" + d.toFixed(1) + "s;--dl:" + delay.toFixed(1) + 's">' +
+      '<svg viewBox="0 0 24 24">' + SHAPES[k] + "</svg></i>"
+    );
+  }
+  if (!reduce) {
+    decorate($(".rsvp"), { dark: true, seed: 11, count: 16, bigSize: 220 });
+    $$(".tc_card").forEach(function (c, i) { decorate(c, { seed: 21 + i, count: 10 }); });
+    decorate($(".tc_cal"), { seed: 31, count: 9, kinds: ["star4", "star5", "moon", "dot", "ring"] });
+    decorate($(".tc_countdown"), { seed: 41, count: 8, big: false, kinds: ["star4", "dot", "moon", "ring"] });
+    decorate($(".tc_family"), { seed: 51, count: 8, kinds: ["heart", "flower", "dot", "star4"] });
+    decorate($(".moi_desc3"), { seed: 61, count: 8, kinds: ["flower", "heart", "dot", "star4"] });
+    decorate($(".gt_container"), { seed: 71, count: 12, bigSize: 240 });
+    decorate($(".album_container"), { seed: 81, count: 10, big: false, kinds: ["star4", "heart", "dot", "moon"] });
+    decorate($(".gift_box"), { seed: 91, count: 8, big: false, kinds: ["star4", "heart", "dot"] });
+  }
+
   // ---------- 1. Gắn kiểu hiệu ứng cho từng phần ----------
   function tag(sel, fx) { $$(sel).forEach(function (el) { el.setAttribute("data-fx", fx); }); }
   tag(".gt_img", "shine");

@@ -296,3 +296,58 @@ html.fx-noscroll { overflow: hidden; }
   }
   .quylam-scope .ql_guest, .tc_hero_names span { clip-path: none !important; }
 }
+
+/* ==========================================================================
+   HOẠ TIẾT TRANG TRÍ NỀN (trăng khuyết, sao, vòng, tim, hoa) — tạo bởi effects.js
+   Nằm dưới chữ (z-index:-1 trong khối isolate) nên không bao giờ che nội dung.
+   ========================================================================== */
+.has-deco { position: relative; isolation: isolate; }
+.album_container.has-deco { padding-top: 12px !important; }
+.deco {
+  position: absolute !important;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.deco i {
+  position: absolute;
+  display: block;
+  translate: -50% -50%;
+  opacity: 0.55;
+}
+.deco svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.deco .c1 { color: var(--c-light); }
+.deco .c2 { color: var(--c-gold); }
+.deco .big { color: var(--c-light); opacity: 0.28; translate: 0 0; }
+.deco--dark .c1 { color: #fff; opacity: 0.4; }
+.deco--dark .c2 { color: #fff1c9; opacity: 0.55; }
+.deco--dark .big { color: #fff; opacity: 0.22; }
+
+/* chuyển động */
+.d-spin svg { animation: deco-spin var(--d) linear var(--dl, 0s) infinite; }
+.d-spin-r svg { animation: deco-spin var(--d) linear var(--dl, 0s) infinite reverse; }
+.d-float { animation: deco-float var(--d) ease-in-out var(--dl, 0s) infinite; }
+.d-float svg { animation: deco-spin calc(var(--d) * 3) linear infinite; }
+.d-twinkle { animation: deco-twinkle calc(var(--d) * 0.6) ease-in-out var(--dl, 0s) infinite; }
+.d-sway { animation: deco-sway var(--d) ease-in-out var(--dl, 0s) infinite; transform-origin: 50% 10%; }
+@keyframes deco-spin { to { transform: rotate(360deg); } }
+@keyframes deco-float {
+  0%, 100% { transform: translateY(0) ; }
+  50% { transform: translateY(-14px); }
+}
+@keyframes deco-twinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.15; }
+  50% { transform: scale(1) rotate(45deg); opacity: 0.85; }
+}
+@keyframes deco-sway {
+  0%, 100% { transform: rotate(-16deg) translateY(0); }
+  50% { transform: rotate(16deg) translateY(-6px); }
+}
+
+/* bỏ chấm tròn ở góc thẻ (thay bằng hoạ tiết) */
+.tc_card::after,
+.tc_card.fx-in::after { display: none !important; }
