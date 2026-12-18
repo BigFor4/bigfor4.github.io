@@ -6,8 +6,7 @@
   --rsvp-line: #d9e0cf;
   --rsvp-selected: #edf2e6;
   --rsvp-gold: #e7d3a2;
-  --rsvp-flower-top: url("./source/florals/ivory-rose-upper-right.png");
-  --rsvp-flower-bottom: url("./source/florals/ivory-roses-lower-left.png");
+  --rsvp-flower-bottom: url("./source/florals/sage-rsvp-bloom.png");
   position: relative;
   isolation: isolate;
   width: calc(100% - 24px);
@@ -29,8 +28,7 @@ html[data-vitri="nhagai"] .rsvp {
   --rsvp-line: #ead6d5;
   --rsvp-selected: #f9e8e9;
   --rsvp-gold: #f1d6ac;
-  --rsvp-flower-top: url("./source/florals/burgundy-rose-upper-right.png");
-  --rsvp-flower-bottom: url("./source/florals/burgundy-roses-lower-left.png");
+  --rsvp-flower-bottom: url("./source/florals/red-rsvp-bloom.png");
   background: radial-gradient(ellipse at 18% 0%, #ad5c66 0, transparent 48%),
     linear-gradient(150deg, var(--rsvp-mid), var(--rsvp-forest));
 }
@@ -61,12 +59,12 @@ html[data-vitri="nhagai"] .rsvp {
 .rsvp_flower--top {
   right: -12px;
   top: -24px;
-  background-image: var(--rsvp-flower-top);
+  display: none;
   transform-origin: top right;
 }
 .rsvp_flower--bottom {
-  left: -28px;
-  bottom: -30px;
+  left: 5px;
+  bottom: 0;
   background-image: var(--rsvp-flower-bottom);
   transform-origin: bottom left;
   animation-delay: -4s;
@@ -307,7 +305,7 @@ html[data-vitri="nhagai"] .rsvp {
   .rsvp::before { inset: 6px; border-radius: 19px; }
   .rsvp_header { padding: 0 8px; margin-bottom: 20px; }
   .rsvp_flower--top { width: 116px; right: -35px; top: -18px; opacity: .8; }
-  .rsvp_flower--bottom { width: 130px; left: -35px; bottom: -22px; }
+  .rsvp_flower--bottom { width: 88px; left: 4px; bottom: 0; }
   .rsvp_form { gap: 15px; border-radius: 16px; padding: 16px 14px; }
   .rsvp_field > label { font-size: 12px; }
   .rsvp_form select { flex-basis: 65px; width: 65px; }

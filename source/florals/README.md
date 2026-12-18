@@ -13,3 +13,22 @@ Generated using the built-in imagegen editing tool with the corresponding ivory 
 - `burgundy-rose-upper-right.png`: Edit the transparent upper-right corner for the same burgundy red theme. Change only the large ivory rose and both rosebuds to deep crimson / burgundy. Preserve composition, silhouette, green foliage, white baby's breath, scale, texture and transparency. No new objects or lettering.
 
 Both palettes use identical CSS corner anchors. The lower-left ornament hugs the bride photo's rounded lower-left corner. The upper-right ornament is rotated -90 degrees to hug the groom photo's rounded upper-left corner. The ornament shares the photo's rotated wrapper so hover and responsive resizing keep the attachment aligned.
+
+## New distinct botanical decorations (both palettes)
+
+Six newly generated photographic floral assets per palette, cropped from two
+transparent sprite sheets and saved as individual PNGs. Each is used in one
+specific section; the original rose cutouts now remain on the portraits only.
+
+| Asset suffix | Sage / groom | Red / bride | Placement |
+| --- | --- | --- | --- |
+| intro-sweep | Lisianthus | Sweet pea | Introduction, upper left |
+| intro-spray | Jasmine | Cherry blossom | Introduction, upper right |
+| invite-bloom | Ranunculus and olive | Dahlia and olive | Reception invitation, upper right |
+| ceremony-spray | Chamomile and daisies | Camellia and baby's breath | Ceremony, lower left |
+| album-crescent | Magnolia | Orchid | Album, centered above heading |
+| rsvp-bloom | Peony and hydrangea | Red and blush peonies | RSVP, lower left |
+
+The artwork is rendered as transparent backgrounds and keeps the existing
+motion and reduced-motion settings. No shared floral corner is reused across
+these sections.

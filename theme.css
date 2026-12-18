@@ -103,67 +103,88 @@ body {
   50% { box-shadow: 0 0 0 10px transparent; }
 }
 
-/* Airy botanical header: small, opposite rose sprays and a fine gold seam.
-   No full-width draped ribbon competing with the portraits or album. */
+/* Separate new botanical compositions: an asymmetrical introduction and
+   a centered album garland, not repeated mirrored flower corners. */
+:root {
+  --intro-sweep: url("./source/florals/sage-intro-sweep.png");
+  --intro-spray: url("./source/florals/sage-intro-spray.png");
+  --album-crescent: url("./source/florals/sage-album-crescent.png");
+}
+html[data-vitri="nhagai"] {
+  --intro-sweep: url("./source/florals/red-intro-sweep.png");
+  --intro-spray: url("./source/florals/red-intro-spray.png");
+  --album-crescent: url("./source/florals/red-album-crescent.png");
+}
 .floral-header {
   position: relative;
-  height: clamp(45px, 9vw, 76px);
+  height: clamp(62px, 13vw, 95px);
   width: 100%;
   pointer-events: none;
   z-index: 2;
 }
-.floral-header_left, .floral-header_right {
+.floral-header--top {
+  /* The corner blooms frame the heading rather than occupy a separate row. */
+  height: clamp(29px, 4.5vw, 40px);
+}
+.floral-header_left, .floral-header_right, .floral-header_center {
   position: absolute;
-  top: -5px;
-  width: clamp(74px, 20%, 132px);
-  aspect-ratio: 1;
-  background: var(--floral-corner) center / contain no-repeat;
-  transform-origin: top center;
-  filter: drop-shadow(0px 3px 4px var(--c-shadow));
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 3px 4px var(--c-shadow));
   animation: floral-header-sway 7.5s ease-in-out infinite;
 }
 .floral-header_left {
-  left: 4px;
-  scale: -1 1;
+  left: 12px; top: 12px;
+  width: clamp(84px, 21%, 140px); height: clamp(46px, 11vw, 75px);
+  background-image: var(--intro-sweep);
+  background-position: left top;
+  rotate: -4deg;
+  transform-origin: 12% 20%;
 }
 .floral-header_right {
-  right: 5px;
-  width: clamp(62px, 17%, 113px);
+  right: 12px; top: 9px;
+  width: clamp(67px, 15%, 102px); height: clamp(58px, 13vw, 86px);
+  background-image: var(--intro-spray);
+  background-position: right top;
+  rotate: 2deg;
+  transform-origin: 90% 12%;
   animation-delay: -3.6s;
 }
 .floral-header_line {
-  position: absolute;
-  top: 43%;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: absolute; top: 48%; left: 50%; translate: -50% 0;
+  width: 27%;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 .floral-header_line::before, .floral-header_line::after {
-  content: "";
-  width: clamp(26px, 6vw, 52px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--c-gold));
+  content: ""; flex: 1 1 auto; height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-gold) 75%, transparent));
 }
 .floral-header_line::after { transform: scaleX(-1); }
 .floral-header_line i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--c-gold);
-  rotate: 45deg;
+  display: block; flex: none; width: 7px; height: 7px;
+  border: 1px solid var(--c-gold); rotate: 45deg;
   animation: floral-header-glimmer 3.5s ease-in-out infinite;
 }
+.floral-header--divider { height: clamp(70px, 14vw, 104px); }
+@media (max-width: 420px) {
+  .floral-header--top { height: 45px; }
+  .floral-header_left { left: 10px; top: 9px; }
+  .floral-header_right { right: 10px; top: 7px; }
+}
+.floral-header_center {
+  left: 50%; top: 8px; translate: -50% 0;
+  width: clamp(140px, 43%, 260px); height: 100%;
+  background-image: var(--album-crescent);
+  transform-origin: 50% 70%;
+  animation-duration: 9s;
+}
 @keyframes floral-header-sway {
-  0%,100% { rotate: -1.5deg; }
-  50% { rotate: 2.5deg; }
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
 }
 @keyframes floral-header-glimmer {
   0%,100% { opacity: .5; transform: scale(.8); }
   50% { opacity: 1; transform: scale(1.2); }
 }
-
 /* ---------- A clean photograph with its caption outside the frame ---------- */
 .tc { background: var(--c-soft) !important; }
 .tc_hero { padding: 12px 0 10px; overflow: visible; border-radius: 0; }

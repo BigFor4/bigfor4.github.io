@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="./quylam.css?v=19.9" />
     <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
     <link rel="stylesheet" href="./app.css?v=9" />
-    <link rel="stylesheet" href="./theme.css?v=19" />
-    <link rel="stylesheet" href="./effects.css?v=20" />
-    <link rel="stylesheet" href="./rsvp.css?v=1" />
+    <link rel="stylesheet" href="./theme.css?v=22" />
+    <link rel="stylesheet" href="./effects.css?v=24" />
+    <link rel="stylesheet" href="./rsvp.css?v=2" />
     <link rel="stylesheet" href="./frames.css?v=5" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
@@ -66,7 +66,7 @@
       <img src="./source/volume.svg" alt="" />
     </div>
 
-<div class="gt_container wedding-frame">
+    <div class="gt_container wedding-frame">
       <span class="frame-trim" aria-hidden="true"></span>
       <div class="floral-header floral-header--top" aria-hidden="true"><span class="floral-header_left"></span><span class="floral-header_line"><i></i></span><span class="floral-header_right"></span></div>
       <div class="gt_des font_montserrat">Giới thiệu</div>
@@ -117,23 +117,6 @@
                   Tới dự tiệc mừng lễ thành hôn<br />cùng gia đình chúng tôi
                 </p>
               </div>
-              <div id="IMAGE4" class="ladi-element">
-                <div class="ladi-image">
-                  <div class="ladi-image-background"></div>
-                </div>
-              </div>
-              <div id="GROUP4" class="ladi-element">
-                <div class="ladi-group">
-                  <div id="IMAGE6" class="ladi-element">
-                    <div class="ladi-image">
-                      <div class="ladi-image-background"></div>
-                    </div>
-                  </div>
-                  <div id="BOX1" class="ladi-element">
-                    <div class="ladi-box ladi-transition"></div>
-                  </div>
-                </div>
-              </div>
               <div id="IMAGE8" class="ladi-element">
                 <div class="ladi-image ladi-transition">
                   <div class="ladi-image-background"></div>
@@ -144,22 +127,42 @@
                   <div class="ladi-image-background"></div>
                 </div>
               </div>
-              <div id="IMAGE5" class="ladi-element">
-                <div class="ladi-image">
-                  <div class="ladi-image-background"></div>
-                  <p id="dear-text" data-bind="tenCapDoi"></p>
+              <div class="ql-envelope ladi-element">
+                <div id="IMAGE4" class="ladi-element">
+                  <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                  </div>
                 </div>
+                <div class="ql-envelope-flap ladi-element" aria-hidden="true"></div>
+                <div id="GROUP4" class="ladi-element">
+                  <div class="ladi-group">
+                    <div id="IMAGE6" class="ladi-element">
+                      <div class="ladi-image">
+                        <div class="ladi-image-background"></div>
+                      </div>
+                    </div>
+                    <div id="BOX1" class="ladi-element">
+                      <div class="ladi-box ladi-transition"></div>
+                    </div>
+                  </div>
+                </div>
+                <div id="IMAGE5" class="ladi-element">
+                  <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                    <p id="dear-text" data-bind="tenCapDoi"></p>
+                  </div>
+                </div>
+                <a href="#thiep" id="IMAGE9" class="ladi-element js_quylam_next">
+                  <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                  </div>
+                </a>
+                <a href="#thiep" id="IMAGE10" class="ladi-element js_quylam_next">
+                  <div class="ladi-image">
+                    <div class="ladi-image-background"></div>
+                  </div>
+                </a>
               </div>
-              <a href="#thiep" id="IMAGE9" class="ladi-element js_quylam_next">
-                <div class="ladi-image">
-                  <div class="ladi-image-background"></div>
-                </div>
-              </a>
-              <a href="#thiep" id="IMAGE10" class="ladi-element js_quylam_next">
-                <div class="ladi-image">
-                  <div class="ladi-image-background"></div>
-                </div>
-              </a>
               <div id="HEADLINE5" class="ladi-element">
                 <p class="ladi-headline ladi-transition" data-bind="le.ngayVn"></p>
                 <p
@@ -216,7 +219,7 @@
         <p class="tc_italic">Rất hân hạnh được đón tiếp!</p>
       </div>
 
-      <div class="tc_card tc_reveal wedding-frame">
+      <div class="tc_card tc_card--ceremony tc_reveal wedding-frame">
         <span class="frame-trim" aria-hidden="true"></span>
         <p class="tc_script tc_title" data-bind="le.ten"></p>
         <p class="tc_caps tc_small">Được tổ chức tại:</p>
@@ -409,7 +412,7 @@
 
     <section class="album_frame wedding-frame" aria-label="Album ảnh cưới">
       <span class="frame-trim" aria-hidden="true"></span>
-      <div class="floral-header floral-header--divider" aria-hidden="true"><span class="floral-header_left"></span><span class="floral-header_line"><i></i></span><span class="floral-header_right"></span></div>
+      <div class="floral-header floral-header--divider" aria-hidden="true"><span class="floral-header_center"></span></div>
       <div class="album_header">
         <span>Album ảnh cưới</span>
         <div class="line"></div>

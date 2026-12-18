@@ -2,15 +2,97 @@
 :root {
   --motion-ease: cubic-bezier(.22,1,.36,1);
   --motion-duration: .6s;
-  --floral-corner: url("./source/florals/ivory-rose-upper-right.png");
-  --floral-base: url("./source/florals/ivory-roses-lower-left.png");
+  --floral-corner: url("./source/florals/sage-invite-bloom.png");
+  --floral-ceremony: url("./source/florals/sage-ceremony-spray.png");
 }
 html[data-vitri="nhagai"] {
-  --floral-corner: url("./source/florals/burgundy-rose-upper-right.png");
-  --floral-base: url("./source/florals/burgundy-roses-lower-left.png");
+  --floral-corner: url("./source/florals/red-invite-bloom.png");
+  --floral-ceremony: url("./source/florals/red-ceremony-spray.png");
 }
 
-/* Envelope: the seal breathes and its light ring invites interaction. */
+/* Envelope: the original textured paper is split at its fold. The flap
+   starts shut, lifts behind the picture, then the photo rises from the pocket. */
+.quylam-scope #SECTION1.ladi-animation { animation: none; }
+.quylam-scope .ql-envelope {
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+  --envelope-open-delay: 1.85s;
+  --envelope-open-duration: 1.8s;
+  --envelope-photo-delay: calc(var(--envelope-open-delay) + var(--envelope-open-duration));
+  --envelope-photo-duration: 1.65s;
+  --envelope-cue-delay: calc(var(--envelope-photo-delay) + var(--envelope-photo-duration));
+}
+.quylam-scope #SECTION1.ladi-animation .ql-envelope {
+  animation: ql-envelope-enter 1.4s cubic-bezier(.22,.61,.36,1) .08s both;
+}
+@keyframes ql-envelope-enter {
+  from { opacity: 0; transform: translateY(24px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.quylam-scope #IMAGE4 { z-index: 1; clip-path: inset(167px 0 0 0); }
+.quylam-scope .ql-envelope-flap {
+  left: 45.8235px;
+  top: 180.082px;
+  width: 333.059px;
+  height: 168px;
+  background: url("./quylam/images/untitled-1_0001_layer-1-20250801095835-raafo-1.png") left top / 333.059px 401.336px no-repeat;
+  filter: var(--env-filter);
+  transform-origin: center bottom;
+  transform: rotateX(0deg);
+  z-index: 2;
+  pointer-events: none;
+}
+.quylam-scope #SECTION1.ladi-animation .ql-envelope-flap {
+  animation: ql-flap-open var(--envelope-open-duration) cubic-bezier(.37,0,.63,1) var(--envelope-open-delay) both;
+}
+@keyframes ql-flap-open {
+  0% { transform: perspective(900px) rotateX(180deg) scaleY(.72); z-index: 5; }
+  49% { z-index: 5; }
+  50% { z-index: 2; }
+  100% { transform: perspective(900px) rotateX(0deg) scaleY(1); z-index: 2; }
+}
+.quylam-scope #GROUP4 { z-index: 3; clip-path: inset(-8px -8px -65px -8px); }
+.quylam-scope #GROUP4.ladi-animation > .ladi-group {
+  animation: ql-photo-rise var(--envelope-photo-duration) cubic-bezier(.37,0,.33,1) var(--envelope-photo-delay) both,
+    wedding-float 5s ease-in-out var(--envelope-cue-delay) infinite;
+}
+@keyframes ql-photo-rise {
+  0% { transform: translateY(125px); opacity: 0; }
+  20% { opacity: .25; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.quylam-scope #IMAGE5 { z-index: 4; }
+/* The pocket's V-shaped cutout has its own diagonal edges. While the
+   envelope is shut, cover those edges with a seamless crop of the same
+   paper texture so only the closed flap's two folds remain visible. */
+.quylam-scope #IMAGE5 > .ladi-image::before {
+  content: "";
+  position: absolute;
+  inset: 0 2px auto;
+  height: 168px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("./quylam/images/untitled-1_0000_layer-2-20250801095842-1l7ga-1.png") -357px -344px / 1041px 722px no-repeat;
+  filter: var(--env-filter);
+  mask-image: linear-gradient(#000 0 72%, transparent 100%);
+  opacity: 0;
+}
+.quylam-scope #SECTION1.ladi-animation #IMAGE5 > .ladi-image::before {
+  animation: ql-pocket-uncover var(--envelope-open-duration) ease-in-out var(--envelope-open-delay) both;
+}
+@keyframes ql-pocket-uncover {
+  0% { opacity: 1; }
+  24% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+.quylam-scope #dear-text { z-index: 2; }
+.quylam-scope #IMAGE9 { z-index: 6; }
+.quylam-scope #IMAGE10 { z-index: 7; }
+.quylam-scope #IMAGE9.ladi-animation > .ladi-image { animation-delay: var(--envelope-cue-delay); }
+.quylam-scope #IMAGE10.ladi-animation { animation: ql-hand-appear .5s ease var(--envelope-cue-delay) both; }
+@keyframes ql-hand-appear { from { opacity: 0; } to { opacity: 1; } }
+/* The seal remains clickable at any time (even during the animation). */
 .quylam-scope .ql_guest {
   clip-path: inset(0 100% 0 0);
   animation: wedding-write 1.6s ease .8s forwards, tc-shine 6s linear 2.4s infinite !important;
@@ -26,11 +108,9 @@ html[data-vitri="nhagai"] {
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  animation: wedding-halo 2.4s ease-out .8s infinite;
+  animation: wedding-halo 2.4s ease-out var(--envelope-cue-delay) infinite;
 }
-.quylam-scope #IMAGE9::after { animation-delay: 1.8s; }
-.quylam-scope #GROUP4.ladi-animation > .ladi-group { animation: wedding-float 5s ease-in-out 1.7s infinite; }
-.quylam-scope #IMAGE5 > .ladi-image { animation: wedding-float 6s ease-in-out 2s infinite; }
+.quylam-scope #IMAGE9::after { animation-delay: calc(var(--envelope-cue-delay) + 1s); }
 @keyframes wedding-halo { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.75); opacity: 0; } }
 @keyframes wedding-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
@@ -105,9 +185,9 @@ html[data-vitri="nhagai"] {
   display: block;
   content: "";
   position: absolute;
-  top: -19px; right: -18px;
-  width: clamp(80px, 22%, 135px);
-  height: clamp(80px, 22vw, 135px);
+  top: 7px; right: 9px;
+  width: clamp(75px, 20%, 126px);
+  height: clamp(56px, 15vw, 98px);
   background: var(--floral-corner) center / contain no-repeat;
   border-radius: 0;
   opacity: .64;
@@ -116,6 +196,13 @@ html[data-vitri="nhagai"] {
   transform-origin: top right;
 }
 .tc_card.fx-in::after { animation: wedding-swing 8s ease-in-out infinite; }
+.tc_card.tc_card--ceremony { padding-bottom: 62px; }
+.tc_card--ceremony::after {
+  background-image: var(--floral-ceremony);
+  right: auto; left: 9px; top: auto; bottom: 6px;
+  opacity: .64; transform-origin: bottom left;
+}
+.tc_card--ceremony.fx-in::after { animation-delay: -3.5s; }
 .tc_card.fx-in > :not(.fx-accents):not(.frame-trim) {
   animation: wedding-rise .6s var(--motion-ease) calc(var(--i,0) * 55ms + 100ms) both;
 }
@@ -421,7 +508,8 @@ html.fx-noscroll { overflow: hidden; }
 
 @media(max-width: 420px) {
   .tc_card { padding: 30px 17px 23px; }
-  .tc_card::after { width: 90px; height: 90px; top: -20px; right: -20px; opacity: .44; }
+  .tc_card::after { width: 62px; height: 48px; opacity: .65; }
+  .tc_card.tc_card--ceremony { padding-bottom: 49px; }
   .tc_countdown { padding: 20px 9px; }
   .tc_cd b { font-size: 21px !important; }
   .tc_family { padding: 20px 9px; }
