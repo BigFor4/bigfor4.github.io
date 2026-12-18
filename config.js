@@ -117,7 +117,7 @@ window.WEDDING = {
     "Chúc cô dâu chú rể sớm có tin vui, gia đình nhỏ luôn ngập tràn tiếng cười.",
     "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Chúc mừng hai bạn!",
   ],
-  wishesCsvUrl: "", // Publish ONLY names + wishes from the LoiChuc tab as CSV.
+  wishesCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSKdJfyNqee4d2lqEpzJ3oNrSeZQqvMBHqW-zYYTy67_PGmVlFcaskFdnETdlAWLVi2LMmXOI4kL7Aq/pub?gid=874550729&single=true&output=csv", // Chỉ tab LoiChuc (tên + lời chúc).
   wishesColumns: { ten: "Tên", loiChuc: "Lời chúc" },
   wishesRefreshMs: 60000,
 };
