@@ -62,10 +62,10 @@ html[data-vitri="nhagai"] {
 .portrait[data-fx="portrait-right"]:not(.fx-in) { transform: translate(24px,20px) rotate(3deg); }
 .portrait[data-fx="portrait-right"] { transition-delay: .14s; }
 .portrait.fx-in figcaption { animation: wedding-rise .65s var(--motion-ease) .22s both; }
-.portrait--groom.fx-in figcaption { animation-delay: .35s; }
-.portrait--bride .portrait-floral { transform-origin: 20% 85%; }
+.portrait--bride.fx-in figcaption { animation-delay: .35s; }
+.portrait--groom .portrait-floral { transform-origin: 20% 85%; }
 .portrait.fx-in .portrait-frame { animation: wedding-portrait-float 4s ease-in-out infinite; }
-.portrait--groom.fx-in .portrait-frame { animation-delay: -2s; }
+.portrait--bride.fx-in .portrait-frame { animation-delay: -2s; }
 .portrait.fx-in .gt_img img { animation: wedding-photo-breathe 7s ease-in-out infinite; }
 /* The flower is attached to the moving frame (no independent movement). */
 @keyframes wedding-portrait-float {
@@ -121,7 +121,36 @@ html[data-vitri="nhagai"] {
 }
 .tc_card .tc_dots { transform-origin: center; }
 .tc_card.fx-in .tc_dots { animation: wedding-line .85s var(--motion-ease) .28s both; }
-.tc_couple { font-size: clamp(40px, 9vw, 54px); }
+.tc_couple {
+  font-size: clamp(40px, 9vw, 54px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.08;
+}
+.tc_couple_name { display: block; padding-inline: 8px; }
+.tc_couple_join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--c-gold);
+  line-height: 1;
+}
+.tc_couple_join::before, .tc_couple_join::after {
+  content: "";
+  width: clamp(24px, 9vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-gold));
+}
+.tc_couple_join::after { transform: scaleX(-1); }
+.tc_couple_amp {
+  display: block;
+  font: clamp(29px, 6vw, 37px)/1 "Great Vibes", cursive;
+  color: var(--c-gold);
+  animation: wedding-amp-pulse 2.4s ease-in-out infinite;
+}
 .tc_time b { font-size: clamp(20px, 4.6vw, 28px); }
 .tc_bigdate { font-size: clamp(28px, 6vw, 38px); font-variant-numeric: tabular-nums; }
 
@@ -270,19 +299,21 @@ html[data-vitri="nhagai"] {
 .fx-celestial .motif {
   left: auto;
   top: var(--y);
-  width: var(--size);
-  height: var(--size);
+  width: calc(var(--size) * var(--placed-scale, 1));
+  height: calc(var(--size) * var(--placed-scale, 1));
   translate: -50% -50%;
   opacity: .65;
   color: var(--motif-main);
   will-change: transform;
 }
-.fx-celestial .motif-left { left: var(--motif-margin); }
-.fx-celestial .motif-right { left: calc(100% - var(--motif-margin)); }
+.fx-celestial .motif-left { left: calc(var(--motif-margin) + var(--edge-shift, 0px)); }
+.fx-celestial .motif-right { left: calc(100% - var(--motif-margin) - var(--edge-shift, 0px)); }
 .fx-celestial .motif-tone-gold { color: var(--motif-gold); opacity: .76; }
 .fx-celestial .motif-tone-big { opacity: .26; }
 .fx-celestial .motif-tone-big.motif-left { left: 0; }
 .fx-celestial .motif-tone-big.motif-right { left: 97%; }
+.fx-celestial .motif-free { left: var(--x); }
+.fx-celestial .motif-interior { filter: opacity(.72); }
 .fx-celestial svg { width: 100%; height: 100%; display: block; }
 .fx-celestial .motif-spin svg { animation: motif-spin var(--duration) linear var(--delay) infinite; }
 .fx-celestial .motif-spin-reverse svg { animation: motif-spin var(--duration) linear var(--delay) infinite reverse; }
@@ -292,6 +323,10 @@ html[data-vitri="nhagai"] {
 .fx-celestial .motif-twinkle { animation: motif-twinkle var(--duration) ease-in-out var(--delay) infinite; }
 .fx-celestial .motif-flutter { animation: motif-flutter var(--duration) ease-in-out var(--delay) infinite; }
 /* New companions: a faceted diamond, paired wedding rings and a butterfly. */
+.fx-celestial .motif-leaf {
+  background: linear-gradient(135deg, currentColor 0%, currentColor 46%, var(--c-light) 48%, var(--c-light) 54%, currentColor 56%);
+  border-radius: 80% 6% 80% 6%;
+}
 .fx-celestial .motif-diamond {
   background: currentColor;
   clip-path: polygon(50% 0,90% 37%,50% 100%,10% 37%);
@@ -342,7 +377,7 @@ html[data-vitri="nhagai"] {
 @media (max-width: 480px) {
   .fx-celestial { --motif-margin: 13px; }
   .fx-celestial.motifs-photo, .fx-celestial.motifs-compact { --motif-margin: 10px; }
-  .fx-celestial .motif { width: var(--mobile-size); height: var(--mobile-size); }
+  .fx-celestial .motif { width: calc(var(--mobile-size) * var(--placed-scale, 1)); height: calc(var(--mobile-size) * var(--placed-scale, 1)); }
   .fx-celestial .motif-tone-big { opacity: .19; }
   .fx-celestial.motifs-dark { --motif-margin: 10px; }
 }

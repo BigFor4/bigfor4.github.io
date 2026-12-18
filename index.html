@@ -8,11 +8,11 @@
     <link rel="stylesheet" href="./style2.css?v=19.9" />
     <link rel="stylesheet" href="./quylam.css?v=19.9" />
     <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
-    <link rel="stylesheet" href="./app.css?v=8" />
-    <link rel="stylesheet" href="./theme.css?v=16" />
-    <link rel="stylesheet" href="./effects.css?v=15" />
+    <link rel="stylesheet" href="./app.css?v=9" />
+    <link rel="stylesheet" href="./theme.css?v=19" />
+    <link rel="stylesheet" href="./effects.css?v=20" />
     <link rel="stylesheet" href="./rsvp.css?v=1" />
-    <link rel="stylesheet" href="./frames.css?v=4" />
+    <link rel="stylesheet" href="./frames.css?v=5" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
       (function () {
@@ -66,42 +66,26 @@
       <img src="./source/volume.svg" alt="" />
     </div>
 
-    <!-- Shared silk artwork; photographic flowers are separate transparent assets. -->
-    <svg class="wedding-art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><defs>
-      <linearGradient id="silk-fold" x1="0" y1="0" x2="0.15" y2="1">
-        <stop stop-color="var(--c-cream)"/><stop offset=".3" stop-color="var(--c-tint)"/>
-        <stop offset=".49" stop-color="var(--c-cream)"/><stop offset=".65" stop-color="var(--c-light)"/>
-        <stop offset=".77" stop-color="var(--c-tint)"/><stop offset=".9" stop-color="var(--c-cream)"/><stop offset="1" stop-color="var(--c-light)"/>
-      </linearGradient>
-      <linearGradient id="silk-ivory" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#e5dcc8"/><stop offset=".72" stop-color="#fffdf7"/><stop offset="1" stop-color="#cbbfa7"/></linearGradient>
-      <g id="silk-band-art">
-        <path fill="url(#silk-fold)" d="M0 5C130 0 206 128 600 129S1080 3 1200 5V52C1040 45 958 196 600 190S161 44 0 53Z"/>
-        <path fill="url(#silk-ivory)" d="M0 0C213 7 291 158 600 153S1006 8 1200 0V21C991 31 896 180 600 178S214 30 0 22Z"/>
-        <path d="M16 17C222 25 298 163 600 164S996 26 1185 16" fill="none" stroke="#fffdf7" stroke-opacity=".85" stroke-width="3"/>
-        <path d="M0 47C207 42 280 184 600 182S1010 44 1200 46" fill="none" stroke="var(--c-gold)" stroke-opacity=".5" stroke-width="1.3"/>
-      </g>
-    </defs></svg>
-
-    <div class="gt_container wedding-frame">
+<div class="gt_container wedding-frame">
       <span class="frame-trim" aria-hidden="true"></span>
-      <div class="silk silk--band silk--top" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
+      <div class="floral-header floral-header--top" aria-hidden="true"><span class="floral-header_left"></span><span class="floral-header_line"><i></i></span><span class="floral-header_right"></span></div>
       <div class="gt_des font_montserrat">Giới thiệu</div>
       <div class="gt_des2 font_thanh_dam">Chú Rể và Cô Dâu</div>
       <div class="portrait-story">
-        <figure class="portrait portrait--bride">
-          <div class="portrait-frame">
-            <div class="gt_img"><img src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG" alt="Cô dâu Vũ Điệp" fetchpriority="high" /></div>
-            <span class="portrait-floral" aria-hidden="true"></span>
-          </div>
-          <figcaption><span class="portrait-role">Cô dâu</span><span class="portrait-name" data-bind="coDau">Vũ Điệp</span></figcaption>
-        </figure>
-        <span class="portrait-amp" aria-hidden="true">&amp;</span>
         <figure class="portrait portrait--groom">
           <div class="portrait-frame">
             <div class="gt_img"><img src="./anhchungta/2026_07_14_15_34_53_IMG_3001.JPG" alt="Chú rể Hải Đăng" fetchpriority="high" /></div>
             <span class="portrait-floral" aria-hidden="true"></span>
           </div>
           <figcaption><span class="portrait-role">Chú rể</span><span class="portrait-name" data-bind="chuRe">Hải Đăng</span></figcaption>
+        </figure>
+        <span class="portrait-amp" aria-hidden="true">&amp;</span>
+        <figure class="portrait portrait--bride">
+          <div class="portrait-frame">
+            <div class="gt_img"><img src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG" alt="Cô dâu Vũ Điệp" fetchpriority="high" /></div>
+            <span class="portrait-floral" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="portrait-role">Cô dâu</span><span class="portrait-name" data-bind="coDau">Vũ Điệp</span></figcaption>
         </figure>
       </div>
       <p class="portrait-note">Từ hai người xa lạ, thành một đời thương nhau.</p>
@@ -210,8 +194,9 @@
           Tới dự bữa cơm thân mật<br />mừng lễ thành hôn của hai con chúng tôi
         </p>
         <p class="tc_script tc_couple">
-          <span data-bind="chuRe"></span><br />
-          <span class="tc_indent" data-bind="coDau"></span>
+          <span class="tc_couple_name" data-bind="chuRe"></span>
+          <span class="tc_couple_join"><span class="tc_couple_amp" aria-label="và">&amp;</span></span>
+          <span class="tc_couple_name" data-bind="coDau"></span>
         </p>
         <p class="tc_caps tc_small">Được tổ chức tại:</p>
         <p class="tc_place" data-bind="noiToChuc"></p>
@@ -424,7 +409,7 @@
 
     <section class="album_frame wedding-frame" aria-label="Album ảnh cưới">
       <span class="frame-trim" aria-hidden="true"></span>
-      <div class="silk silk--band silk--divider" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
+      <div class="floral-header floral-header--divider" aria-hidden="true"><span class="floral-header_left"></span><span class="floral-header_line"><i></i></span><span class="floral-header_right"></span></div>
       <div class="album_header">
         <span>Album ảnh cưới</span>
         <div class="line"></div>
@@ -652,5 +637,5 @@
 
 </script>
 <script src="google-data.js?v=2"></script>
-<script src="app.js?v=18"></script>
-<script src="effects.js?v=9"></script>
+<script src="app.js?v=19"></script>
+<script src="effects.js?v=13"></script>

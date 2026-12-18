@@ -250,15 +250,26 @@
   bottom: 14px;
   z-index: 50;
   width: min(280px, 68vw);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  height: clamp(120px, 19vh, 166px);
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity .35s ease;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
 }
 .wishes.hidden,
 .wishes.over-form { opacity: 0; }
+.wishes_track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: transform;
+}
 .wish {
+  flex: none;
   background: rgba(236, 130, 145, 0.62);
   color: #fff;
   border-radius: 10px;
@@ -266,17 +277,14 @@
   font: 13px/1.35 "Montserrat", sans-serif;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(2px);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease, padding 0.5s, margin 0.5s;
-  max-height: 80px;
-  overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
-.wish.show { opacity: 1; transform: none; }
-.wish.out { opacity: 0; transform: translateY(-14px); max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -8px; }
+.wishes-static { mask-image: none; display: flex; flex-direction: column; justify-content: flex-end; }
+.wishes-static .wishes_track { position: static; will-change: auto; }
 .wishes_toggle {
   position: fixed;
   right: 12px;

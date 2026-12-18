@@ -103,16 +103,66 @@ body {
   50% { box-shadow: 0 0 0 10px transparent; }
 }
 
-/* ---------- Shared silk SVG, tinted by the active CSS palette ---------- */
-.wedding-art-defs { position: absolute; overflow: hidden; pointer-events: none; }
-.silk { overflow: clip; width: 100%; pointer-events: none; z-index: 4; transform-origin: 50% 0; }
-.silk > svg { display: block; width: 100%; height: auto; overflow: visible; }
-.silk--band { position: relative; filter: drop-shadow(0 5px 4px var(--c-shadow)); }
-.silk--top { margin: -32px 0 10px; }
-.silk--divider { margin-top: 20px; }
-.silk svg > use { transform-origin: 600px 0; animation: tc-silk-sway 9s ease-in-out infinite; }
-@keyframes tc-silk-in { from { opacity: 0; transform: translateY(-20%); } to { opacity: 1; transform: none; } }
-@keyframes tc-silk-sway { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+/* Airy botanical header: small, opposite rose sprays and a fine gold seam.
+   No full-width draped ribbon competing with the portraits or album. */
+.floral-header {
+  position: relative;
+  height: clamp(45px, 9vw, 76px);
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.floral-header_left, .floral-header_right {
+  position: absolute;
+  top: -5px;
+  width: clamp(74px, 20%, 132px);
+  aspect-ratio: 1;
+  background: var(--floral-corner) center / contain no-repeat;
+  transform-origin: top center;
+  filter: drop-shadow(0px 3px 4px var(--c-shadow));
+  animation: floral-header-sway 7.5s ease-in-out infinite;
+}
+.floral-header_left {
+  left: 4px;
+  scale: -1 1;
+}
+.floral-header_right {
+  right: 5px;
+  width: clamp(62px, 17%, 113px);
+  animation-delay: -3.6s;
+}
+.floral-header_line {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.floral-header_line::before, .floral-header_line::after {
+  content: "";
+  width: clamp(26px, 6vw, 52px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-gold));
+}
+.floral-header_line::after { transform: scaleX(-1); }
+.floral-header_line i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--c-gold);
+  rotate: 45deg;
+  animation: floral-header-glimmer 3.5s ease-in-out infinite;
+}
+@keyframes floral-header-sway {
+  0%,100% { rotate: -1.5deg; }
+  50% { rotate: 2.5deg; }
+}
+@keyframes floral-header-glimmer {
+  0%,100% { opacity: .5; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
 
 /* ---------- A clean photograph with its caption outside the frame ---------- */
 .tc { background: var(--c-soft) !important; }
@@ -302,7 +352,7 @@ body {
   pointer-events: none;
   z-index: 3;
 }
-.gt_container > .silk--top { width: 100%; margin: -30px 0 12px; }
+.gt_container > .floral-header--top { margin: -30px 0 8px; }
 .gt_container .portrait-story { isolation: isolate; }
 .gt_container .portrait-note { padding-bottom: 27px; }
 .gt_des { color: var(--c-light); font-size: 22px !important; }
@@ -310,9 +360,9 @@ body {
 /* Flowers and photograph share one rotated frame, anchored at its curved corner. */
 .portrait-story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 6vw, 48px); width: 86%; max-width: 590px; position: relative; padding: 28px 0 8px; }
 .portrait { min-width: 0; position: relative; margin: 0; --portrait-angle: -5deg; }
-.portrait--groom { padding-top: 82px; --portrait-angle: 5deg; }
+.portrait--bride { padding-top: 82px; --portrait-angle: 5deg; }
 .portrait .gt_img { width: 100% !important; aspect-ratio: 3 / 4 !important; margin: 0; padding: 7px; background: var(--c-cream); border: 1px solid var(--c-tint); border-radius: 6px 26% 6px 26% !important; box-shadow: 0 16px 30px var(--c-shadow); overflow: hidden; transition: box-shadow .8s; }
-.portrait--groom .gt_img { border-radius: 26% 6px 26% 6px !important; }
+.portrait--bride .gt_img { border-radius: 26% 6px 26% 6px !important; }
 .portrait .gt_img img { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; }
 .portrait--groom .gt_img img { object-position: 68% center; }
 .portrait figcaption { position: relative; text-align: center; padding-top: 24px; }
@@ -320,14 +370,14 @@ body {
 .portrait-name { display: block; font: clamp(30px, 6vw, 44px) "Great Vibes", cursive; color: var(--c-deep); margin-top: 7px; }
 .portrait-amp { position: absolute; top: 44%; left: 50%; translate: -50% -50%; font: clamp(36px, 8vw, 60px) "Great Vibes", cursive; color: var(--c-gold); }
 .portrait-frame { position: relative; rotate: var(--portrait-angle); transition: rotate .8s var(--ease); }
-.portrait--bride { --floral-art: url("./source/florals/ivory-roses-lower-left.png"); }
-.portrait--groom { --floral-art: url("./source/florals/ivory-rose-upper-right.png"); }
-html[data-vitri="nhagai"] .portrait--bride { --floral-art: url("./source/florals/burgundy-roses-lower-left.png"); }
-html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals/burgundy-rose-upper-right.png"); }
+.portrait--groom { --floral-art: url("./source/florals/ivory-roses-lower-left.png"); }
+.portrait--bride { --floral-art: url("./source/florals/ivory-rose-upper-right.png"); }
+html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals/burgundy-roses-lower-left.png"); }
+html[data-vitri="nhagai"] .portrait--bride { --floral-art: url("./source/florals/burgundy-rose-upper-right.png"); }
 .portrait-floral { position: absolute; width: 54%; aspect-ratio: 1302 / 1186; left: -8%; bottom: -2%; background: var(--floral-art) center / contain no-repeat; z-index: 2; pointer-events: none; }
 /* Mirror the upper-right corner artwork around its centre so the rose hugs
    the upper LEFT frame edge. Rotating it around the stem lifted it off the photo. */
-.portrait--groom .portrait-floral {
+.portrait--bride .portrait-floral {
   left: -8%;
   top: -4%;
   bottom: auto;
@@ -344,7 +394,7 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
   .gt_container { width: calc(100% - 16px); margin-top: 8px !important; border-radius: 23px; }
   .gt_container::before { inset: 5px; border-radius: 18px; }
   .portrait-story { width: 84%; gap: 25px; padding-top: 20px; }
-  .portrait--groom { padding-top: 60px; }
+  .portrait--bride { padding-top: 60px; }
   .portrait .gt_img { padding: 4px; }
   .portrait figcaption { padding-top: 18px; }
   .portrait-role { font-size: 9px; }
@@ -501,7 +551,7 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
 .thank_desc img { filter: brightness(0) invert(1); }
 
 /* ---------- lời chúc chạy dần ---------- */
-.wishes { justify-content: flex-end; }
+
 .wish {
   position: relative;
   background: linear-gradient(135deg, var(--c-bubble), color-mix(in srgb, var(--c-bubble) 75%, #fff)) !important;
@@ -512,7 +562,6 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
   transform: none;
   transition: none !important;
   max-height: none !important;
-  will-change: transform, opacity;
   overflow: hidden;
 }
 /* vệt sáng lướt qua mỗi bong bóng */

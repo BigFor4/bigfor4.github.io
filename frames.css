@@ -179,9 +179,9 @@ html:not(.quylam-locked) .opening-frame > .frame-trim::after { animation-play-st
 .moi_container.wedding-frame { padding: 13px 0 10px; }
 .moi_container.wedding-frame .moi_img { margin: 10px 0 0; padding: 18px 17px; }
 .moi_container.wedding-frame .moi_desc3 { margin: 8px 17px 12px !important; }
-/* The album header and silk are part of the SAME outer frame as all photos. */
+/* Keep the botanical header and all photos inside the album frame. */
 .album_frame.wedding-frame { --frame-duration: 13s; padding-bottom: 14px; }
-.album_frame > .silk--divider { margin-top: 0; }
+.album_frame > .floral-header--divider { margin-top: 0; }
 .album_frame > .album_header { padding-top: 14px; }
 .album_frame > .album_container { padding: 15px 19px 6px !important; }
 .album_frame .album_header .line { animation: frame-line-breathe 3s ease-in-out infinite; }

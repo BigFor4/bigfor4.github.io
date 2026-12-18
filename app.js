@@ -264,99 +264,117 @@
     var box = document.getElementById("wishes");
     var toggle = document.getElementById("wishesToggle");
     var list = [];
-    var idx = 0;
-    var timer = null;
-    var MAX = window.innerWidth < 500 ? 3 : 4;
+    var track = null, frame = null, restartTimer = null;
+    var started = false, quietNow = false;
+    var offset = 0, trackHeight = 0, lastTime = null;
+    var snapshot = "";
+    var hidden = localStorage.getItem("thiep_an_loi_chuc") === "1";
+    var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SPEED = 19; // pixels per second, independent of item count or height
+    var REPLAY_PAUSE = 2000;
+    var ro = null;
 
-    // Ẩn bong bóng khi khách đang ở phần form để không che ô nhập
-    // Ẩn bong bóng khi đang ở form hoặc phần cảm ơn cuối trang
+    // One moving track. Individual bubbles never jump, reflow or overrun
+    // each other; the viewport masks the top and bottom of the procession.
+    function bubble(w) {
+      var el = document.createElement("div");
+      el.className = "wish show";
+      var heart = document.createElement("span");
+      heart.className = "wish_heart";
+      heart.textContent = "\u2665";
+      heart.setAttribute("aria-hidden", "true");
+      var name = document.createElement("b");
+      name.textContent = w.ten + ":";
+      el.appendChild(heart);
+      el.appendChild(name);
+      el.appendChild(document.createTextNode(" " + w.loiChuc));
+      return el;
+    }
+    function measure() {
+      if (track) trackHeight = track.offsetHeight;
+    }
+    function cancelFrame() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      lastTime = null;
+    }
+    function clearTrack() {
+      cancelFrame();
+      if (track && ro) ro.unobserve(track);
+      track = null;
+      if (box) box.replaceChildren();
+    }
+    function stop() {
+      clearTimeout(restartTimer);
+      restartTimer = null;
+      clearTrack();
+    }
+    function mayMove() {
+      return started && track && !reduced && !hidden && !quietNow && !document.hidden;
+    }
+    function syncMotion() {
+      if (!mayMove()) { cancelFrame(); return; }
+      if (frame === null) frame = requestAnimationFrame(step);
+    }
+    function step(time) {
+      frame = null;
+      if (!mayMove()) { lastTime = null; return; }
+      if (lastTime !== null) offset -= SPEED * Math.min(time - lastTime, 100) / 1000;
+      lastTime = time;
+      if (offset <= -trackHeight - 4) {
+        clearTrack();
+        // The very last message has completely exited; leave a clean 2s gap.
+        restartTimer = setTimeout(function () {
+          restartTimer = null;
+          if (started && list.length) beginCycle();
+        }, REPLAY_PAUSE);
+        return;
+      }
+      track.style.transform = "translate3d(0," + offset.toFixed(3) + "px,0)";
+      syncMotion();
+    }
+    function beginCycle() {
+      if (!box || !list.length || track) return;
+      track = document.createElement("div");
+      track.className = "wishes_track";
+      // Preserve the server snapshot during a pass. Refreshes take effect on
+      // the following pass without abruptly removing a visible bubble.
+      (reduced ? list.slice(0, 3) : list).forEach(function (w) {
+        track.appendChild(bubble(w));
+      });
+      box.classList.toggle("wishes-static", !!reduced);
+      offset = box.clientHeight || 150;
+      if (!reduced) track.style.transform = "translate3d(0," + offset + "px,0)";
+      box.replaceChildren(track);
+      measure();
+      if (ro) ro.observe(track);
+      syncMotion();
+    }
+    function start() {
+      started = true;
+      if (!track && restartTimer === null && list.length) beginCycle();
+      syncMotion();
+    }
+
+    // Pause while the form/thank-you is visible, the user hides wishes or
+    // the tab goes into the background; resume from the same position.
     var quiet = [document.getElementById("rsvp"), document.querySelector(".thank_container")].filter(Boolean);
     if (quiet.length && box && "IntersectionObserver" in window) {
       var seen = new Set();
       var qio = new IntersectionObserver(function (es) {
         es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
-        box.classList.toggle("over-form", seen.size > 0);
+        quietNow = seen.size > 0;
+        box.classList.toggle("over-form", quietNow);
+        syncMotion();
       }, { threshold: 0.05 });
       quiet.forEach(function (el) { qio.observe(el); });
     }
-    var hidden = localStorage.getItem("thiep_an_loi_chuc") === "1";
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
+    if (box && "ResizeObserver" in window) {
+      ro = new ResizeObserver(measure);
+      ro.observe(box);
     }
-
-    function add(w) {
-      if (!box) return;
-      var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-      var canAnimate = typeof Element !== "undefined" && Element.prototype.animate;
-
-      // F (First): nhớ vị trí các bong bóng đang hiện
-      var live = [].slice.call(box.querySelectorAll(".wish:not(.out)"));
-      var before = live.map(function (n) { return n.getBoundingClientRect().top; });
-
-      // Bong bóng cũ nhất rời đi: tách khỏi dòng chảy (absolute) để không kéo giật cả cột
-      var limit = Math.min(MAX, Math.max(list.length, 1));
-      if (live.length + 1 > limit) {
-        var old = live.shift();
-        before.shift();
-        var boxTop = box.getBoundingClientRect().top;
-        var r = old.getBoundingClientRect();
-        old.classList.add("out");
-        old.style.top = r.top - boxTop + "px";
-        old.style.width = r.width + "px";
-        if (canAnimate) {
-          old.animate(
-            [
-              { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
-              { opacity: 0, transform: "translateY(-36px) scale(0.92)", filter: "blur(3px)" },
-            ],
-            { duration: 900, easing: EASE, fill: "forwards" }
-          );
-        }
-        setTimeout(function () { old.remove(); }, 900);
-      }
-
-      // Thêm bong bóng mới ở dưới cùng
-      var el = document.createElement("div");
-      el.className = "wish show";
-      el.innerHTML = '<span class="wish_heart">♥</span><b>' + esc(w.ten) + ":</b> " + esc(w.loiChuc);
-      box.appendChild(el);
-
-      // L + I + P: các bong bóng cũ trượt từ chỗ cũ lên chỗ mới thật mượt
-      if (!canAnimate) return;
-      live.forEach(function (n, i) {
-        var dy = before[i] - n.getBoundingClientRect().top;
-        if (Math.abs(dy) > 0.5) {
-          n.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "translateY(0)" }], {
-            duration: 900,
-            easing: EASE,
-          });
-        }
-      });
-      el.animate(
-        [
-          { opacity: 0, transform: "translateY(40px) scale(0.85)", filter: "blur(4px)" },
-          { opacity: 1, transform: "translateY(-4px) scale(1.02)", filter: "blur(0)", offset: 0.7 },
-          { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
-        ],
-        { duration: 1000, easing: EASE }
-      );
-    }
-
-    function next() {
-      if (!list.length) return;
-      add(list[idx % list.length]);
-      idx++;
-    }
-
-    function start() {
-      if (timer || !list.length) return;
-      next();
-      timer = setInterval(next, 3200);
-    }
-
+    window.addEventListener("resize", measure, { passive: true });
+    document.addEventListener("visibilitychange", syncMotion);
     function setHidden(h) {
       hidden = h;
       localStorage.setItem("thiep_an_loi_chuc", h ? "1" : "0");
@@ -366,12 +384,13 @@
         toggle.setAttribute("aria-pressed", h ? "false" : "true");
         toggle.title = h ? "Hiện lời chúc" : "Ẩn lời chúc";
       }
+      syncMotion();
     }
     setHidden(hidden);
-    if (toggle) toggle.addEventListener("click", function () { setHidden(!hidden); });
-
-    var snapshot = "";
-    if (toggle) toggle.hidden = true;
+    if (toggle) {
+      toggle.addEventListener("click", function () { setHidden(!hidden); });
+      toggle.hidden = true;
+    }
     return {
       set: function (arr) {
         var nextList = arr.filter(function (w) { return w.ten && w.loiChuc; });
@@ -379,21 +398,25 @@
         if (nextSnapshot === snapshot) return;
         snapshot = nextSnapshot;
         list = nextList;
-        idx = 0;
-        clearInterval(timer);
-        timer = null;
-        if (box) box.replaceChildren();
         if (toggle) toggle.hidden = !list.length;
+        if (!list.length) stop();
+        else if (reduced) { stop(); if (started) beginCycle(); }
+        else if (started && !track && restartTimer === null) beginCycle();
       },
       start: start,
       pushNow: function (w) {
         list.unshift(w);
         if (toggle) toggle.hidden = false;
-        if (timer) { add(w); idx++; } else start(); // start() hiện ngay list[0] = lời chúc mới
-      },
+        if (reduced) { stop(); start(); }
+        else if (track) {
+          // Append at the tail of this pass without moving its existing
+          // children; the next pass starts with the latest wish.
+          track.appendChild(bubble(w));
+          measure();
+        } else start();
+      }
     };
   })();
-
   // Read only the published names + wishes tab. Never invent sample responses on error.
   var wishesOpened = !document.querySelector(".quylam-scope");
   var wishesLoading = false;

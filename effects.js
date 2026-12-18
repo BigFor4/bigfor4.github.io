@@ -18,8 +18,8 @@
     $$(sel).forEach(function (el) { el.setAttribute("data-fx", fx); });
   }
   tag(".gt_des, .gt_des2, .portrait-note", "title");
-  tag(".portrait--bride", "portrait-left");
-  tag(".portrait--groom", "portrait-right");
+  tag(".portrait--groom", "portrait-left");
+  tag(".portrait--bride", "portrait-right");
   tag(".portrait-amp", "amp");
   tag(".tc_hero", "hero");
   tag(".tc_hero_names", "hero-names");
@@ -35,7 +35,7 @@
   tag(".album_header", "title");
   tag(".thank_container", "finale");
   tag(".thank_desc", "finale-caption");
-  tag(".silk--band", "silk");
+  tag(".floral-header", "floral");
 
   $$(".tc_card").forEach(function (box) {
     Array.from(box.children).forEach(function (c, i) {
@@ -70,63 +70,245 @@
   var motifMotions = {
     moon: "sway", star4: "twinkle", star5: "twinkle", ring: "pulse",
     dashed: "spin-reverse", orbit: "spin", dot: "pulse", heart: "float",
-    flower: "spin", diamond: "twinkle", butterfly: "flutter", doubleRing: "sway"
+    flower: "spin", diamond: "twinkle", butterfly: "flutter", doubleRing: "sway", leaf: "float"
   };
-  var invitationMotifs = [
-    ["orbit","left",4,108,"big"], ["moon","right",9,32,"main"],
-    ["star4","left",17,19,"gold"], ["heart","right",25,14,"main"],
-    ["ring","left",34,25,"gold"], ["butterfly","right",43,21,"main"],
-    ["flower","left",52,17,"main"], ["star5","right",59,15,"gold"],
-    ["moon","left",69,22,"gold"], ["diamond","right",74,12,"gold"],
-    ["dot","left",84,9,"main"], ["dashed","right",89,116,"big"],
-    ["doubleRing","left",94,25,"main"], ["star4","right",95,20,"main"]
-  ];
-  var compactMotifs = [
-    ["moon","left",12,24,"main"], ["star4","right",10,19,"gold"],
-    ["ring","left",42,19,"gold"], ["heart","right",35,14,"main"],
-    ["flower","left",68,17,"main"], ["diamond","right",65,13,"gold"],
-    ["butterfly","left",88,17,"gold"], ["dashed","right",88,76,"big"]
-  ];
-  var photoMotifs = [
-    ["star4","left",9,17,"gold"], ["moon","right",10,24,"main"],
-    ["ring","left",34,16,"main"], ["diamond","right",39,11,"gold"],
-    ["heart","left",67,13,"gold"], ["butterfly","right",70,17,"main"],
-    ["flower","left",91,16,"main"], ["star4","right",91,17,"gold"]
-  ];
-  function addMotifs(el, layout, kind) {
+  // Each block has its own composition: curated anchors, a distinct
+  // silhouette and density suited to the content. Fresh bounded variation
+  // changes size, position and phase; whitespace-aware placement protects copy.
+  var motifLayouts = {
+    invitation: [
+      ["orbit","left",5,108,"big"], ["moon","right",14,32,"main"],
+      ["star4","left",19,19,"gold"], ["heart","right",27,14,"main"],
+      ["ring","left",35,25,"gold"], ["butterfly","right",46,21,"main"],
+      ["flower","left",54,17,"main"], ["star5","right",62,15,"gold"],
+      ["moon","left",70,22,"gold"], ["diamond","right",76,12,"gold"],
+      ["dot","left",84,9,"main"], ["dashed","right",90,116,"big"],
+      ["doubleRing","left",94,25,"main"], ["star4","right",96,18,"main"]
+    ],
+    ceremony: [
+      ["doubleRing","left",10,28,"gold"], ["diamond","left",24,14,"main"],
+      ["star4","right",37,23,"gold"], ["leaf","left",44,21,"main"],
+      ["heart","right",57,17,"main"], ["moon","left",67,21,"gold"],
+      ["orbit","left",88,102,"big"], ["flower","right",89,20,"main"]
+    ],
+    portraits: [
+      ["butterfly","left",12,21,"gold"], ["star4","right",19,24,"gold"],
+      ["leaf","left",29,20,"main"], ["ring","right",42,20,"main"],
+      ["heart","left",65,15,"main"], ["diamond","right",74,13,"gold"],
+      ["doubleRing","left",90,25,"gold"], ["flower","right",93,17,"main"]
+    ],
+    hero: [
+      ["star5","left",7,20,"gold"], ["flower","right",15,17,"main"],
+      ["moon","left",38,22,"main"], ["dot","right",52,10,"gold"],
+      ["ring","left",78,16,"gold"], ["heart","right",88,18,"main"]
+    ],
+    calendar: [
+      ["star4","left",10,21,"gold"], ["moon","right",14,29,"main"],
+      ["dot","right",36,10,"gold"], ["leaf","left",47,18,"main"],
+      ["diamond","right",62,14,"main"], ["ring","left",78,22,"gold"],
+      ["orbit","right",93,94,"big"]
+    ],
+    countdown: [
+      ["doubleRing","left",16,25,"gold"], ["star5","right",23,20,"gold"],
+      ["heart","left",52,17,"main"], ["star4","right",58,21,"main"],
+      ["diamond","left",84,13,"gold"], ["butterfly","right",87,18,"main"]
+    ],
+    map: [
+      ["ring","left",11,19,"gold"], ["diamond","right",18,14,"main"],
+      ["leaf","right",44,18,"main"], ["star4","left",62,18,"gold"],
+      ["moon","left",87,23,"main"], ["heart","right",92,16,"gold"]
+    ],
+    family: [
+      ["flower","left",7,20,"main"], ["doubleRing","right",13,28,"gold"],
+      ["heart","left",32,15,"gold"], ["leaf","right",41,21,"main"],
+      ["diamond","left",66,15,"main"], ["star5","right",69,17,"gold"],
+      ["butterfly","left",89,19,"main"], ["ring","right",92,20,"gold"]
+    ],
+    quote: [
+      ["moon","left",13,23,"gold"], ["flower","right",19,19,"main"],
+      ["star4","left",44,19,"main"], ["ring","right",57,20,"gold"],
+      ["leaf","left",79,18,"main"], ["heart","right",88,20,"main"]
+    ],
+    album: [
+      ["star5","left",25,18,"gold"], ["butterfly","right",24,20,"main"],
+      ["doubleRing","left",76,25,"main"], ["diamond","right",78,15,"gold"]
+    ],
+    rsvp: [
+      ["moon","left",8,30,"gold"], ["orbit","left",12,95,"big"],
+      ["heart","right",19,19,"main"], ["diamond","left",31,13,"gold"],
+      ["flower","right",39,20,"gold"], ["star4","left",49,21,"main"],
+      ["ring","right",59,19,"gold"], ["butterfly","left",68,20,"gold"],
+      ["heart","right",77,17,"main"], ["doubleRing","left",85,23,"main"],
+      ["dashed","right",96,105,"big"]
+    ],
+    gift: [
+      ["star4","left",9,19,"gold"], ["heart","right",26,15,"main"],
+      ["diamond","left",39,13,"gold"], ["ring","right",50,19,"main"],
+      ["flower","left",66,18,"main"], ["moon","right",82,23,"gold"],
+      ["doubleRing","left",91,23,"gold"]
+    ],
+    finale: [
+      ["heart","left",11,24,"main"], ["star4","right",26,23,"gold"],
+      ["ring","left",39,22,"gold"], ["flower","right",54,18,"main"],
+      ["moon","left",70,23,"gold"], ["doubleRing","right",90,27,"main"]
+    ]
+  };
+  var motifGroups = [];
+  function addMotifs(el, layoutName, kind) {
     if (!el || reduce) return;
+    var layout = motifLayouts[layoutName];
     var layer = document.createElement("div");
     layer.className = "fx-accents fx-celestial " + (kind || "");
     layer.setAttribute("aria-hidden", "true");
-    layout.forEach(function (item, i) {
-      var type = item[0], side = item[1], y = item[2], size = item[3], tone = item[4];
+    layer.setAttribute("data-layout", layoutName);
+    var entries = [];
+    layout.forEach(function (item) {
+      var type = item[0], side = item[1], tone = item[4];
+      var big = tone === "big";
+      var y = Math.max(5, Math.min(95, item[2] + (Math.random() - .5) * (big ? 9 : 24)));
+      var x = side === "left" ? 9 + Math.random() * 40 : 51 + Math.random() * 40;
+      var size = Math.round(item[3] * (.78 + Math.random() * .44));
+      var duration = big ? 14 + Math.random() * 8 : 4.2 + Math.random() * 3.5;
       var dot = document.createElement("i");
       dot.className = "motif motif-" + type + " motif-" + motifMotions[type] +
         " motif-" + side + " motif-tone-" + tone;
       dot.setAttribute("data-motif", type);
-      dot.style.setProperty("--y", y + "%");
+      dot.style.setProperty("--y", y.toFixed(2) + "%");
+      dot.style.setProperty("--x", x.toFixed(2) + "%");
+      dot.style.setProperty("--edge-shift", ((Math.random() - .5) * 4).toFixed(1) + "px");
       dot.style.setProperty("--size", size + "px");
-      dot.style.setProperty("--mobile-size", Math.round(size * (tone === "big" ? .71 : .68)) + "px");
-      dot.style.setProperty("--delay", (-i * .81) + "s");
-      dot.style.setProperty("--duration", (tone === "big" ? 15 + i % 4 * 2 : 4 + i % 4 * .7) + "s");
+      dot.style.setProperty("--mobile-size", Math.round(size * (big ? .71 : .68)) + "px");
+      dot.style.setProperty("--delay", (-Math.random() * duration).toFixed(2) + "s");
+      dot.style.setProperty("--duration", duration.toFixed(2) + "s");
       if (SHAPES[type]) dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SHAPES[type] + '</svg>';
       layer.appendChild(dot);
+      entries.push({ dot: dot, type: type, side: side, big: big,
+        x: x, y: y, size: size, seed: Math.floor(Math.random() * 4294967296) });
     });
     el.appendChild(layer);
+    motifGroups.push({ el: el, layer: layer, name: layoutName, entries: entries });
   }
-  $$(".tc_card").forEach(function (el) { addMotifs(el, invitationMotifs, "motifs-card"); });
-  addMotifs($(".gt_container"), photoMotifs, "motifs-photo");
-  addMotifs($(".tc_hero"), photoMotifs, "motifs-photo");
-  addMotifs($(".tc_cal"), compactMotifs, "motifs-compact");
-  addMotifs($(".tc_countdown"), compactMotifs, "motifs-compact");
-  addMotifs($(".tc_map"), photoMotifs, "motifs-photo");
-  addMotifs($(".tc_family"), compactMotifs, "motifs-compact");
-  addMotifs($(".moi_desc3"), compactMotifs, "motifs-compact");
-  addMotifs($(".album_header"), compactMotifs, "motifs-compact");
-  addMotifs($(".rsvp"), invitationMotifs, "motifs-dark");
-  addMotifs($(".gift_box"), compactMotifs, "motifs-compact");
-  addMotifs($(".thank_container"), photoMotifs, "motifs-dark motifs-finale");
+  $$(".tc_card").forEach(function (el, i) { addMotifs(el, i === 0 ? "invitation" : "ceremony", "motifs-card"); });
+  addMotifs($(".gt_container"), "portraits", "motifs-photo");
+  addMotifs($(".tc_hero"), "hero", "motifs-photo");
+  addMotifs($(".tc_cal"), "calendar", "motifs-compact");
+  addMotifs($(".tc_countdown"), "countdown", "motifs-compact");
+  addMotifs($(".tc_map"), "map", "motifs-photo");
+  addMotifs($(".tc_family"), "family", "motifs-compact");
+  addMotifs($(".moi_desc3"), "quote", "motifs-compact");
+  addMotifs($(".album_header"), "album", "motifs-compact");
+  addMotifs($(".rsvp"), "rsvp", "motifs-dark");
+  addMotifs($(".gift_box"), "gift", "motifs-compact");
+  addMotifs($(".thank_container"), "finale", "motifs-dark motifs-finale");
 
+  // Place individual shapes in real whitespace, not just on the two edges.
+  // Measure rendered text strips rather than entire full-width paragraphs.
+  // Keep controls, photos, QR, calendar highlights and the map unobstructed.
+  function motifObstacles(group, rect) {
+    var blockers = [];
+    function add(r, pad) {
+      if (!r.width || !r.height) return;
+      blockers.push({ l: r.left - rect.left - pad, r: r.right - rect.left + pad,
+        t: r.top - rect.top - pad, b: r.bottom - rect.top + pad });
+    }
+    $$(".gt_img, img, iframe, button, a, input, textarea, select, .tc_time, .tc_cd > div, .tc_cal_mark, .tc_cal_main, .rsvp_form, .gift_img, .portrait-floral, .floral-header, .rsvp_flower", group.el)
+      .forEach(function (node) { add(node.getBoundingClientRect(), 5); });
+    var walk = document.createTreeWalker(group.el, NodeFilter.SHOW_TEXT);
+    var text, range = document.createRange();
+    while ((text = walk.nextNode())) {
+      var parent = text.parentElement;
+      if (!parent || !text.nodeValue.trim() || parent.closest(".fx-accents, .frame-trim, script, style")) continue;
+      range.selectNodeContents(text);
+      Array.from(range.getClientRects()).forEach(function (r) { add(r, 3); });
+    }
+    return blockers;
+  }
+  function seeded(seed) {
+    return function () {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  function placeMotifs(group) {
+    var rect = group.layer.getBoundingClientRect();
+    if (rect.width < 1 || rect.height < 1) return;
+    var obstacles = motifObstacles(group, rect), occupied = [];
+    var mobile = window.innerWidth <= 480;
+    var w = rect.width, h = rect.height;
+    function free(x, y, radius) {
+      return !obstacles.concat(occupied).some(function (b) {
+        return x + radius > b.l && x - radius < b.r && y + radius > b.t && y - radius < b.b;
+      });
+    }
+    function reserve(x, y, radius) {
+      occupied.push({l:x-radius,r:x+radius,t:y-radius,b:y+radius});
+    }
+    group.entries.slice().sort(function (a,b) { return Number(b.big) - Number(a.big); }).forEach(function (entry) {
+      var dot = entry.dot;
+      var radius = entry.size * (mobile ? .68 : 1) * .58 + 8;
+      var random = seeded(entry.seed);
+      if (entry.big) {
+        // Oversized rings are intentionally cropped by the paper edge.
+        reserve(entry.side === "left" ? 0 : w*.97, h*entry.y/100, radius*.9);
+        return;
+      }
+      var desiredX = w * entry.x / 100, desiredY = h * entry.y / 100;
+      var candidates = [[desiredX, desiredY]];
+      for (var i = 0; i < 60; i++) {
+        // Explore the whole face around the anchor; neighbouring cards
+        // get unrelated coordinates and do not resemble a column of icons.
+        var xx = (0.055 + random() * .89) * w;
+        var yy = desiredY + (random() - .5) * h * (i < 30 ? .34 : .70);
+        candidates.push([xx, yy]);
+      }
+      candidates = candidates.map(function (p) {
+        return { x: p[0], y: p[1],
+          score: Math.abs(p[0]-desiredX)/w + Math.abs(p[1]-desiredY)/h * 1.35 };
+      }).sort(function (a,b) { return a.score - b.score; });
+      var chosen;
+      function suitable(p, r) {
+        // Final photograph: leave the centre (faces) and caption alone.
+        if (group.name === "finale" && p.y > h*.22 && p.x > w*.23 && p.x < w*.77) return false;
+        return p.x >= r && p.x <= w-r && p.y >= r && p.y <= h-r && free(p.x,p.y,r);
+      }
+      var scale = 1;
+      chosen = candidates.find(function(p){return suitable(p,radius);});
+      if (!chosen) {
+        scale = .75;
+        radius = Math.max(10, radius*.73);
+        chosen = candidates.find(function(p){return suitable(p,radius);});
+      }
+      // Dense sections can have no safe interior pocket. Preserve a small
+      // edge ornament rather than putting it on a QR code, input or face.
+      if (!chosen) {
+        dot.classList.remove("motif-free", "motif-interior");
+        dot.style.setProperty("--placed-scale", ".72");
+        return;
+      }
+      dot.classList.add("motif-free");
+      dot.classList.toggle("motif-interior", chosen.x > w*.18 && chosen.x < w*.82);
+      dot.style.setProperty("--placed-scale", String(scale));
+      dot.style.setProperty("--x", (chosen.x/w*100).toFixed(2)+"%");
+      dot.style.setProperty("--y", (chosen.y/h*100).toFixed(2)+"%");
+      reserve(chosen.x,chosen.y,radius);
+    });
+  }
+  if (!reduce && document.createTreeWalker && document.createRange) {
+    var layoutFrame = false;
+    function updateMotifs() {
+      if (layoutFrame) return;
+      layoutFrame = true;
+      requestAnimationFrame(function () {
+        layoutFrame = false;
+        motifGroups.forEach(placeMotifs);
+      });
+    }
+    updateMotifs();
+    addEventListener("resize", updateMotifs, { passive: true });
+    addEventListener("load", updateMotifs, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMotifs);
+    document.addEventListener("thiep:open", function () { setTimeout(updateMotifs, 950); }, { once: true });
+  }
   // Keep the existing rising petals over the final photograph.
   function addFinalePetals(el) {
     if (!el || reduce) return;

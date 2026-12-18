@@ -11,7 +11,7 @@ function node(initial = []) {
   const attributes = {};
   return {
     children: [],
-    style: { setProperty() {} },
+    style: { setProperty(key, value) { this[key] = value; } },
     classList: {
       add: (...names) => names.forEach(name => classes.add(name)),
       remove: (...names) => names.forEach(name => classes.delete(name)),
@@ -25,9 +25,11 @@ function node(initial = []) {
   };
 }
 
-function setup({ locked = true, reduced = false, observerAvailable = true } = {}) {
+function setup({ locked = true, reduced = false, observerAvailable = true, allSections = false, random = Math.random } = {}) {
   const root = node(locked ? ["quylam-locked"] : []);
   const card = node();
+  const secondCard = node();
+  const sections = Object.fromEntries([".gt_container", ".tc_hero", ".tc_cal", ".tc_countdown", ".tc_map", ".tc_family", ".moi_desc3", ".album_header", ".rsvp", ".gift_box", ".thank_container"].map(selector => [selector, node()]));
   const listeners = {};
   const timers = [];
   const observers = [];
@@ -35,9 +37,9 @@ function setup({ locked = true, reduced = false, observerAvailable = true } = {}
     documentElement: root,
     body: node(),
     hidden: false,
-    querySelector: () => null,
+    querySelector: selector => allSections ? sections[selector] || null : null,
     querySelectorAll: selector =>
-      selector === ".tc_card" || selector === "[data-fx]" ? [card] : [],
+      selector === ".tc_card" ? (allSections ? [card, secondCard] : [card]) : selector === "[data-fx]" ? [card] : [],
     createElement: () => node(),
     addEventListener(name, fn) { listeners[name] = fn; },
   };
@@ -47,7 +49,7 @@ function setup({ locked = true, reduced = false, observerAvailable = true } = {}
     notify(isIntersecting) { this.callback([{ target: card, isIntersecting }]); }
   }
   const sandbox = {
-    document, Element: function () {}, matchMedia: () => ({ matches: reduced }),
+    document, Math: Object.assign(Object.create(Math), { random }), Element: function () {}, matchMedia: () => ({ matches: reduced }),
     requestAnimationFrame(fn) { fn(); }, addEventListener() {},
     setTimeout(fn) { timers.push(fn); }, innerHeight: 800, scrollY: 0,
   };
@@ -55,7 +57,7 @@ function setup({ locked = true, reduced = false, observerAvailable = true } = {}
   if (observerAvailable) sandbox.IntersectionObserver = Observer;
   root.scrollHeight = 1800;
   vm.runInNewContext(script, sandbox);
-  return { root, card, document, listeners, timers, observers };
+  return { root, card, secondCard, sections, document, listeners, timers, observers };
 }
 
 test("envelope defers section motion until the open transition", () => {
@@ -139,4 +141,29 @@ test("mouse hearts follow coordinates, throttle fast events, ignore touch, and c
   move(2000, 300, 6000);
   assert.equal(hearts().length, 33);
   assert.equal(setup({ reduced: true }).listeners.pointermove, undefined);
+});
+test("every wedding section has its own motif layout with bounded variation per visit", () => {
+  const getLayers = (random) => {
+    const { card, secondCard, sections } = setup({ allSections: true, random });
+    return [card, secondCard, ...Object.values(sections)].map(el =>
+      el.children.find(child => child.className.includes("fx-celestial")));
+  };
+  const first = getLayers(() => .1);
+  const second = getLayers(() => .9);
+  assert.equal(first.length, 13);
+  assert.equal(new Set(first.map(layer => layer.getAttribute("data-layout"))).size, 13);
+  const signatures = first.map(layer => layer.children.map(m => m.className).join("|"));
+  assert.equal(new Set(signatures).size, 13);
+  for (let i = 0; i < first.length; i++) {
+    assert.ok(first[i].children.length >= 4);
+    assert.notEqual(first[i].children[0].style["--duration"], second[i].children[0].style["--duration"]);
+    assert.ok(Math.abs(parseFloat(first[i].children[0].style["--x"]) - parseFloat(second[i].children[0].style["--x"])) >= 30);
+    for (const motif of first[i].children) {
+      const x = parseFloat(motif.style["--x"]);
+      assert.ok(x >= 9 && x <= 91);
+      const y = parseFloat(motif.style["--y"]);
+      assert.ok(y >= 4 && y <= 96);
+      assert.ok(Math.abs(parseFloat(motif.style["--edge-shift"])) <= 2);
+    }
+  }
 });
