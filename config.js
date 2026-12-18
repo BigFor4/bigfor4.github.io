@@ -102,9 +102,9 @@ window.WEDDING = {
    * See HUONG_DAN_GOOGLE_FORM.md.
    */
   googleForm: {
-    url: "", // Published Google Forms responder link, ending in /viewform.
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScvqeZOxVHFrbrx34i3iABh0MufrhCshulGh7nS8IJhiiPtAg/viewform", // Published Google Forms responder link, ending in /viewform.
     height: 1100,
-    prefill: { ten: "", ben: "" }, // Optional entry.xxx IDs for guest name and side.
+    prefill: { ten: "entry.1572096281", ben: "entry.1526231363" }, // Optional entry.xxx IDs for guest name and side.
   },
   wishesCsvUrl: "", // Publish ONLY names + wishes from the LoiChuc tab as CSV.
   wishesColumns: { ten: "Tên", loiChuc: "Lời chúc" },
