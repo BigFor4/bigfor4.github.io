@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="./style2.css?v=19.9" />
     <link rel="stylesheet" href="./quylam.css?v=19.9" />
     <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
-    <link rel="stylesheet" href="./app.css?v=3" />
-    <link rel="stylesheet" href="./theme.css?v=7" />
-    <link rel="stylesheet" href="./effects.css?v=2" />
+    <link rel="stylesheet" href="./app.css?v=5" />
+    <link rel="stylesheet" href="./theme.css?v=10" />
+    <link rel="stylesheet" href="./effects.css?v=5" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
       (function () {
@@ -19,7 +19,7 @@
       })();
     </script>
     <script src="js.js?v=20"></script>
-    <script src="config.js?v=3"></script>
+    <script src="config.js?v=4"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,18 +64,44 @@
       <img src="./source/volume.svg" alt="" />
     </div>
 
+    <!-- Shared silk artwork; photographic flowers are separate transparent assets. -->
+    <svg class="wedding-art-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><defs>
+      <linearGradient id="silk-fold" x1="0" y1="0" x2="0.15" y2="1">
+        <stop stop-color="var(--c-cream)"/><stop offset=".3" stop-color="var(--c-tint)"/>
+        <stop offset=".49" stop-color="var(--c-cream)"/><stop offset=".65" stop-color="var(--c-light)"/>
+        <stop offset=".77" stop-color="var(--c-tint)"/><stop offset=".9" stop-color="var(--c-cream)"/><stop offset="1" stop-color="var(--c-light)"/>
+      </linearGradient>
+      <linearGradient id="silk-ivory" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#e5dcc8"/><stop offset=".72" stop-color="#fffdf7"/><stop offset="1" stop-color="#cbbfa7"/></linearGradient>
+      <g id="silk-band-art">
+        <path fill="url(#silk-fold)" d="M0 5C130 0 206 128 600 129S1080 3 1200 5V52C1040 45 958 196 600 190S161 44 0 53Z"/>
+        <path fill="url(#silk-ivory)" d="M0 0C213 7 291 158 600 153S1006 8 1200 0V21C991 31 896 180 600 178S214 30 0 22Z"/>
+        <path d="M16 17C222 25 298 163 600 164S996 26 1185 16" fill="none" stroke="#fffdf7" stroke-opacity=".85" stroke-width="3"/>
+        <path d="M0 47C207 42 280 184 600 182S1010 44 1200 46" fill="none" stroke="var(--c-gold)" stroke-opacity=".5" stroke-width="1.3"/>
+      </g>
+    </defs></svg>
+
     <div class="gt_container">
-      <div class="silk silk--band silk--top" aria-hidden="true"></div>
+      <div class="silk silk--band silk--top" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
       <div class="gt_des font_montserrat">Giới thiệu</div>
       <div class="gt_des2 font_thanh_dam">Chú Rể và Cô Dâu</div>
-      <div class="gt_img">
-        <img src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG" alt="" />
-        <!-- <p class="caption font_thanh_dam">Hải Đăng</p> -->
+      <div class="portrait-story">
+        <figure class="portrait portrait--bride">
+          <div class="portrait-frame">
+            <div class="gt_img"><img src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG" alt="Cô dâu Vũ Điệp" fetchpriority="high" /></div>
+            <span class="portrait-floral" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="portrait-role">Cô dâu</span><span class="portrait-name" data-bind="coDau">Vũ Điệp</span></figcaption>
+        </figure>
+        <span class="portrait-amp" aria-hidden="true">&amp;</span>
+        <figure class="portrait portrait--groom">
+          <div class="portrait-frame">
+            <div class="gt_img"><img src="./anhchungta/2026_07_14_15_34_53_IMG_3001.JPG" alt="Chú rể Hải Đăng" fetchpriority="high" /></div>
+            <span class="portrait-floral" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="portrait-role">Chú rể</span><span class="portrait-name" data-bind="chuRe">Hải Đăng</span></figcaption>
+        </figure>
       </div>
-      <div class="gt_img">
-        <img src="./anhchungta/2026_07_14_15_34_53_IMG_3001.JPG" alt="" />
-        <!-- <p class="caption font_thanh_dam">Vũ Điệp</p> -->
-      </div>
+      <p class="portrait-note">Từ hai người xa lạ, thành một đời thương nhau.</p>
     </div>
 
     <!-- intro QuyLam (bê từ thiepcuoi/QuyLam/index-1.htm) -->
@@ -162,9 +188,7 @@
     <!-- Thiệp: nội dung đổi theo ?vitri=nhatrai|nhagai (xem config.js) -->
     <section class="tc" id="thiep">
       <div class="tc_hero">
-        <div class="silk silk--hero" aria-hidden="true"></div>
-        <div class="sparkles" aria-hidden="true"></div>
-        <img src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG" alt="" />
+        <div class="tc_hero_photo"><img src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG" alt="Khoảnh khắc bên nhau của Hải Đăng và Vũ Điệp" /></div>
         <div class="tc_hero_names">
           <span data-bind="chuRe"></span>
           <i>&amp;</i>
@@ -261,7 +285,7 @@
 
       <!-- Hai bên gia đình -->
       <div class="tc_family tc_reveal">
-        <div>
+        <div class="tc_family_side">
           <p class="tc_family_t" data-bind="giaDinh.nhatrai.tieuDe"></p>
           <p>Ông: <span data-bind="giaDinh.nhatrai.ong"></span></p>
           <p>Bà: <span data-bind="giaDinh.nhatrai.ba"></span></p>
@@ -269,7 +293,7 @@
           <p class="tc_tiny" data-bind="giaDinh.nhatrai.diaChi"></p>
         </div>
         <div class="tc_family_sep"><span>⚭</span></div>
-        <div>
+        <div class="tc_family_side">
           <p class="tc_family_t" data-bind="giaDinh.nhagai.tieuDe"></p>
           <p>Ông: <span data-bind="giaDinh.nhagai.ong"></span></p>
           <p>Bà: <span data-bind="giaDinh.nhagai.ba"></span></p>
@@ -310,37 +334,17 @@
 
     <!-- confirm -->
     <section class="rsvp" id="rsvp">
-      <div class="silk silk--band" aria-hidden="true"></div>
+      <div class="silk silk--band" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
       <p class="tc_script rsvp_title">Gửi lời chúc</p>
       <p class="rsvp_sub">
         Xác nhận tham dự giúp gia đình chuẩn bị chu đáo hơn nhé!
       </p>
-      <form class="rsvp_form" id="rsvpForm" autocomplete="off">
-        <input name="ten" id="rsvpTen" placeholder="Tên của bạn *" required maxlength="80" />
-        <div class="rsvp_wish">
-          <textarea name="loiChuc" id="rsvpLoiChuc" rows="3" placeholder="Lời chúc của bạn *" required maxlength="500"></textarea>
-          <button type="button" class="rsvp_idea" id="rsvpIdea" title="Gợi ý lời chúc">💡</button>
-        </div>
-        <div class="rsvp_choice">
-          <label><input type="radio" name="thamDu" value="Có đi" checked /> <span>Có, tôi sẽ tham dự</span></label>
-          <label><input type="radio" name="thamDu" value="Không đi" /> <span>Xin lỗi, tôi bận mất rồi!</span></label>
-        </div>
-        <div class="rsvp_row" id="rsvpSoNguoiRow">
-          <span>Số người đi cùng (cả bạn)</span>
-          <select name="soNguoi">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-          </select>
-        </div>
-        <div class="rsvp_row">
-          <span>Bạn là khách của</span>
-          <select name="ben" id="rsvpBen">
-            <option value="Nhà trai">Nhà trai</option>
-            <option value="Nhà gái">Nhà gái</option>
-          </select>
-        </div>
-        <button type="submit" class="rsvp_submit" id="rsvpSubmit">Gửi lời chúc</button>
-        <p class="rsvp_msg" id="rsvpMsg" role="status"></p>
-      </form>
+      <div class="rsvp_google">
+        <p id="rsvpFormStatus" class="rsvp_form_status" role="status">Phần gửi lời chúc đang được chuẩn bị. Bạn vui lòng quay lại sau nhé.</p>
+        <iframe id="rsvpGoogleForm" class="rsvp_google_frame" title="Gửi lời chúc và xác nhận tham dự" loading="lazy" hidden></iframe>
+        <a id="rsvpFormLink" class="rsvp_form_link" target="_blank" rel="noopener noreferrer" hidden>Mở biểu mẫu trong tab mới ↗</a>
+        <noscript>Bạn cần bật JavaScript để mở biểu mẫu gửi lời chúc.</noscript>
+      </div>
       <button type="button" class="rsvp_gift js_qr">🎁 Gửi quà mừng</button>
     </section>
 
@@ -371,7 +375,7 @@
     </div>
     <div id="copy-toast">Đã copy!</div>
 
-    <div class="silk silk--band silk--divider" aria-hidden="true"></div>
+    <div class="silk silk--band silk--divider" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
     <div class="album_header">
       <span>Album ảnh cưới</span>
       <div class="line"></div>
@@ -596,5 +600,6 @@
   });
 
 </script>
-<script src="app.js?v=8"></script>
-<script src="effects.js?v=2"></script>
+<script src="google-data.js?v=1"></script>
+<script src="app.js?v=9"></script>
+<script src="effects.js?v=4"></script>

@@ -103,98 +103,25 @@ body {
   50% { box-shadow: 0 0 0 10px transparent; }
 }
 
-/* ---------- RÈM LỤA + HOA (ảnh trong source/overlay) ---------- */
-html[data-vitri="nhatrai"] {
-  --img-hero: url("./source/overlay/hero-nhatrai.webp");
-  --img-band: url("./source/overlay/band-nhatrai.webp");
-  --hero-ratio: 1200 / 588;
-  --band-ratio: 1200 / 195;
-}
-html[data-vitri="nhagai"] {
-  --img-hero: url("./source/overlay/hero-nhagai.webp");
-  --img-band: url("./source/overlay/band-nhagai.webp");
-  --hero-ratio: 1200 / 533;
-  --band-ratio: 1200 / 207;
-}
-.silk {
-  width: 100%;
-  pointer-events: none;
-  background: no-repeat center top / 100% auto;
-  z-index: 4;
-}
-.silk--hero {
-  position: absolute;
-  top: -2px;
-  left: 0;
-  aspect-ratio: var(--hero-ratio);
-  background-image: var(--img-hero);
-  transform-origin: 50% 0;
-  animation: tc-silk-in 1.6s var(--ease) both, tc-silk-sway 7s ease-in-out 1.6s infinite;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
-}
-.silk--band {
-  position: relative;
-  aspect-ratio: var(--band-ratio);
-  background-image: var(--img-band);
-  transform-origin: 50% 0;
-  animation: tc-silk-sway 8s ease-in-out infinite;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
-}
+/* ---------- Shared silk SVG, tinted by the active CSS palette ---------- */
+.wedding-art-defs { position: absolute; overflow: hidden; pointer-events: none; }
+.silk { overflow: clip; width: 100%; pointer-events: none; z-index: 4; transform-origin: 50% 0; }
+.silk > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.silk--band { position: relative; filter: drop-shadow(0 5px 4px var(--c-shadow)); }
 .silk--top { margin: -32px 0 10px; }
 .silk--divider { margin-top: 20px; }
-.rsvp > .silk--band {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-@keyframes tc-silk-in {
-  from { opacity: 0; transform: translateY(-30%) scaleY(0.6); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes tc-silk-sway {
-  0%, 100% { transform: scaleY(1) skewX(0deg); }
-  50% { transform: scaleY(1.035) skewX(-0.6deg); }
-}
+.rsvp > .silk--band { position: absolute; top: 0; left: 0; }
+.silk svg > use { transform-origin: 600px 0; animation: tc-silk-sway 9s ease-in-out infinite; }
+@keyframes tc-silk-in { from { opacity: 0; transform: translateY(-20%); } to { opacity: 1; transform: none; } }
+@keyframes tc-silk-sway { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
 
-/* lấp lánh quanh ảnh bìa */
-.sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.sparkles i {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: radial-gradient(circle, #fff 0 18%, transparent 20%),
-    conic-gradient(from 45deg, transparent 0 20%, #fff8dc 25%, transparent 30% 45%, #fff8dc 50%, transparent 55% 70%, #fff8dc 75%, transparent 80% 95%, #fff8dc 100%);
-  border-radius: 50%;
-  filter: drop-shadow(0 0 4px rgba(255, 240, 200, 0.9));
-  animation: tc-twinkle 2.6s ease-in-out infinite;
-  opacity: 0;
-}
-@keyframes tc-twinkle {
-  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1) rotate(90deg); }
-}
-
-/* ---------- ảnh bìa ---------- */
+/* ---------- A clean photograph with its caption outside the frame ---------- */
 .tc { background: var(--c-soft) !important; }
-.tc_hero { overflow: hidden; border-radius: 0 0 var(--r-lg) var(--r-lg); }
-.tc_hero img { animation: tc-kenburns 18s ease-in-out infinite alternate; }
-@keyframes tc-kenburns {
-  from { transform: scale(1); }
-  to { transform: scale(1.12) translateY(-2%); }
-}
-.tc_hero_names {
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)) !important;
-  z-index: 3;
-}
-.tc_hero_names span {
-  animation: tc-fade-up 1.4s var(--ease) both;
-}
-.tc_hero_names span:last-child { animation-delay: 0.4s; }
+.tc_hero { padding: 12px 0 10px; overflow: visible; border-radius: 0; }
+.tc_hero_photo { width: 88%; margin: 0 auto; overflow: hidden; border-radius: 22% 6% 22% 6% / 16% 5% 16% 5%; box-shadow: 0 14px 32px var(--c-shadow); }
+.tc_hero_photo img { width: 100%; height: auto; max-height: none; display: block; }
+.tc_hero_names { position: static; padding: 24px 12px 10px; background: none !important; color: var(--c-deep); font-size: clamp(28px, 6vw, 42px); gap: 10px; flex-wrap: wrap; }
+.tc_hero_names i { color: var(--c-gold); }
 
 /* chữ viết tay ánh kim */
 .tc_script,
@@ -369,21 +296,46 @@ html[data-vitri="nhagai"] {
 .tc_family_t { color: var(--c-main) !important; }
 
 /* ---------- giới thiệu / mời / album (phần cũ) ---------- */
-.gt_container { margin-top: 0 !important; padding-top: 32px; width: 100%; }
+.gt_container { overflow-x: clip; margin-top: 0 !important; padding-top: 32px; width: 100%; }
 .gt_des { color: var(--c-light); font-size: 22px !important; }
 .gt_des2 { font-size: 40px !important; }
-.gt_img {
-  width: 78% !important;
-  aspect-ratio: 3 / 4 !important;
-  border-radius: 999px 999px var(--r-lg) var(--r-lg) !important;
-  box-shadow: 0 18px 40px var(--c-shadow), 0 0 0 6px #fff, 0 0 0 7px var(--c-tint);
+/* Flowers and photograph share one rotated frame, anchored at its curved corner. */
+.portrait-story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 6vw, 48px); width: 86%; max-width: 590px; position: relative; padding: 28px 0 8px; }
+.portrait { min-width: 0; position: relative; margin: 0; --portrait-angle: -5deg; }
+.portrait--groom { padding-top: 82px; --portrait-angle: 5deg; }
+.portrait .gt_img { width: 100% !important; aspect-ratio: 3 / 4 !important; margin: 0; padding: 7px; background: var(--c-cream); border: 1px solid var(--c-tint); border-radius: 6px 26% 6px 26% !important; box-shadow: 0 16px 30px var(--c-shadow); overflow: hidden; transition: box-shadow .8s; }
+.portrait--groom .gt_img { border-radius: 26% 6px 26% 6px !important; }
+.portrait .gt_img img { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; }
+.portrait--groom .gt_img img { object-position: 68% center; }
+.portrait figcaption { position: relative; text-align: center; padding-top: 24px; }
+.portrait-role { display: block; font: 10px "Montserrat", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--c-main); }
+.portrait-name { display: block; font: clamp(30px, 6vw, 44px) "Great Vibes", cursive; color: var(--c-deep); margin-top: 7px; }
+.portrait-amp { position: absolute; top: 44%; left: 50%; translate: -50% -50%; font: clamp(36px, 8vw, 60px) "Great Vibes", cursive; color: var(--c-gold); }
+.portrait-frame { position: relative; rotate: var(--portrait-angle); transition: rotate .8s var(--ease); }
+.portrait--bride { --floral-art: url("./source/florals/ivory-roses-lower-left.png"); }
+.portrait--groom { --floral-art: url("./source/florals/ivory-rose-upper-right.png"); }
+html[data-vitri="nhagai"] .portrait--bride { --floral-art: url("./source/florals/burgundy-roses-lower-left.png"); }
+html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals/burgundy-rose-upper-right.png"); }
+.portrait-floral { position: absolute; width: 54%; aspect-ratio: 1302 / 1186; left: -8%; bottom: -2%; background: var(--floral-art) center / contain no-repeat; z-index: 2; pointer-events: none; }
+.portrait--groom .portrait-floral { left: -10%; top: -5%; bottom: auto; rotate: -90deg; }
+.portrait-note { font-size: clamp(17px, 3.4vw, 21px); font-style: italic; color: var(--c-main); padding: 22px 20px 36px; }
+@media (hover: hover) {
+  .portrait:hover .portrait-frame { rotate: 0deg; }
+  .portrait:hover .gt_img { box-shadow: 0 22px 40px var(--c-shadow); }
 }
-.gt_img img { border-radius: inherit !important; }
+@media (max-width: 420px) {
+  .portrait-story { width: 84%; gap: 25px; padding-top: 20px; }
+  .portrait--groom { padding-top: 60px; }
+  .portrait .gt_img { padding: 4px; }
+  .portrait figcaption { padding-top: 18px; }
+  .portrait-role { font-size: 9px; }
+  .gt_des2 { font-size: 34px !important; }
+}
 
 .moi_container { color: var(--c-deep) !important; width: 100%; }
 .img_big,
 .img_small {
-  border-radius: 999px 999px 22px 22px !important;
+  border-radius: 36% 8% 32% 8% !important;
   box-shadow: 0 12px 28px var(--c-shadow), 0 0 0 4px #fff;
   aspect-ratio: 3 / 4;
   object-fit: cover;
@@ -748,4 +700,19 @@ html.quylam-locked .petals { z-index: 9999; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tc_reveal { opacity: 1; transform: none; filter: none; }
+}
+
+/* Each photograph keeps a clear, softly shaped viewing area. */
+.moi_img { padding: 12px 18px; gap: 4%; align-items: center; }
+.moi_img .img_small { width: 26%; aspect-ratio: 3 / 4; border-radius: 45% 45% 12% 12% !important; }
+.moi_img .img_big { width: 36%; aspect-ratio: 3 / 4; border-radius: 12% 36% 12% 36% !important; }
+.moi_img .img_small:last-child { border-radius: 12% 12% 45% 45% !important; }
+.album_container { width: 100%; column-gap: 20px; padding: 18px 24px !important; }
+.album_container > img { border-radius: 12% 3% 12% 3%; margin-bottom: 20px; break-inside: avoid; }
+.album_container > img:nth-child(3n + 2) { border-radius: 28% 28% 6% 6% / 18% 18% 4% 4%; }
+.album_container > img:nth-child(3n) { border-radius: 3% 18% 3% 18%; }
+html:not(.quylam-locked) .petals { display: none; }
+@media (max-width: 420px) {
+  .album_container { column-gap: 14px; padding: 12px 18px !important; }
+  .album_container > img { margin-bottom: 14px; }
 }

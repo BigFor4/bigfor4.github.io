@@ -84,52 +84,29 @@ window.WEDDING = {
     nhatrai: {
       tieuDe: "Mừng cưới chú rể",
       anh: "./anh/1.png",
-      nganHang: "Ngân hàng: (điền tên ngân hàng)",
+      nganHang: "Ngân hàng: Vietcombank",
       chuTaiKhoan: "NGUYEN HAI DANG",
-      soTaiKhoan: "107877815585",
+      soTaiKhoan: "9357708201",
     },
     nhagai: {
       tieuDe: "Mừng cưới cô dâu",
       anh: "./anh/2.png",
-      nganHang: "Ngân hàng: (điền tên ngân hàng)",
+      nganHang: "Ngân hàng: Vietcombank",
       chuTaiKhoan: "VU THI DIEP",
       soTaiKhoan: "3624205122197",
     },
   },
 
-  /*
-   * GOOGLE FORMS — lưu xác nhận tham dự + lời chúc (miễn phí, không cần host).
-   * Xem HUONG_DAN_GOOGLE_FORM.md để lấy các giá trị dưới đây.
-   * Để trống formAction => form vẫn chạy thử nhưng KHÔNG lưu đi đâu cả.
+  /* Google hosts the questions and confirms saving. No local demo responses.
+   * Filled after creating the Google Form and published LoiChuc tab.
+   * See HUONG_DAN_GOOGLE_FORM.md.
    */
   googleForm: {
-    formAction: "", // https://docs.google.com/forms/d/e/XXXX/formResponse
-    fields: {
-      ten: "", //      entry.xxxxxxx  — Tên khách
-      ben: "", //      entry.xxxxxxx  — Khách nhà trai / nhà gái
-      thamDu: "", //   entry.xxxxxxx  — Có đi / Không đi
-      soNguoi: "", //  entry.xxxxxxx  — Số người
-      loiChuc: "", //  entry.xxxxxxx  — Lời chúc
-    },
+    url: "", // Published Google Forms responder link, ending in /viewform.
+    height: 1100,
+    prefill: { ten: "", ben: "" }, // Optional entry.xxx IDs for guest name and side.
   },
-
-  // Link CSV của Google Sheet chứa câu trả lời (File > Chia sẻ > Công bố lên web > CSV).
-  // Dùng để hiện lời chúc của mọi người chạy dần trên thiệp.
-  wishesCsvUrl: "",
-
-  // Lời chúc mẫu: hiện khi chưa cấu hình CSV (hoặc tải lỗi) và gợi ý khi bấm 💡
-  loiChucMau: [
-    { ten: "Gia đình", loiChuc: "Chúc hai con trăm năm hạnh phúc, đầu bạc răng long!" },
-    { ten: "Bạn bè", loiChuc: "Chúc hai bạn mãi yêu thương nhau như ngày đầu ❤" },
-    { ten: "Đồng nghiệp", loiChuc: "Chúc mừng hạnh phúc, sớm có quý tử nhé!" },
-    { ten: "Hàng xóm", loiChuc: "Chúc cô dâu chú rể trăm năm hạnh phúc 🥰" },
-    { ten: "Bạn cấp 3", loiChuc: "Chúc mừng hạnh phúc 2 vợ chồng nhé 💚" },
-  ],
-
-  goiYLoiChuc: [
-    "Chúc hai bạn trăm năm hạnh phúc, sớm có tin vui nhé!",
-    "Chúc mừng hạnh phúc! Mãi yêu thương và luôn bên nhau nhé ❤",
-    "Chúc cô dâu chú rể bách niên giai lão, sắt son trọn đời!",
-    "Chúc hai bạn xây dựng một tổ ấm thật ngọt ngào và bình yên.",
-  ],
+  wishesCsvUrl: "", // Publish ONLY names + wishes from the LoiChuc tab as CSV.
+  wishesColumns: { ten: "Tên", loiChuc: "Lời chúc" },
+  wishesRefreshMs: 60000,
 };

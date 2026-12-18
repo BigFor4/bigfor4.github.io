@@ -138,14 +138,13 @@
 [data-fx="iris"].fx-in .tc_map_frame { clip-path: circle(75% at 50% 50%); }
 
 /* ---------- Hai họ: trượt vào từ hai bên, nhẫn xoay ---------- */
-[data-fx="family"] > div:first-child,
-[data-fx="family"] > div:last-child {
+[data-fx="family"] > .tc_family_side {
   opacity: 0;
   transition: opacity 1s var(--ease) 0.3s, transform 1s var(--ease) 0.3s;
 }
-[data-fx="family"] > div:first-child { transform: translateX(-40px); }
-[data-fx="family"] > div:last-child { transform: translateX(40px); }
-[data-fx="family"].fx-in > div { opacity: 1; transform: none; }
+[data-fx="family"] > .tc_family_side { transform: translateX(-40px); }
+[data-fx="family"] > .tc_family_side ~ .tc_family_side { transform: translateX(40px); }
+[data-fx="family"].fx-in > .tc_family_side { opacity: 1; transform: none; }
 [data-fx="family"] .tc_family_sep::before { transform: scaleY(0); transition: transform 1.2s var(--ease) 0.2s; }
 [data-fx="family"].fx-in .tc_family_sep::before { transform: none; }
 [data-fx="family"].fx-in .tc_family_sep span { animation: fx-ring 3s ease-in-out 1s infinite; display: inline-block; }
@@ -351,3 +350,27 @@ html.fx-noscroll { overflow: hidden; }
 /* bỏ chấm tròn ở góc thẻ (thay bằng hoạ tiết) */
 .tc_card::after,
 .tc_card.fx-in::after { display: none !important; }
+
+/* Portrait sequence: reveal, botanical sway and a moving border highlight. */
+.portrait .gt_img { opacity: 1; transform: none; animation: none; }
+[data-fx="portrait"] { opacity: 0; translate: 0 32px; transition: opacity 1.2s var(--ease), translate 1.2s var(--ease); }
+[data-fx="portrait"].fx-in { opacity: 1; translate: 0 0; }
+.portrait--groom[data-fx="portrait"] { transition-delay: .2s; }
+.portrait.fx-in figcaption { animation: portrait-caption 1.2s var(--ease) .25s both; }
+.portrait .gt_img::before { content: ""; position: absolute; inset: 3px; z-index: 2; border: 1px solid var(--c-gold); border-radius: inherit; opacity: .5; pointer-events: none; }
+.portrait .gt_img img { scale: 1; }
+@keyframes portrait-caption { from { opacity: 0; translate: 0 10px; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: none; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait:hover .gt_img img { transform: scale(1.15); }
+  .portrait:hover .gt_img::after { animation: fx-sweep 1.4s var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fx="portrait"], .portrait figcaption { opacity: 1; translate: none; }
+  .gt_img img, .tc_hero > img { translate: none; transform: none; }
+}
+
+/* Photographs stay free of decorative layers and reveal masks. */
+.portrait .gt_img::before, .portrait .gt_img::after { content: none; }
+.tc_hero_names span { clip-path: none; animation: none !important; }
+.tc_hero_names i { animation: none; }
+[data-fx="album"], [data-fx="album"].fx-in { clip-path: none; }

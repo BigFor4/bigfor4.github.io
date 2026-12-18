@@ -174,87 +174,32 @@
     document.querySelectorAll(".tc_reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  // ---------- 6. Form xác nhận + lời chúc -> Google Forms ----------
+  // ---------- 6. Google hosts the form, including all questions and validation. ----------
   var GF = W.googleForm || {};
-  var form = document.getElementById("rsvpForm");
-  var msg = document.getElementById("rsvpMsg");
-  if (form) {
-    form.ten.value = khach;
-    document.getElementById("rsvpBen").value = ben.tenBen === "Nhà Gái" ? "Nhà gái" : "Nhà trai";
-
-    var soNguoiRow = document.getElementById("rsvpSoNguoiRow");
-    form.querySelectorAll('input[name="thamDu"]').forEach(function (r) {
-      r.addEventListener("change", function () {
-        soNguoiRow.style.display = form.thamDu.value === "Có đi" ? "" : "none";
+  var Google = window.WeddingGoogle;
+  var frame = document.getElementById("rsvpGoogleForm");
+  var formStatus = document.getElementById("rsvpFormStatus");
+  var formLink = document.getElementById("rsvpFormLink");
+  if (frame && GF.url && Google) {
+    try {
+      var prefill = {};
+      if ((GF.prefill || {}).ten && khach) prefill[GF.prefill.ten] = khach;
+      if ((GF.prefill || {}).ben) prefill[GF.prefill.ben] = vitri === "nhagai" ? "Nhà gái" : "Nhà trai";
+      formLink.href = Google.formUrl(GF.url, prefill, false);
+      formLink.hidden = false;
+      frame.style.height = Math.max(640, Math.min(2400, Number(GF.height) || 1100)) + "px";
+      frame.addEventListener("load", function () {
+        formStatus.hidden = true;
+        // A frame navigation is not proof of submission. Only the Google form confirms saving.
+        if (typeof refreshWishes === "function") refreshWishes();
       });
-    });
-
-    var ideaIdx = Math.floor(Math.random() * 100);
-    document.getElementById("rsvpIdea").addEventListener("click", function () {
-      var list = W.goiYLoiChuc || [];
-      if (!list.length) return;
-      form.loiChuc.value = list[ideaIdx++ % list.length];
-    });
-
-    var sentKey = "thiep_da_gui_" + vitri + "_" + khach;
-    if (localStorage.getItem(sentKey)) {
-      showMsg("Bạn đã gửi lời chúc rồi, cảm ơn bạn rất nhiều ❤ (gửi thêm vẫn được nhé)", true);
+      frame.src = Google.formUrl(GF.url, prefill, true);
+      frame.hidden = false;
+      formStatus.textContent = "Đang tải biểu mẫu…";
+    } catch (error) {
+      console.warn("[thiệp] Google Form:", error.message);
+      formStatus.textContent = "Biểu mẫu hiện chưa sẵn sàng. Bạn vui lòng quay lại sau nhé.";
     }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var entry = {
-        ten: form.ten.value.trim(),
-        ben: form.ben.value,
-        thamDu: form.thamDu.value,
-        soNguoi: form.thamDu.value === "Có đi" ? form.soNguoi.value : "0",
-        loiChuc: form.loiChuc.value.trim(),
-      };
-      if (!entry.ten || !entry.loiChuc) return;
-      var btn = document.getElementById("rsvpSubmit");
-      btn.disabled = true;
-      btn.textContent = "Đang gửi...";
-
-      sendToGoogleForm(entry)
-        .then(function () {
-          localStorage.setItem(sentKey, "1");
-          showMsg(
-            entry.thamDu === "Có đi"
-              ? "Cảm ơn " + entry.ten + "! Hẹn gặp bạn trong ngày vui nhé ❤"
-              : "Cảm ơn lời chúc của " + entry.ten + " ❤",
-            true
-          );
-          form.loiChuc.value = "";
-          Wishes.pushNow({ ten: entry.ten, loiChuc: entry.loiChuc });
-          document.dispatchEvent(new Event("thiep:sent"));
-        })
-        .catch(function () {
-          showMsg("Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp mình nhé!", false);
-        })
-        .then(function () {
-          btn.disabled = false;
-          btn.textContent = "Gửi lời chúc";
-        });
-    });
-  }
-
-  function showMsg(t, ok) {
-    if (!msg) return;
-    msg.textContent = t;
-    msg.className = "rsvp_msg " + (ok ? "ok" : "err");
-  }
-
-  function sendToGoogleForm(entry) {
-    if (!GF.formAction) {
-      console.warn("[thiệp] Chưa cấu hình googleForm.formAction trong config.js — lời chúc không được lưu.");
-      return new Promise(function (r) { setTimeout(r, 400); });
-    }
-    var body = new URLSearchParams();
-    Object.keys(GF.fields || {}).forEach(function (k) {
-      if (GF.fields[k]) body.append(GF.fields[k], entry[k] || "");
-    });
-    // Google Forms không trả CORS header => dùng no-cors (không đọc được phản hồi, nhưng dữ liệu vẫn vào form)
-    return fetch(GF.formAction, { method: "POST", mode: "no-cors", body: body });
   }
 
   // ---------- 7. Lời chúc chạy dần (đọc từ Google Sheet CSV) ----------
@@ -364,59 +309,66 @@
     setHidden(hidden);
     if (toggle) toggle.addEventListener("click", function () { setHidden(!hidden); });
 
+    var snapshot = "";
+    if (toggle) toggle.hidden = true;
     return {
       set: function (arr) {
-        list = arr.filter(function (w) { return w.ten && w.loiChuc; });
+        var nextList = arr.filter(function (w) { return w.ten && w.loiChuc; });
+        var nextSnapshot = JSON.stringify(nextList);
+        if (nextSnapshot === snapshot) return;
+        snapshot = nextSnapshot;
+        list = nextList;
+        idx = 0;
+        clearInterval(timer);
+        timer = null;
+        if (box) box.replaceChildren();
+        if (toggle) toggle.hidden = !list.length;
       },
       start: start,
-      pushNow: function (w) {
-        list.splice(idx % (list.length || 1), 0, w);
-        add(w);
-        idx++;
-        if (!timer) start();
-      },
     };
   })();
 
-  function parseCsv(text) {
-    var rows = [], row = [], cur = "", q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) {
-        if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
-        else if (c === '"') q = false;
-        else cur += c;
-      } else if (c === '"') q = true;
-      else if (c === ",") { row.push(cur); cur = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (c === "\r" && text[i + 1] === "\n") i++;
-        row.push(cur); rows.push(row); row = []; cur = "";
-      } else cur += c;
-    }
-    if (cur || row.length) { row.push(cur); rows.push(row); }
-    return rows;
+  // Read only the published names + wishes tab. Never invent sample responses on error.
+  var wishesOpened = !document.querySelector(".quylam-scope");
+  var wishesLoading = false;
+  var wishesTimer = null;
+  function refreshWishes() {
+    if (wishesLoading || !W.wishesCsvUrl || !Google) return;
+    wishesLoading = true;
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timeout = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+    var request;
+    try {
+      request = fetch(Google.csvUrl(W.wishesCsvUrl), {
+        cache: "no-store", credentials: "omit", signal: controller ? controller.signal : undefined,
+      });
+    } catch (error) { request = Promise.reject(error); }
+    request.then(function (response) {
+      if (!response.ok) throw new Error("Không đọc được lời chúc từ Google Sheet.");
+      return response.text();
+    }).then(function (text) {
+      Wishes.set(Google.wishesFromCsv(text, W.wishesColumns));
+      if (wishesOpened) Wishes.start();
+    }).catch(function (error) {
+      console.warn("[thiệp] Không thể cập nhật lời chúc:", error.message);
+      // Keep the last successfully read data during a temporary outage.
+    }).then(function () {
+      clearTimeout(timeout);
+      wishesLoading = false;
+    });
   }
-
-  function loadWishes() {
-    var fallback = (W.loiChucMau || []).slice();
-    if (!W.wishesCsvUrl) return Promise.resolve(fallback);
-    var url = W.wishesCsvUrl + (W.wishesCsvUrl.indexOf("?") < 0 ? "?" : "&") + "_=" + Date.now();
-    return fetch(url)
-      .then(function (r) { if (!r.ok) throw r; return r.text(); })
-      .then(function (t) {
-        var rows = parseCsv(t);
-        if (rows.length < 2) return fallback;
-        var head = rows[0].map(function (h) { return h.toLowerCase(); });
-        var iTen = head.findIndex(function (h) { return h.indexOf("tên") >= 0; });
-        var iChuc = head.findIndex(function (h) { return h.indexOf("chúc") >= 0; });
-        if (iTen < 0 || iChuc < 0) return fallback;
-        var out = rows.slice(1).map(function (r) {
-          return { ten: (r[iTen] || "").trim(), loiChuc: (r[iChuc] || "").trim() };
-        }).filter(function (w) { return w.ten && w.loiChuc; });
-        return out.length ? out.reverse() : fallback; // mới nhất trước
-      })
-      .catch(function () { return fallback; });
+  function scheduleWishes() {
+    clearTimeout(wishesTimer);
+    wishesTimer = setTimeout(function () {
+      if (!document.hidden) refreshWishes();
+      scheduleWishes();
+    }, Math.max(30000, Number(W.wishesRefreshMs) || 60000));
   }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshWishes();
+  });
+  window.addEventListener("focus", refreshWishes);
+  window.addEventListener("online", refreshWishes);
 
   // ---------- 8. Modal quà mừng: 1 ảnh của đúng bên ----------
   (function gift() {
@@ -567,9 +519,11 @@
     }
   })();
 
-  var wishesReady = loadWishes().then(function (arr) { Wishes.set(arr); });
-  function startWishes() { wishesReady.then(Wishes.start); }
-  // Bắt đầu chạy lời chúc khi khách mở thiệp (bấm dấu niêm phong)
-  document.addEventListener("thiep:open", function () { setTimeout(startWishes, 1200); });
-  if (!document.querySelector(".quylam-scope")) startWishes();
+  refreshWishes();
+  if (W.wishesCsvUrl) scheduleWishes();
+  document.addEventListener("thiep:open", function () {
+    wishesOpened = true;
+    Wishes.start();
+    refreshWishes();
+  });
 })();

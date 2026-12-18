@@ -220,12 +220,11 @@
 .tc_family {
   margin: 30px 10px 0;
   display: grid;
-  grid-template-columns: 1fr 26px 1fr;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
   font-size: 15px;
   line-height: 1.55;
 }
-.tc_family > div:first-child { text-align: right; }
-.tc_family > div:last-child { text-align: left; }
+.tc_family > .tc_family_side { min-width: 0; text-align: center; overflow-wrap: break-word; }
 .tc_family_t { font-weight: 700; text-transform: uppercase; color: var(--tc-accent); }
 .tc_family .tc_italic { font-size: 15px; margin-top: 0 !important; }
 .tc_tiny { font-size: 11px; opacity: 0.8; }
@@ -350,3 +349,11 @@
 /* Ẩn lời chúc khi màn mở đầu còn che */
 html.quylam-locked .wishes,
 html.quylam-locked .wishes_toggle { display: none; }
+
+/* Google keeps the form schema and confirms submissions inside its own frame. */
+.rsvp_google { width: 100%; max-width: 640px; margin: 18px auto 0; }
+.rsvp_google_frame { display: block; width: 100%; border: 0; border-radius: 20px; background: #fffdf7; }
+.rsvp_form_status { font: 16px/1.6 "Cormorant Garamond", serif; padding: 20px 16px; }
+.rsvp_form_link { display: inline-block; color: #fff; font: 14px/1.5 "Montserrat", sans-serif; padding: 16px 4px 0; text-underline-offset: 4px; }
+.rsvp_google_frame[hidden], .rsvp_form_status[hidden], .rsvp_form_link[hidden], .wishes_toggle[hidden] { display: none; }
+@media (max-width: 420px) { .rsvp_google_frame { border-radius: 14px; } }

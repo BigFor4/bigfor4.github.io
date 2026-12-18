@@ -23,8 +23,8 @@ Không có `vitri` ⇒ mặc định nhà trai. Không có `khachmoi` ⇒ "Quý 
 - Nội dung, giờ, địa chỉ, bản đồ đổi theo nhà trai / nhà gái (sửa trong `config.js`)
 - Lịch tháng có đánh dấu ngày cưới, đếm ngược, nút **Thêm vào lịch** (Google Calendar), **Chỉ đường**
 - Google Maps nhúng trực tiếp
-- Form **xác nhận tham dự + gửi lời chúc** → lưu vào Google Forms (xem `HUONG_DAN_GOOGLE_FORM.md`)
-- Lời chúc của mọi người **chạy dần** ở góc màn hình (nút 💬 để ẩn/hiện)
+- **Xác nhận tham dự + gửi lời chúc** qua Google Form nhúng trực tiếp; sửa câu hỏi trên Google sẽ cập nhật khi tải lại thiệp (xem `HUONG_DAN_GOOGLE_FORM.md`)
+- Lời chúc thật từ Google Sheet **chạy dần** ở góc màn hình, làm mới định kỳ và khi quay lại tab; không có lời chúc mẫu (nút 💬 để ẩn/hiện khi có dữ liệu)
 - Gửi quà mừng (QR ngân hàng), album ảnh, nhạc nền
 
 ## Tạo link cho từng khách
@@ -53,9 +53,16 @@ Mở <http://127.0.0.1:5173/?vitri=nhagai&khachmoi=e%20Khánh>.
 ```
 index.html      trang thiệp
 config.js       TOÀN BỘ nội dung: tên, giờ, địa chỉ, toạ độ bản đồ, Google Form
-app.js          đọc URL, điền nội dung, lịch, đếm ngược, form, lời chúc chạy dần
+app.js          đọc URL, điền nội dung, lịch, đếm ngược, nhúng form, làm mới lời chúc
+google-data.js  kiểm tra link Google và đọc CSV tên/lời chúc
 app.css         giao diện các phần mới
 js.js, *.css    hiệu ứng/giao diện cũ
 tools/          script tạo link khách mời
 docs/           ảnh thiệp giấy nhà trai / nhà gái (để đối chiếu nội dung)
 ```
+
+## Trang trí và khung ảnh
+
+Khăn lụa ở các dải phân cách dùng SVG chung `silk-band-art` trong `index.html`, đổi màu bằng các biến `--c-*` trong `theme.css`. Hoa lá dùng hai bộ PNG nền trong ở `source/florals/`: xanh kem cho nhà trai, đỏ burgundy cho nhà gái; tự chọn theo `data-vitri`. Hoa và ảnh cùng nằm trong `.portrait-frame`, neo vào góc bo dưới trái của cô dâu và trên trái của chú rể, cùng xoay khi rê chuột. Ảnh bìa có khung bo mềm và tên đặt bên dưới, không chèn trang trí lên ảnh. Khung ảnh lời mời và album có các góc bo xen kẽ.
+
+Tài sản hoa được tạo bằng công cụ imagegen tích hợp. Prompt và nguồn ảnh được ghi trong `source/florals/README.md`. Các hiệu ứng tôn trọng chế độ giảm chuyển động của thiết bị.

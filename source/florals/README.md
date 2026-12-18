@@ -1,0 +1,15 @@
+# Floral assets
+
+Generated with the built-in imagegen tool, transparent background. Ivory and sage assets are used for nhatrai; separately generated burgundy assets are used for nhagai. CSS selects the correct files without downloading the inactive theme. Original files are preserved in the Codex generated_images directory.
+
+- `ivory-roses-lower-left.png`: Photorealistic transparent corner ornament, three ivory garden roses, white baby’s breath, sage eucalyptus and olive leaves. Airy asymmetrical lower-left crescent with trailing stems upward/right. Soft natural light; no text, frame, ribbon, vase or backdrop.
+- `ivory-rose-upper-right.png`: Photorealistic transparent upper-right spray, one ivory garden rose, two cream rosebuds, sage eucalyptus and baby's breath trailing down/right and a short branch left. Soft natural light; no text, frame, ribbon, vase or backdrop.
+
+## Bride-side red variants
+
+Generated using the built-in imagegen editing tool with the corresponding ivory asset as reference, transparency preserved.
+
+- `burgundy-roses-lower-left.png`: Edit the transparent wedding floral corner for a burgundy red and warm ivory bride-side invitation. Change only the three main ivory roses to deep crimson / burgundy with realistic petal shading. Preserve the lower-left silhouette, all green foliage, white baby's breath, scale, photographic texture and transparent background. No new objects or lettering.
+- `burgundy-rose-upper-right.png`: Edit the transparent upper-right corner for the same burgundy red theme. Change only the large ivory rose and both rosebuds to deep crimson / burgundy. Preserve composition, silhouette, green foliage, white baby's breath, scale, texture and transparency. No new objects or lettering.
+
+Both palettes use identical CSS corner anchors. The lower-left ornament hugs the bride photo's rounded lower-left corner. The upper-right ornament is rotated -90 degrees to hug the groom photo's rounded upper-left corner. The ornament shares the photo's rotated wrapper so hover and responsive resizing keep the attachment aligned.

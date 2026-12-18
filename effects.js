@@ -81,14 +81,12 @@
     decorate($(".tc_countdown"), { seed: 41, count: 8, big: false, kinds: ["star4", "dot", "moon", "ring"] });
     decorate($(".tc_family"), { seed: 51, count: 8, kinds: ["heart", "flower", "dot", "star4"] });
     decorate($(".moi_desc3"), { seed: 61, count: 8, kinds: ["flower", "heart", "dot", "star4"] });
-    decorate($(".gt_container"), { seed: 71, count: 12, bigSize: 240 });
-    decorate($(".album_container"), { seed: 81, count: 10, big: false, kinds: ["star4", "heart", "dot", "moon"] });
     decorate($(".gift_box"), { seed: 91, count: 8, big: false, kinds: ["star4", "heart", "dot"] });
   }
 
   // ---------- 1. Gắn kiểu hiệu ứng cho từng phần ----------
   function tag(sel, fx) { $$(sel).forEach(function (el) { el.setAttribute("data-fx", fx); }); }
-  tag(".gt_img", "shine");
+  tag(".portrait", "portrait");
   tag(".tc_card", "stagger");
   tag(".tc_cal", "cal");
   tag(".tc_countdown", "stagger");
@@ -137,7 +135,7 @@
   addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- 3. Parallax nhẹ cho ảnh vòm & ảnh bìa ----------
-  var para = $$(".gt_img img, .tc_hero > img");
+  var para = $$(".gt_img img");
   function parallax() {
     if (reduce) return;
     var vh = innerHeight;
@@ -153,7 +151,7 @@
   // ---------- 4. Chạm vào trang => tim bay lên ----------
   if (!reduce) {
     document.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("input, textarea, select, button, a, iframe, label, .gift, .fx-lightbox")) return;
+      if (e.target.closest("input, textarea, select, button, a, iframe, label, img, .tc_hero, .gift, .fx-lightbox")) return;
       var n = 2 + Math.floor(Math.random() * 2);
       for (var i = 0; i < n; i++) spawnHeart(e.clientX, e.clientY, i);
     }, { passive: true });
