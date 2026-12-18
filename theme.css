@@ -659,8 +659,44 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
   from { transform: scale(0.9); opacity: 0.7; }
   to { transform: scale(1.35); opacity: 0; }
 }
-.fab_group .wishes_toggle { color: var(--c-main) !important; }
-.fab_group .wishes_toggle.off { opacity: 0.55; filter: none; }
+/* Nút lời chúc: giống nút nhạc — bật thì có màu + vòng toả, tắt thì nền trắng + đường chéo */
+.fab_group .wishes_toggle {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--c-light), var(--c-main) 60%, var(--c-deep)) !important;
+}
+.wishes_toggle svg { animation: tc-chat 2.4s ease-in-out infinite; }
+.fab_group .wishes_toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--c-light);
+  opacity: 0.6;
+  animation: tc-ring 1.8s ease-out 0.9s infinite;
+}
+.fab_group .wishes_toggle.off {
+  color: var(--c-main) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  opacity: 1;
+  filter: none;
+}
+.wishes_toggle.off svg { animation: none; }
+.wishes_toggle.off::after { display: none; }
+.wishes_toggle.off::before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 2px;
+  background: var(--c-main);
+  transform: rotate(-45deg);
+  border-radius: 2px;
+}
+@keyframes tc-chat {
+  0%, 60%, 100% { transform: translateY(0) rotate(0); }
+  70% { transform: translateY(-2px) rotate(-8deg); }
+  80% { transform: translateY(0) rotate(6deg); }
+  90% { transform: translateY(-1px) rotate(-3deg); }
+}
 /* Màn phong bì: vẫn hiện nút nhạc (nổi trên lớp mở đầu), chỉ ẩn nút lời chúc */
 html.quylam-locked .fab_group { z-index: 9600; }
 html.quylam-locked .fab_group .wishes_toggle { display: none; }

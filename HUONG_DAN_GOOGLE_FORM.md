@@ -31,16 +31,16 @@ Trong **Câu trả lời → Liên kết với Trang tính**, tạo bảng tính
 Trong cùng bảng tính, tạo tab **LoiChuc** có đúng hai cột công khai: **Tên** và **Lời chúc**. Nếu thứ tự câu hỏi đúng như trên, tab phản hồi gốc có A là thời gian, B là tên, C là lời chúc. Đặt ở A1 của tab LoiChuc:
 
 ```text
-={"Tên"\"Lời chúc";FILTER('Câu trả lời biểu mẫu 1'!B2:C;'Câu trả lời biểu mẫu 1'!C2:C<>"")}
+=QUERY('Câu trả lời biểu mẫu 1'!B:C;"select B, C where C is not null";1)
 ```
 
 Công thức trên dùng dấu phân cách vùng Việt Nam. Nếu bảng dùng vùng Hoa Kỳ, dùng:
 
 ```text
-={"Tên","Lời chúc";FILTER('Form Responses 1'!B2:C,'Form Responses 1'!C2:C<>"")}
+=QUERY('Form Responses 1'!B:C,"select B, C where C is not null",1)
 ```
 
-Đổi tên tab phản hồi trong công thức theo tên thực tế. Khi chưa có câu trả lời, FILTER có thể hiện #N/A; hai tiêu đề vẫn ở hàng đầu và thiệp không tạo lời chúc giả. Khi bạn thay đổi vị trí cột trong Sheet, cập nhật công thức để tab công khai tiếp tục lấy đúng tên và lời chúc.
+Đổi tên tab phản hồi trong công thức theo tên thực tế. Công thức lấy cả cột nên xoá dòng trong tab phản hồi không làm lệch (công thức kiểu `B2:C` sẽ bị Google tự đổi thành `B3:C` khi xoá dòng 2). Tiêu đề lấy từ tên câu hỏi trên form (Tên, Lời chúc).
 
 Vào **Tệp → Chia sẻ → Công bố lên web**, chọn **riêng tab LoiChuc**, định dạng **CSV**, bật tự công bố lại khi có thay đổi. Không công bố toàn bộ workbook hay tab chứa thông tin tham dự. Link có dạng:
 

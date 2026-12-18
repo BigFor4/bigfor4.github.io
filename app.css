@@ -345,7 +345,7 @@
   font-size: 18px;
   cursor: pointer;
 }
-.wishes_toggle.off { opacity: 0.5; filter: grayscale(1); }
+
 /* Ẩn lời chúc khi màn mở đầu còn che */
 html.quylam-locked .wishes,
 html.quylam-locked .wishes_toggle { display: none; }

@@ -363,7 +363,11 @@
       hidden = h;
       localStorage.setItem("thiep_an_loi_chuc", h ? "1" : "0");
       if (box) box.classList.toggle("hidden", h);
-      if (toggle) toggle.classList.toggle("off", h);
+      if (toggle) {
+        toggle.classList.toggle("off", h);
+        toggle.setAttribute("aria-pressed", h ? "false" : "true");
+        toggle.title = h ? "Hiện lời chúc" : "Ẩn lời chúc";
+      }
     }
     setHidden(hidden);
     if (toggle) toggle.addEventListener("click", function () { setHidden(!hidden); });
