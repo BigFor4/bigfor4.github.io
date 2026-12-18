@@ -1,8 +1,10 @@
 # Google Form và lời chúc thật
 
-Thiệp nhúng Google Form trực tiếp. Câu hỏi, thứ tự, lựa chọn, trường bắt buộc và lời xác nhận gửi đều do Google quản lý. Khi sửa và lưu form trên Google, khách tải lại thiệp sẽ thấy nội dung mới, không phải chép câu hỏi hoặc `entry.xxx` vào HTML.
+Khách điền form **của thiệp** (giao diện riêng, đúng màu nhà trai/nhà gái). Khi bấm **Gửi lời chúc**, thiệp gửi ngầm câu trả lời sang Google Form, nên khách không thấy giao diện Google. Câu trả lời vào bảng tính nối với form.
 
-Lời chúc nổi chỉ đọc tên và nội dung từ một tab Google Sheet riêng được công bố CSV. Không có dữ liệu mẫu hoặc chế độ gửi giả. Lời chúc sửa/xóa trong Sheet sẽ được thay thế sau lần đọc thành công tiếp theo. Trang kiểm tra khoảng 60 giây một lần khi đang mở, đồng thời kiểm tra khi quay lại tab hoặc có mạng trở lại. Google có thể cập nhật bản công bố chậm vài phút.
+Lời chúc nổi đọc tên và nội dung từ tab **LoiChuc** được công bố CSV. Lời chúc khách vừa gửi hiện ngay trên máy của họ; khách khác thấy sau khi Google cập nhật bản CSV (thường vài phút). Trang đọc lại CSV khoảng 60 giây một lần.
+
+**Lưu ý quan trọng:** vì gửi ngầm, thiệp không đọc được phản hồi của Google. Nếu sửa câu hỏi hoặc lựa chọn trên Google Form mà không sửa thiệp theo, Google sẽ từ chối câu trả lời mà thiệp vẫn báo "Cảm ơn". Sau mỗi lần sửa form, hãy gửi thử một lần và xem Sheet.
 
 ## 1. Tạo Google Form mới
 
@@ -20,7 +22,7 @@ Gợi ý câu hỏi ban đầu (có thể thay đổi trực tiếp trên Google
 
 Không thu email và không giới hạn một lần trả lời nếu muốn khách gửi mà không đăng nhập. Lời xác nhận gợi ý: **Cảm ơn bạn đã gửi lời chúc! Hẹn gặp bạn trong ngày vui của chúng mình ❤**.
 
-Công bố form cho người có đường liên kết và sao chép link **dành cho người trả lời**, dạng `https://docs.google.com/forms/d/e/.../viewform`. Link rút gọn `forms.gle` cần được mở để lấy link đầy đủ. Link `/edit` chỉ dành cho chủ form, không dùng để nhúng.
+Công bố form cho người có đường liên kết và sao chép link **dành cho người trả lời**, dạng `https://docs.google.com/forms/d/e/.../viewform`. Link rút gọn `forms.gle` cần được mở để lấy link đầy đủ. Link `/edit` chỉ dành cho chủ form.
 
 ## 2. Liên kết Sheet và tách dữ liệu công khai
 
@@ -38,7 +40,7 @@ Công thức trên dùng dấu phân cách vùng Việt Nam. Nếu bảng dùng 
 ={"Tên","Lời chúc";FILTER('Form Responses 1'!B2:C,'Form Responses 1'!C2:C<>"")}
 ```
 
-Đổi tên tab phản hồi trong công thức theo tên thực tế. Khi chưa có câu trả lời, FILTER có thể hiện #N/A; hai tiêu đề vẫn ở hàng đầu và thiệp không tạo lời chúc giả. Khi bạn thay đổi vị trí cột trong Sheet, cập nhật công thức để tab công khai tiếp tục lấy đúng tên và lời chúc. Việc sửa câu hỏi của form nhúng không cần đổi HTML.
+Đổi tên tab phản hồi trong công thức theo tên thực tế. Khi chưa có câu trả lời, FILTER có thể hiện #N/A; hai tiêu đề vẫn ở hàng đầu và thiệp không tạo lời chúc giả. Khi bạn thay đổi vị trí cột trong Sheet, cập nhật công thức để tab công khai tiếp tục lấy đúng tên và lời chúc.
 
 Vào **Tệp → Chia sẻ → Công bố lên web**, chọn **riêng tab LoiChuc**, định dạng **CSV**, bật tự công bố lại khi có thay đổi. Không công bố toàn bộ workbook hay tab chứa thông tin tham dự. Link có dạng:
 
@@ -48,32 +50,32 @@ https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv
 
 ## 3. Nối vào thiệp
 
-Trong `config.js`:
+Mở link form (`/viewform`), chạy trong Console `FB_PUBLIC_LOAD_DATA_[1][1].map(q=>[q[1], q[4][0][0]])` để lấy mã từng câu (hoặc dùng "Lấy đường liên kết điền sẵn"). Điền vào `config.js`:
 
 ```js
 googleForm: {
-  url: "LINK_VIEWFORM_THẬT",
-  height: 1100,
-  prefill: { ten: "", ben: "" },
+  url: "https://docs.google.com/forms/d/e/.../viewform",
+  fields: {
+    ten: "entry.…",
+    loiChuc: "entry.…",
+    thamDu: "entry.…",  // lựa chọn: "Có, tôi sẽ tham dự" | "Xin lỗi, tôi bận mất rồi"
+    soNguoi: "entry.…", // lựa chọn: "0".."5" (không đi thì gửi "0")
+    ben: "entry.…",     // lựa chọn: "Nhà trai" | "Nhà gái"
+  },
 },
-wishesCsvUrl: "LINK_CSV_TAB_LOICHUC_THẬT",
-wishesColumns: { ten: "Tên", loiChuc: "Lời chúc" },
-wishesRefreshMs: 60000,
+wishesCsvUrl: "LINK_CSV_TAB_LOICHUC",
 ```
 
-`height` điều chỉnh chiều cao khung Google, không thay đổi câu hỏi. Nút mở tab mới luôn có sẵn khi đã cấu hình form để khách dùng nếu iframe không hiển thị.
-
-Điền sẵn tên khách và nhà trai/gái là tùy chọn: lấy link điền sẵn từ Google để xác định `entry.xxx` của hai câu hỏi tương ứng rồi điền vào `prefill`. Nếu xóa và tạo lại hai câu hỏi này, cần cập nhật ID. Mọi câu hỏi khác và lựa chọn đều do Google hiển thị trực tiếp.
+Các lựa chọn trong `index.html` (`#rsvpForm`) phải trùng từng chữ với lựa chọn trên Google Form.
 
 ## 4. Kiểm tra thực tế
 
-1. Mở thiệp ở cả `?vitri=nhatrai` và `?vitri=nhagai`; mở biểu mẫu.
-2. Gửi một lời chúc thử, xem xác nhận **bên trong Google Form** và kiểm tra hàng mới trong Sheet gốc.
+1. Mở thiệp ở cả `?vitri=nhatrai` và `?vitri=nhagai`.
+2. Gửi một lời chúc thử từ form của thiệp và kiểm tra hàng mới trong Sheet gốc (rồi xoá hàng thử).
 3. Đợi bản CSV cập nhật rồi quay lại thiệp. Lời chúc phải hiện đúng tên và nội dung.
 4. Sửa hoặc xóa lời chúc trong Sheet gốc; sau khi tab công bố cập nhật, thiệp phải phản ánh dữ liệu mới.
-5. Đổi nhãn câu hỏi trên Google Form và tải lại thiệp; câu hỏi mới phải xuất hiện trong iframe.
+5. Câu "Bạn là khách của" không hiện trong thiệp: thiệp tự gửi "Nhà trai" hoặc "Nhà gái" theo `?vitri=` của link (không có thì là Nhà trai).
 
-Trang không suy luận gửi thành công từ sự kiện iframe tải lại, không chèn lời chúc lạc quan vào trình duyệt và không báo đã lưu khi thiếu kết nối Google.
 
 ## Kiểm tra mã
 

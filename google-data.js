@@ -15,6 +15,21 @@
     });
     return url.href;
   }
+  // Link gửi ngầm: .../viewform -> .../formResponse
+  function responseUrl(value) {
+    var url = new URL(formUrl(value, null, false));
+    url.search = "";
+    url.pathname = url.pathname.replace(/\/viewform\/?$/, "/formResponse");
+    return url.href;
+  }
+  function formBody(fields, entry) {
+    var body = new URLSearchParams();
+    Object.keys(fields || {}).forEach(function (key) {
+      var id = fields[key];
+      if (/^entry\.\d+$/.test(id || "")) body.append(id, String(entry[key] == null ? "" : entry[key]));
+    });
+    return body;
+  }
   function csvUrl(value) {
     var url = new URL(String(value || ""));
     if (url.origin !== "https://docs.google.com" || url.username || url.password ||
@@ -69,7 +84,7 @@
       return { ten: (row[name] || "").trim().slice(0, 80), loiChuc: (row[wish] || "").trim().slice(0, 1000) };
     }).filter(function (entry) { return entry.ten && entry.loiChuc; }).slice(-200).reverse();
   }
-  var api = { formUrl: formUrl, csvUrl: csvUrl, wishesFromCsv: wishesFromCsv };
+  var api = { formUrl: formUrl, responseUrl: responseUrl, formBody: formBody, csvUrl: csvUrl, wishesFromCsv: wishesFromCsv };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.WeddingGoogle = api;
 })(typeof window !== "undefined" ? window : globalThis);

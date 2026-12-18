@@ -62,3 +62,18 @@ test('does not interpret HTML in user wishes', () => {
     { ten: 'An', loiChuc: '<img src=x onerror=alert(1)>' },
   ]);
 });
+
+test("responseUrl đổi viewform sang formResponse và bỏ tham số", () => {
+  const { responseUrl } = require("../google-data.js");
+  assert.equal(
+    responseUrl("https://docs.google.com/forms/d/e/ABC_123/viewform?usp=sf_link&entry.1=x"),
+    "https://docs.google.com/forms/d/e/ABC_123/formResponse"
+  );
+  assert.throws(() => responseUrl("https://evil.example/forms/d/e/ABC/viewform"));
+});
+
+test("formBody chỉ gửi các mã entry hợp lệ", () => {
+  const { formBody } = require("../google-data.js");
+  const body = formBody({ ten: "entry.11", loiChuc: "entry.22", xau: "abc" }, { ten: "Lan", loiChuc: "Chúc mừng", xau: "x" });
+  assert.equal(body.toString(), "entry.11=Lan&entry.22=Ch%C3%BAc+m%E1%BB%ABng");
+});

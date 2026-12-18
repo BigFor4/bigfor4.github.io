@@ -97,15 +97,26 @@ window.WEDDING = {
     },
   },
 
-  /* Google hosts the questions and confirms saving. No local demo responses.
-   * Filled after creating the Google Form and published LoiChuc tab.
-   * See HUONG_DAN_GOOGLE_FORM.md.
+  /* Form của thiệp gửi ngầm sang Google Form (khách không thấy giao diện Google).
+   * fields: mã entry.xxx của từng câu hỏi. Lựa chọn trong thiệp phải trùng
+   * từng chữ với lựa chọn trên Google Form. Xem HUONG_DAN_GOOGLE_FORM.md.
    */
   googleForm: {
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScvqeZOxVHFrbrx34i3iABh0MufrhCshulGh7nS8IJhiiPtAg/viewform", // Published Google Forms responder link, ending in /viewform.
-    height: 1100,
-    prefill: { ten: "entry.1572096281", ben: "entry.1526231363" }, // Optional entry.xxx IDs for guest name and side.
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScvqeZOxVHFrbrx34i3iABh0MufrhCshulGh7nS8IJhiiPtAg/viewform",
+    fields: {
+      ten: "entry.1572096281",
+      loiChuc: "entry.1533697405",
+      thamDu: "entry.104927711", // "Có, tôi sẽ tham dự" | "Xin lỗi, tôi bận mất rồi"
+      soNguoi: "entry.762280562", // "0".."5"
+      ben: "entry.1526231363", // "Nhà trai" | "Nhà gái"
+    },
   },
+  goiYLoiChuc: [
+    "Chúc hai bạn trăm năm hạnh phúc, đầu bạc răng long!",
+    "Chúc mừng hạnh phúc! Mong hai bạn luôn yêu thương và thấu hiểu nhau như ngày đầu.",
+    "Chúc cô dâu chú rể sớm có tin vui, gia đình nhỏ luôn ngập tràn tiếng cười.",
+    "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Chúc mừng hai bạn!",
+  ],
   wishesCsvUrl: "", // Publish ONLY names + wishes from the LoiChuc tab as CSV.
   wishesColumns: { ten: "Tên", loiChuc: "Lời chúc" },
   wishesRefreshMs: 60000,

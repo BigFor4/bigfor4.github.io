@@ -174,32 +174,91 @@
     document.querySelectorAll(".tc_reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  // ---------- 6. Google hosts the form, including all questions and validation. ----------
+  // ---------- 6. Form của thiệp -> gửi ngầm sang Google Form ----------
   var GF = W.googleForm || {};
   var Google = window.WeddingGoogle;
-  var frame = document.getElementById("rsvpGoogleForm");
-  var formStatus = document.getElementById("rsvpFormStatus");
-  var formLink = document.getElementById("rsvpFormLink");
-  if (frame && GF.url && Google) {
-    try {
-      var prefill = {};
-      if ((GF.prefill || {}).ten && khach) prefill[GF.prefill.ten] = khach;
-      if ((GF.prefill || {}).ben) prefill[GF.prefill.ben] = vitri === "nhagai" ? "Nhà gái" : "Nhà trai";
-      formLink.href = Google.formUrl(GF.url, prefill, false);
-      formLink.hidden = false;
-      frame.style.height = Math.max(640, Math.min(2400, Number(GF.height) || 1100)) + "px";
-      frame.addEventListener("load", function () {
-        formStatus.hidden = true;
-        // A frame navigation is not proof of submission. Only the Google form confirms saving.
-        if (typeof refreshWishes === "function") refreshWishes();
+  var form = document.getElementById("rsvpForm");
+  var msg = document.getElementById("rsvpMsg");
+  var CO_DI = "Có, tôi sẽ tham dự";
+  if (form) {
+    if (khach && khach !== "Quý Khách") form.ten.value = khach;
+    form.ben.value = vitri === "nhagai" ? "Nhà gái" : "Nhà trai";
+
+    var soNguoiRow = document.getElementById("rsvpSoNguoiRow");
+    form.querySelectorAll('input[name="thamDu"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        soNguoiRow.style.display = form.thamDu.value === CO_DI ? "" : "none";
       });
-      frame.src = Google.formUrl(GF.url, prefill, true);
-      frame.hidden = false;
-      formStatus.textContent = "Đang tải biểu mẫu…";
-    } catch (error) {
-      console.warn("[thiệp] Google Form:", error.message);
-      formStatus.textContent = "Biểu mẫu hiện chưa sẵn sàng. Bạn vui lòng quay lại sau nhé.";
+    });
+
+    var ideaIdx = Math.floor(Math.random() * 100);
+    document.getElementById("rsvpIdea").addEventListener("click", function () {
+      var list = W.goiYLoiChuc || [];
+      if (!list.length) return;
+      form.loiChuc.value = list[ideaIdx++ % list.length];
+      form.loiChuc.focus();
+    });
+
+    var sentKey = "thiep_da_gui_" + vitri + "_" + khach;
+    if (localStorage.getItem(sentKey)) {
+      showMsg("Bạn đã gửi lời chúc rồi, cảm ơn bạn rất nhiều ❤ (gửi thêm vẫn được nhé)", true);
     }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var entry = {
+        ten: form.ten.value.trim(),
+        loiChuc: form.loiChuc.value.trim(),
+        thamDu: form.thamDu.value,
+        soNguoi: form.thamDu.value === CO_DI ? form.soNguoi.value : "0",
+        ben: form.ben.value,
+      };
+      if (!entry.ten) { showMsg("Bạn cho mình xin tên nhé!", false); form.ten.focus(); return; }
+      if (!entry.loiChuc) { showMsg("Bạn viết vài lời chúc nhé (bấm 💡 để xem gợi ý)!", false); form.loiChuc.focus(); return; }
+      var btn = document.getElementById("rsvpSubmit");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi...";
+
+      sendToGoogleForm(entry)
+        .then(function () {
+          localStorage.setItem(sentKey, "1");
+          showMsg(
+            entry.thamDu === CO_DI
+              ? "Cảm ơn " + entry.ten + "! Hẹn gặp bạn trong ngày vui nhé ❤"
+              : "Cảm ơn lời chúc của " + entry.ten + " ❤",
+            true
+          );
+          form.loiChuc.value = "";
+          Wishes.pushNow({ ten: entry.ten, loiChuc: entry.loiChuc });
+          document.dispatchEvent(new Event("thiep:sent"));
+        })
+        .catch(function (error) {
+          console.warn("[thiệp] Gửi lời chúc:", error && error.message);
+          showMsg("Gửi chưa được, bạn kiểm tra mạng rồi thử lại giúp mình nhé!", false);
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Gửi lời chúc";
+        });
+    });
+  }
+
+  function showMsg(t, ok) {
+    if (!msg) return;
+    msg.textContent = t;
+    msg.className = "rsvp_msg " + (ok ? "ok" : "err");
+  }
+
+  function sendToGoogleForm(entry) {
+    if (!GF.url || !Google) return Promise.reject(new Error("Chưa cấu hình googleForm trong config.js"));
+    // Google Form không trả header CORS => gửi no-cors: không đọc được phản hồi,
+    // nhưng câu trả lời vẫn vào form (và Sheet) nếu giá trị khớp lựa chọn trên form.
+    return fetch(Google.responseUrl(GF.url), {
+      method: "POST",
+      mode: "no-cors",
+      credentials: "omit",
+      body: Google.formBody(GF.fields, entry),
+    });
   }
 
   // ---------- 7. Lời chúc chạy dần (đọc từ Google Sheet CSV) ----------
@@ -325,6 +384,11 @@
         if (toggle) toggle.hidden = !list.length;
       },
       start: start,
+      pushNow: function (w) {
+        list.unshift(w);
+        if (toggle) toggle.hidden = false;
+        if (timer) { add(w); idx++; } else start(); // start() hiện ngay list[0] = lời chúc mới
+      },
     };
   })();
 

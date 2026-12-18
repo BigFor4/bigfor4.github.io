@@ -23,7 +23,7 @@ Không có `vitri` ⇒ mặc định nhà trai. Không có `khachmoi` ⇒ "Quý 
 - Nội dung, giờ, địa chỉ, bản đồ đổi theo nhà trai / nhà gái (sửa trong `config.js`)
 - Lịch tháng có đánh dấu ngày cưới, đếm ngược, nút **Thêm vào lịch** (Google Calendar), **Chỉ đường**
 - Google Maps nhúng trực tiếp
-- **Xác nhận tham dự + gửi lời chúc** qua Google Form nhúng trực tiếp; sửa câu hỏi trên Google sẽ cập nhật khi tải lại thiệp (xem `HUONG_DAN_GOOGLE_FORM.md`)
+- **Xác nhận tham dự + gửi lời chúc** bằng form riêng của thiệp, gửi ngầm sang Google Form; bên nhà trai/nhà gái lấy từ link (xem `HUONG_DAN_GOOGLE_FORM.md`)
 - Lời chúc thật từ Google Sheet **chạy dần** ở góc màn hình, làm mới định kỳ và khi quay lại tab; không có lời chúc mẫu (nút 💬 để ẩn/hiện khi có dữ liệu)
 - Gửi quà mừng (QR ngân hàng), album ảnh, nhạc nền
 
@@ -53,7 +53,7 @@ Mở <http://127.0.0.1:5173/?vitri=nhagai&khachmoi=e%20Khánh>.
 ```
 index.html      trang thiệp
 config.js       TOÀN BỘ nội dung: tên, giờ, địa chỉ, toạ độ bản đồ, Google Form
-app.js          đọc URL, điền nội dung, lịch, đếm ngược, nhúng form, làm mới lời chúc
+app.js          đọc URL, điền nội dung, lịch, đếm ngược, gửi lời chúc sang Google Form, làm mới lời chúc
 google-data.js  kiểm tra link Google và đọc CSV tên/lời chúc
 app.css         giao diện các phần mới
 js.js, *.css    hiệu ứng/giao diện cũ

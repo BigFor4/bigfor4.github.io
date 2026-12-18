@@ -19,7 +19,7 @@
       })();
     </script>
     <script src="js.js?v=20"></script>
-    <script src="config.js?v=5"></script>
+    <script src="config.js?v=6"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -339,12 +339,27 @@
       <p class="rsvp_sub">
         Xác nhận tham dự giúp gia đình chuẩn bị chu đáo hơn nhé!
       </p>
-      <div class="rsvp_google">
-        <p id="rsvpFormStatus" class="rsvp_form_status" role="status">Phần gửi lời chúc đang được chuẩn bị. Bạn vui lòng quay lại sau nhé.</p>
-        <iframe id="rsvpGoogleForm" class="rsvp_google_frame" title="Gửi lời chúc và xác nhận tham dự" loading="lazy" hidden></iframe>
-        <a id="rsvpFormLink" class="rsvp_form_link" target="_blank" rel="noopener noreferrer" hidden>Mở biểu mẫu trong tab mới ↗</a>
-        <noscript>Bạn cần bật JavaScript để mở biểu mẫu gửi lời chúc.</noscript>
-      </div>
+      <form class="rsvp_form" id="rsvpForm" autocomplete="off" novalidate>
+        <input name="ten" id="rsvpTen" placeholder="Tên của bạn *" required maxlength="80" />
+        <div class="rsvp_wish">
+          <textarea name="loiChuc" id="rsvpLoiChuc" rows="3" placeholder="Lời chúc của bạn *" required maxlength="500"></textarea>
+          <button type="button" class="rsvp_idea" id="rsvpIdea" title="Gợi ý lời chúc" aria-label="Gợi ý lời chúc">💡</button>
+        </div>
+        <div class="rsvp_choice">
+          <label><input type="radio" name="thamDu" value="Có, tôi sẽ tham dự" checked /> <span>Có, tôi sẽ tham dự</span></label>
+          <label><input type="radio" name="thamDu" value="Xin lỗi, tôi bận mất rồi" /> <span>Xin lỗi, tôi bận mất rồi!</span></label>
+        </div>
+        <div class="rsvp_row" id="rsvpSoNguoiRow">
+          <span>Số người tham dự (cả bạn)</span>
+          <select name="soNguoi">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <!-- Bên lấy từ link (?vitri=nhatrai|nhagai), mặc định nhà trai -->
+        <input type="hidden" name="ben" id="rsvpBen" value="Nhà trai" />
+        <button type="submit" class="rsvp_submit" id="rsvpSubmit">Gửi lời chúc</button>
+        <p class="rsvp_msg" id="rsvpMsg" role="status" aria-live="polite"></p>
+      </form>
       <button type="button" class="rsvp_gift js_qr">🎁 Gửi quà mừng</button>
     </section>
 
@@ -600,6 +615,6 @@
   });
 
 </script>
-<script src="google-data.js?v=1"></script>
-<script src="app.js?v=9"></script>
+<script src="google-data.js?v=2"></script>
+<script src="app.js?v=11"></script>
 <script src="effects.js?v=4"></script>
