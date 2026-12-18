@@ -245,59 +245,6 @@
 .tc_reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
 .tc_reveal.is-in { opacity: 1; transform: none; }
 
-/* ---- Form xác nhận + lời chúc ---- */
-.rsvp {
-  background: var(--tc-accent);
-  color: #fff;
-  padding: 36px 18px 40px;
-  text-align: center;
-  font-family: var(--tc-serif);
-}
-.rsvp_title { color: #fff; font-size: 46px; margin: 0; }
-.rsvp_sub { font-size: 17px; margin: 4px 0 18px; opacity: 0.9; }
-.rsvp_form { display: flex; flex-direction: column; gap: 12px; max-width: 440px; margin: 0 auto; }
-.rsvp_form input:not([type="radio"]),
-.rsvp_form textarea,
-.rsvp_form select {
-  width: 100%;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 6px;
-  padding: 12px;
-  font: 16px "Montserrat", sans-serif;
-  color: #333;
-  background: #fff;
-}
-.rsvp_form select { width: auto; padding: 8px 10px; }
-.rsvp_wish { position: relative; }
-.rsvp_wish textarea { resize: vertical; padding-right: 44px; }
-.rsvp_idea {
-  position: absolute;
-  right: 8px; top: 8px;
-  border: 0;
-  background: #fff4d6;
-  border-radius: 50%;
-  width: 30px; height: 30px;
-  cursor: pointer;
-}
-.rsvp_choice { display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 17px; }
-.rsvp_choice label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
-.rsvp_choice input { accent-color: #fff; width: 18px; height: 18px; }
-.rsvp_row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 17px; text-align: left; }
-.rsvp_submit {
-  border: 0;
-  border-radius: 6px;
-  padding: 13px;
-  background: #fff;
-  color: var(--tc-accent);
-  font: 700 17px var(--tc-serif);
-  cursor: pointer;
-}
-.rsvp_submit:disabled { opacity: 0.6; }
-.rsvp_msg { min-height: 1.2em; font-size: 16px; margin: 0; }
-.rsvp_msg.err { color: #ffd2d2; }
-.rsvp .rsvp_gift { margin-top: 22px; }
-
 /* ---- Lời chúc chạy dần (góc trái dưới) ---- */
 .wishes {
   position: fixed;

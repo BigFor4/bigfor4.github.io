@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="./style2.css?v=19.9" />
     <link rel="stylesheet" href="./quylam.css?v=19.9" />
     <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
-    <link rel="stylesheet" href="./app.css?v=6" />
-    <link rel="stylesheet" href="./theme.css?v=11" />
-    <link rel="stylesheet" href="./effects.css?v=5" />
+    <link rel="stylesheet" href="./app.css?v=7" />
+    <link rel="stylesheet" href="./theme.css?v=12" />
+    <link rel="stylesheet" href="./effects.css?v=6" />
+    <link rel="stylesheet" href="./rsvp.css?v=1" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
       (function () {
@@ -333,25 +334,41 @@
     </div>
 
     <!-- confirm -->
-    <section class="rsvp" id="rsvp">
-      <div class="silk silk--band" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
-      <p class="tc_script rsvp_title">Gửi lời chúc</p>
-      <p class="rsvp_sub">
-        Xác nhận tham dự giúp gia đình chuẩn bị chu đáo hơn nhé!
-      </p>
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+      <div class="rsvp_ornaments" aria-hidden="true">
+        <span class="rsvp_flower rsvp_flower--top"></span>
+        <span class="rsvp_flower rsvp_flower--bottom"></span>
+        <span class="rsvp_sparkle"></span><span class="rsvp_sparkle"></span>
+        <span class="rsvp_sparkle"></span><span class="rsvp_sparkle"></span>
+      </div>
+      <header class="rsvp_header">
+        <div class="rsvp_divider" aria-hidden="true"><span>♥</span></div>
+        <h2 class="rsvp_title" id="rsvpTitle">Gửi lời chúc</h2>
+        <p class="rsvp_sub">Xác nhận tham dự giúp gia đình chuẩn bị chu đáo hơn nhé!</p>
+      </header>
       <form class="rsvp_form" id="rsvpForm" autocomplete="off" novalidate>
-        <input name="ten" id="rsvpTen" placeholder="Tên của bạn *" required maxlength="80" />
-        <div class="rsvp_wish">
-          <textarea name="loiChuc" id="rsvpLoiChuc" rows="3" placeholder="Lời chúc của bạn *" required maxlength="500"></textarea>
-          <button type="button" class="rsvp_idea" id="rsvpIdea" title="Gợi ý lời chúc" aria-label="Gợi ý lời chúc">💡</button>
+        <div class="rsvp_field">
+          <label for="rsvpTen">Tên của bạn <span>*</span></label>
+          <input name="ten" id="rsvpTen" placeholder="Nhập họ và tên" required maxlength="80" />
         </div>
-        <div class="rsvp_choice">
+        <div class="rsvp_field">
+          <label for="rsvpLoiChuc">Lời chúc dành cho cô dâu & chú rể <span>*</span></label>
+          <div class="rsvp_wish">
+            <textarea name="loiChuc" id="rsvpLoiChuc" rows="4" placeholder="Gửi đôi lời yêu thương tới chúng mình..." required maxlength="500" aria-describedby="rsvpCount"></textarea>
+            <div class="rsvp_wish_tools">
+              <button type="button" class="rsvp_idea" id="rsvpIdea" title="Gợi ý lời chúc"><span aria-hidden="true">✦</span> Gợi ý lời chúc</button>
+              <span class="rsvp_count" id="rsvpCount">0/500</span>
+            </div>
+          </div>
+        </div>
+        <fieldset class="rsvp_choice">
+          <legend>Bạn sẽ tham dự chứ?</legend>
           <label><input type="radio" name="thamDu" value="Có, tôi sẽ tham dự" checked /> <span>Có, tôi sẽ tham dự</span></label>
           <label><input type="radio" name="thamDu" value="Xin lỗi, tôi bận mất rồi" /> <span>Xin lỗi, tôi bận mất rồi!</span></label>
-        </div>
+        </fieldset>
         <div class="rsvp_row" id="rsvpSoNguoiRow">
-          <span>Số người tham dự (cả bạn)</span>
-          <select name="soNguoi">
+          <label for="rsvpSoNguoi">Số người tham dự (cả bạn)</label>
+          <select name="soNguoi" id="rsvpSoNguoi">
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
           </select>
         </div>
@@ -360,7 +377,9 @@
         <button type="submit" class="rsvp_submit" id="rsvpSubmit">Gửi lời chúc</button>
         <p class="rsvp_msg" id="rsvpMsg" role="status" aria-live="polite"></p>
       </form>
-      <button type="button" class="rsvp_gift js_qr">🎁 Gửi quà mừng</button>
+      <div class="rsvp_footer">
+        <button type="button" class="rsvp_gift js_qr"><span aria-hidden="true">🎁</span> Gửi quà mừng</button>
+      </div>
     </section>
 
     <!-- Lời chúc chạy dần ở góc màn hình -->
@@ -616,5 +635,5 @@
 
 </script>
 <script src="google-data.js?v=2"></script>
-<script src="app.js?v=12"></script>
-<script src="effects.js?v=4"></script>
+<script src="app.js?v=13"></script>
+<script src="effects.js?v=5"></script>

@@ -184,12 +184,6 @@
 .album_header.fx-in { opacity: 1; transform: none; }
 
 /* ---------- Form ---------- */
-.rsvp_form input:focus,
-.rsvp_form textarea:focus { animation: fx-glow 1.8s ease-in-out infinite; }
-@keyframes fx-glow {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45); }
-  50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.2); }
-}
 .fx-confetti {
   position: fixed;
   z-index: 9700;

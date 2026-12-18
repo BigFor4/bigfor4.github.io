@@ -183,6 +183,12 @@
   if (form) {
     if (khach && khach !== "Quý Khách") form.ten.value = khach;
     form.ben.value = vitri === "nhagai" ? "Nhà gái" : "Nhà trai";
+    var count = document.getElementById("rsvpCount");
+    function updateWishCount() {
+      if (count) count.textContent = form.loiChuc.value.length + "/" + form.loiChuc.maxLength;
+    }
+    form.loiChuc.addEventListener("input", updateWishCount);
+    updateWishCount();
 
     var soNguoiRow = document.getElementById("rsvpSoNguoiRow");
     form.querySelectorAll('input[name="thamDu"]').forEach(function (r) {
@@ -196,6 +202,7 @@
       var list = W.goiYLoiChuc || [];
       if (!list.length) return;
       form.loiChuc.value = list[ideaIdx++ % list.length];
+      updateWishCount();
       form.loiChuc.focus();
     });
 
@@ -229,6 +236,7 @@
             true
           );
           form.loiChuc.value = "";
+          updateWishCount();
           Wishes.pushNow({ ten: entry.ten, loiChuc: entry.loiChuc });
           document.dispatchEvent(new Event("thiep:sent"));
         })
@@ -245,8 +253,11 @@
 
   function showMsg(t, ok) {
     if (!msg) return;
-    msg.textContent = t;
     msg.className = "rsvp_msg " + (ok ? "ok" : "err");
+    msg.textContent = t;
+    // Restart the short status animation when a new message arrives.
+    void msg.offsetWidth;
+    msg.classList.add("is-fresh");
   }
 
   function sendToGoogleForm(entry) {

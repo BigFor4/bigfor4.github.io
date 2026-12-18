@@ -110,7 +110,6 @@ body {
 .silk--band { position: relative; filter: drop-shadow(0 5px 4px var(--c-shadow)); }
 .silk--top { margin: -32px 0 10px; }
 .silk--divider { margin-top: 20px; }
-.rsvp > .silk--band { position: absolute; top: 0; left: 0; }
 .silk svg > use { transform-origin: 600px 0; animation: tc-silk-sway 9s ease-in-out infinite; }
 @keyframes tc-silk-in { from { opacity: 0; transform: translateY(-20%); } to { opacity: 1; transform: none; } }
 @keyframes tc-silk-sway { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
@@ -127,7 +126,6 @@ body {
 .tc_script,
 .tc_guest,
 .quylam-scope .ql_guest,
-.rsvp_title,
 .album_header span,
 .gt_des2 {
   font-family: "Great Vibes", cursive !important;
@@ -138,9 +136,6 @@ body {
   color: transparent !important;
   animation: tc-shine 6s linear infinite;
   padding: 0 6px;
-}
-.rsvp_title {
-  background-image: linear-gradient(100deg, #fff 30%, #fff3cf 48%, #fff 66%);
 }
 @keyframes tc-shine {
   from { background-position: 100% 0; }
@@ -260,9 +255,7 @@ body {
   box-shadow: inset 0 0 0 1.5px var(--c-main), 0 8px 18px var(--c-shadow);
 }
 .tc_btn:active { transform: scale(0.96); }
-.tc_btn::after,
-.rsvp_submit::after,
-.rsvp_gift::after {
+.tc_btn::after {
   content: "";
   position: absolute;
   top: 0;
@@ -378,58 +371,6 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
   border-radius: 18px;
   box-shadow: 0 10px 24px var(--c-shadow);
   transition: transform 1.6s var(--ease), opacity 1.6s var(--ease) !important;
-}
-
-/* ---------- form lời chúc ---------- */
-.rsvp {
-  position: relative;
-  width: 100%;
-  margin-top: 30px;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.18), transparent 40%),
-    linear-gradient(160deg, var(--c-light), var(--c-main) 40%, var(--c-deep)) !important;
-  border-radius: 40px 40px 0 0;
-  padding-top: 90px !important;
-  overflow: hidden;
-}
-
-.rsvp_form input:not([type="radio"]),
-.rsvp_form textarea,
-.rsvp_form select {
-  border-radius: 16px !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s;
-}
-.rsvp_form input:focus,
-.rsvp_form textarea:focus,
-.rsvp_form select:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
-.rsvp_choice label {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  padding: 8px 14px;
-  transition: background 0.3s;
-}
-.rsvp_choice label:has(input:checked) { background: rgba(255, 255, 255, 0.28); }
-.rsvp_submit,
-.rsvp_gift {
-  position: relative;
-  overflow: hidden;
-  border-radius: 999px !important;
-  color: var(--c-main) !important;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
-}
-.rsvp_gift {
-  margin-top: 22px;
-  border: 0;
-  background: var(--c-cream);
-  font: 700 18px "Cormorant Garamond", serif;
-  padding: 12px 30px;
-  cursor: pointer;
-  animation: tc-float 3s ease-in-out infinite;
-}
-@keyframes tc-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
 }
 
 /* ---------- modal quà mừng ---------- */
@@ -587,8 +528,7 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
 
 /* ---------- tiêu đề phần có đường kẻ hoa văn mọc ra ---------- */
 .tc_cal .tc_title::after,
-.gt_des2::after,
-.rsvp_title::after {
+.gt_des2::after {
   content: "";
   display: block;
   height: 1px;

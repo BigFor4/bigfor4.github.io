@@ -1,0 +1,317 @@
+/* RSVP: a floral stationery card, with a separate palette for each family. */
+.rsvp {
+  --rsvp-forest: #344b2c;
+  --rsvp-mid: #647d4c;
+  --rsvp-paper: #fffdf7;
+  --rsvp-line: #d9e0cf;
+  --rsvp-selected: #edf2e6;
+  --rsvp-gold: #e7d3a2;
+  --rsvp-flower-top: url("./source/florals/ivory-rose-upper-right.png");
+  --rsvp-flower-bottom: url("./source/florals/ivory-roses-lower-left.png");
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 24px);
+  margin: 30px auto 20px;
+  padding: 44px clamp(16px, 5vw, 48px) 32px;
+  overflow: hidden;
+  border-radius: 32px 32px 28px 28px;
+  background: radial-gradient(ellipse at 18% 0%, #788e60 0, transparent 48%),
+    linear-gradient(150deg, var(--rsvp-mid), var(--rsvp-forest));
+  color: #fffdf7;
+  font-family: var(--tc-serif);
+  text-align: center;
+  box-shadow: 0 18px 44px var(--c-shadow);
+}
+html[data-vitri="nhagai"] .rsvp {
+  --rsvp-forest: #671b2d;
+  --rsvp-mid: #a43e50;
+  --rsvp-paper: #fffaf6;
+  --rsvp-line: #ead6d5;
+  --rsvp-selected: #f9e8e9;
+  --rsvp-gold: #f1d6ac;
+  --rsvp-flower-top: url("./source/florals/burgundy-rose-upper-right.png");
+  --rsvp-flower-bottom: url("./source/florals/burgundy-roses-lower-left.png");
+  background: radial-gradient(ellipse at 18% 0%, #ad5c66 0, transparent 48%),
+    linear-gradient(150deg, var(--rsvp-mid), var(--rsvp-forest));
+}
+.rsvp::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 239, 197, .52);
+  border-radius: 24px 24px 20px 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+.rsvp_ornaments {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.rsvp_flower {
+  position: absolute;
+  width: clamp(120px, 29%, 210px);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 7px 9px rgba(30, 20, 10, .16));
+  animation: rsvp-sway 8s ease-in-out infinite;
+}
+.rsvp_flower--top {
+  right: -12px;
+  top: -24px;
+  background-image: var(--rsvp-flower-top);
+  transform-origin: top right;
+}
+.rsvp_flower--bottom {
+  left: -28px;
+  bottom: -30px;
+  background-image: var(--rsvp-flower-bottom);
+  transform-origin: bottom left;
+  animation-delay: -4s;
+}
+.rsvp_sparkle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff3ca;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: rsvp-twinkle 4s ease-in-out infinite;
+}
+.rsvp_sparkle:nth-of-type(3) { left: 12%; top: 9%; }
+.rsvp_sparkle:nth-of-type(4) { left: 5%; top: 47%; width: 8px; height: 8px; animation-delay: -2s; }
+.rsvp_sparkle:nth-of-type(5) { right: 7%; top: 38%; animation-delay: -1s; }
+.rsvp_sparkle:nth-of-type(6) { right: 13%; bottom: 8%; width: 9px; height: 9px; animation-delay: -3s; }
+.rsvp_header, .rsvp_form, .rsvp_footer { position: relative; z-index: 2; }
+.rsvp_header { margin: 0 auto 24px; max-width: 420px; padding: 0 12px; }
+.rsvp_divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--rsvp-gold);
+  margin-bottom: 8px;
+}
+.rsvp_divider::before, .rsvp_divider::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rsvp-gold));
+}
+.rsvp_divider::after { transform: scaleX(-1); }
+.rsvp_divider span { font-size: 18px; animation: rsvp-beat 3s ease-in-out infinite; }
+.rsvp_title {
+  font: 400 clamp(43px, 9vw, 64px)/1.26 var(--tc-script);
+  margin: 0;
+  padding: 0 6px 4px;
+  color: #fff;
+  background: linear-gradient(100deg, #fff 25%, #f3d99e 50%, #fff 75%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tc-shine 7s linear infinite;
+}
+.rsvp_sub { font: 600 clamp(17px, 3.5vw, 20px)/1.4 var(--tc-serif); max-width: 330px; margin: 4px auto 0; }
+.rsvp_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 28px);
+  text-align: left;
+  color: var(--rsvp-forest);
+  background: var(--rsvp-paper);
+  border: 1px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 14px 44px rgba(28, 19, 11, .23), inset 0 0 0 4px rgba(208, 185, 132, .13);
+}
+.rsvp_field { display: grid; gap: 7px; }
+.rsvp_field > label, .rsvp_choice legend, .rsvp_row > label {
+  font: 600 13px/1.5 "Montserrat", sans-serif;
+}
+.rsvp_field > label span { color: #a83a43; }
+.rsvp_form input:not([type="radio"]), .rsvp_form textarea, .rsvp_form select {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--rsvp-line);
+  border-radius: 11px;
+  padding: 13px 12px;
+  color: #352f28;
+  font: 400 16px/1.45 "Montserrat", sans-serif;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.rsvp_form input::placeholder, .rsvp_form textarea::placeholder { color: #77736c; opacity: 1; }
+.rsvp_form input:not([type="radio"]):focus, .rsvp_form select:focus, .rsvp_wish:focus-within {
+  outline: none;
+  border-color: var(--rsvp-mid);
+  box-shadow: 0 0 0 3px var(--rsvp-selected);
+}
+.rsvp_wish {
+  background: #fff;
+  border: 1px solid var(--rsvp-line);
+  border-radius: 11px;
+  transition: border-color .25s, box-shadow .25s;
+}
+.rsvp_wish textarea {
+  display: block;
+  resize: vertical;
+  min-height: 92px;
+  border: 0;
+  border-radius: 11px 11px 0 0;
+  background: transparent;
+  outline: none;
+}
+.rsvp_wish_tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 9px;
+}
+.rsvp_idea {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: var(--rsvp-selected);
+  color: var(--rsvp-forest);
+  font: 600 11px/1.4 "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.rsvp_idea span { color: #9a752d; font-size: 15px; line-height: 1; }
+.rsvp_idea:active span { display: inline-block; transform: scale(1.35); }
+.rsvp_count { color: #6b6a63; font: 500 11px/1.4 "Montserrat", sans-serif; }
+.rsvp_choice { display: grid; gap: 8px; border: 0; min-width: 0; }
+.rsvp_choice legend { margin-bottom: 8px; }
+.rsvp_choice label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  min-height: 46px;
+  border: 1px solid var(--rsvp-line);
+  border-radius: 11px;
+  background: #fff;
+  font: 500 13px/1.45 "Montserrat", sans-serif;
+  cursor: pointer;
+  transition: background .22s, border-color .22s, box-shadow .22s;
+}
+.rsvp_choice input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  accent-color: var(--rsvp-mid);
+  cursor: pointer;
+}
+.rsvp_choice label:has(input:checked) {
+  background: var(--rsvp-selected);
+  border-color: var(--rsvp-mid);
+  box-shadow: inset 3px 0 var(--rsvp-mid);
+  font-weight: 600;
+}
+.rsvp_row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rsvp_form select { width: 74px; flex: 0 0 74px; padding: 9px 10px; cursor: pointer; }
+.rsvp_submit, .rsvp_gift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.rsvp_submit {
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(120deg, var(--rsvp-mid), var(--rsvp-forest));
+  color: #fff;
+  font: 600 15px/1.4 "Montserrat", sans-serif;
+  box-shadow: 0 7px 16px var(--c-shadow);
+}
+.rsvp_submit::before { content: "♥"; font-size: 18px; }
+.rsvp_submit::after, .rsvp_gift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: rsvp-sheen 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.rsvp_submit:disabled { cursor: wait; opacity: .75; }
+.rsvp_submit:disabled::before {
+  content: "";
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: rsvp-spin .75s linear infinite;
+}
+.rsvp_submit:disabled::after { animation: none; }
+.rsvp_msg:empty { display: none; }
+.rsvp_msg:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--rsvp-line);
+  background: var(--rsvp-selected);
+  border-radius: 11px;
+  padding: 12px;
+  font: 600 13px/1.6 "Montserrat", sans-serif;
+  overflow-wrap: anywhere;
+}
+.rsvp_msg.ok::before { content: "✓"; font-weight: 700; }
+.rsvp_msg.err { background: #fff0ef; border-color: #e6bdba; color: #952b36; }
+.rsvp_msg.err::before { content: "!"; font-weight: 700; }
+.rsvp_msg.is-fresh { animation: rsvp-reveal .5s var(--ease) both; }
+.rsvp_footer { margin: 24px auto 0; }
+.rsvp_gift {
+  min-height: 46px;
+  padding: 10px 23px;
+  border-radius: 999px;
+  border: 1px solid var(--rsvp-gold);
+  background: rgba(255, 255, 255, .1);
+  color: #fffdf7;
+  font: 600 19px/1.4 var(--tc-serif);
+  box-shadow: 0 6px 16px rgba(25, 15, 10, .12);
+}
+.rsvp_gift span { display: inline-block; animation: rsvp-gift 4s ease-in-out infinite; }
+.rsvp button:focus-visible, .rsvp_choice input:focus-visible { outline: 2px solid #b98b39; outline-offset: 3px; }
+.rsvp button:not(:disabled):active { transform: scale(.975); }
+@media (hover: hover) {
+  .rsvp_submit:not(:disabled):hover, .rsvp_gift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--c-shadow); }
+  .rsvp_choice label:hover { border-color: var(--rsvp-mid); }
+}
+.rsvp.fx-in .rsvp_header { animation: rsvp-reveal .7s var(--ease) both; }
+.rsvp.fx-in .rsvp_form { animation: rsvp-reveal .8s var(--ease) .12s both; }
+.rsvp.fx-in .rsvp_footer { animation: rsvp-reveal .7s var(--ease) .24s both; }
+@keyframes rsvp-reveal { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+@keyframes rsvp-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes rsvp-twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: .9; transform: scale(1.15); } }
+@keyframes rsvp-beat { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.2); } }
+@keyframes rsvp-sheen { 0%, 65% { transform: translateX(-120%); } 95%, 100% { transform: translateX(120%); } }
+@keyframes rsvp-spin { to { transform: rotate(360deg); } }
+@keyframes rsvp-gift { 0%, 75%, 100% { transform: rotate(0); } 82% { transform: rotate(-10deg); } 90% { transform: rotate(10deg); } }
+@media (max-width: 420px) {
+  .rsvp { width: calc(100% - 16px); border-radius: 24px; padding: 35px 15px 28px; }
+  .rsvp::before { inset: 6px; border-radius: 19px; }
+  .rsvp_header { padding: 0 8px; margin-bottom: 20px; }
+  .rsvp_flower--top { width: 116px; right: -35px; top: -18px; opacity: .8; }
+  .rsvp_flower--bottom { width: 130px; left: -35px; bottom: -22px; }
+  .rsvp_form { gap: 15px; border-radius: 16px; padding: 16px 14px; }
+  .rsvp_field > label { font-size: 12px; }
+  .rsvp_form select { flex-basis: 65px; width: 65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp *, .rsvp *::before, .rsvp *::after { animation: none !important; transition: none !important; }
+}

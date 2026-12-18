@@ -75,7 +75,6 @@
     );
   }
   if (!reduce) {
-    decorate($(".rsvp"), { dark: true, seed: 11, count: 16, bigSize: 220 });
     $$(".tc_card").forEach(function (c, i) { decorate(c, { seed: 21 + i, count: 10 }); });
     decorate($(".tc_cal"), { seed: 31, count: 9, kinds: ["star4", "star5", "moon", "dot", "ring"] });
     decorate($(".tc_countdown"), { seed: 41, count: 8, big: false, kinds: ["star4", "dot", "moon", "ring"] });
@@ -95,7 +94,7 @@
   tag(".moi_desc3", "blur");
   tag(".moi_img", "fan");
   tag(".album_container > img", "album");
-  tag(".rsvp_form", "stagger");
+  tag(".rsvp", "rsvp");
   tag(".album_header", "title");
 
   // thứ tự xuất hiện của các con (stagger)
