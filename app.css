@@ -242,8 +242,6 @@
 }
 .tc_family_sep span { position: relative; background: var(--tc-soft); color: var(--tc-accent); padding: 4px 0; }
 
-.tc_reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
-.tc_reveal.is-in { opacity: 1; transform: none; }
 
 /* ---- Lời chúc chạy dần (góc trái dưới) ---- */
 .wishes {

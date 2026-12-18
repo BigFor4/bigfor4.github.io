@@ -193,15 +193,6 @@ body {
 .tc_flourish { color: var(--c-gold) !important; }
 .tc_dots { border-top: 1px dashed var(--c-light) !important; }
 
-/* hiệu ứng xuất hiện khác nhau */
-.tc_reveal {
-  opacity: 0;
-  transform: translateY(40px) scale(0.96);
-  filter: blur(4px);
-  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 1.1s var(--ease) !important;
-}
-.tc_reveal.is-in { opacity: 1; transform: none; filter: none; }
-
 /* lịch */
 .tc_cal {
   background: #fff;
@@ -289,7 +280,31 @@ body {
 .tc_family_t { color: var(--c-main) !important; }
 
 /* ---------- giới thiệu / mời / album (phần cũ) ---------- */
-.gt_container { overflow-x: clip; margin-top: 0 !important; padding-top: 32px; width: 100%; }
+.gt_container {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 24px);
+  margin: 14px auto 20px !important;
+  padding: 30px 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--c-gold);
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 10%, #fffdf7 0%, transparent 60%),
+    linear-gradient(160deg, var(--c-cream), var(--c-soft) 68%, var(--c-tint));
+  box-shadow: 0 14px 35px var(--c-shadow);
+}
+.gt_container::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--c-tint);
+  border-radius: 23px;
+  pointer-events: none;
+  z-index: 3;
+}
+.gt_container > .silk--top { width: 100%; margin: -30px 0 12px; }
+.gt_container .portrait-story { isolation: isolate; }
+.gt_container .portrait-note { padding-bottom: 27px; }
 .gt_des { color: var(--c-light); font-size: 22px !important; }
 .gt_des2 { font-size: 40px !important; }
 /* Flowers and photograph share one rotated frame, anchored at its curved corner. */
@@ -310,13 +325,24 @@ body {
 html[data-vitri="nhagai"] .portrait--bride { --floral-art: url("./source/florals/burgundy-roses-lower-left.png"); }
 html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals/burgundy-rose-upper-right.png"); }
 .portrait-floral { position: absolute; width: 54%; aspect-ratio: 1302 / 1186; left: -8%; bottom: -2%; background: var(--floral-art) center / contain no-repeat; z-index: 2; pointer-events: none; }
-.portrait--groom .portrait-floral { left: -10%; top: -5%; bottom: auto; rotate: -90deg; }
+/* Mirror the upper-right corner artwork around its centre so the rose hugs
+   the upper LEFT frame edge. Rotating it around the stem lifted it off the photo. */
+.portrait--groom .portrait-floral {
+  left: -8%;
+  top: -4%;
+  bottom: auto;
+  transform: scaleX(-1);
+  transform-origin: center;
+  rotate: none;
+}
 .portrait-note { font-size: clamp(17px, 3.4vw, 21px); font-style: italic; color: var(--c-main); padding: 22px 20px 36px; }
 @media (hover: hover) {
   .portrait:hover .portrait-frame { rotate: 0deg; }
   .portrait:hover .gt_img { box-shadow: 0 22px 40px var(--c-shadow); }
 }
 @media (max-width: 420px) {
+  .gt_container { width: calc(100% - 16px); margin-top: 8px !important; border-radius: 23px; }
+  .gt_container::before { inset: 5px; border-radius: 18px; }
   .portrait-story { width: 84%; gap: 25px; padding-top: 20px; }
   .portrait--groom { padding-top: 60px; }
   .portrait .gt_img { padding: 4px; }
@@ -405,16 +431,28 @@ html[data-vitri="nhagai"] .portrait--groom { --floral-art: url("./source/florals
 .gift.show .gift_box { transform: none; }
 .gift_close {
   position: absolute;
+  z-index: 10; /* Above the animated title and decorative layers. */
   top: 10px;
   right: 12px;
-  width: 34px;
-  height: 34px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
   border: 0;
   background: var(--c-tint);
   color: var(--c-deep);
   font-size: 22px;
+  line-height: 1;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.gift_close:focus-visible {
+  outline: 2px solid var(--c-main);
+  outline-offset: 2px;
 }
 .gift_title {
   font: 40px "Great Vibes", cursive;
@@ -687,7 +725,26 @@ html.quylam-locked .petals { z-index: 9999; }
 .album_container > img { border-radius: 12% 3% 12% 3%; margin-bottom: 20px; break-inside: avoid; }
 .album_container > img:nth-child(3n + 2) { border-radius: 28% 28% 6% 6% / 18% 18% 4% 4%; }
 .album_container > img:nth-child(3n) { border-radius: 3% 18% 3% 18%; }
-html:not(.quylam-locked) .petals { display: none; }
+html:not(.quylam-locked) .petals {
+  display: block;
+  inset: 0 auto 0 50%;
+  width: min(100%, 700px);
+  transform: translateX(-50%);
+  z-index: 42;
+}
+html:not(.quylam-locked) .petal {
+  animation-name: wedding-petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  opacity: .75;
+}
+@keyframes wedding-petal-fall {
+  0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
+  35% { transform: translate3d(26px,38vh,0) rotate(125deg); }
+  70% { transform: translate3d(-18px,80vh,0) rotate(245deg); }
+  100% { transform: translate3d(10px,115vh,0) rotate(365deg); }
+}
 @media (max-width: 420px) {
   .album_container { column-gap: 14px; padding: 12px 18px !important; }
   .album_container > img { margin-bottom: 14px; }

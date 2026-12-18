@@ -159,20 +159,7 @@
       "&hl=vi&z=16&output=embed";
   }
 
-  // ---------- 5. Hiện dần các khối khi cuộn ----------
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll(".tc_reveal").forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll(".tc_reveal").forEach(function (el) { el.classList.add("is-in"); });
-  }
+  // Scroll reveals are handled by effects.js after the envelope opens.
 
   // ---------- 6. Form của thiệp -> gửi ngầm sang Google Form ----------
   var GF = W.googleForm || {};
@@ -552,11 +539,12 @@
       ? ["#e2313e", "#b3141f", "#f7a3ac", "#fff", "#f3d9a4"]
       : ["#9bb46a", "#6b8a3a", "#fff", "#f4f1e4", "#d8c58a"];
     var burst = document.createElement("div");
-    burst.className = "burst";
+    burst.className = vitri === "nhagai" ? "burst burst--hearts" : "burst";
     document.body.appendChild(burst);
     for (var i = 0; i < 36; i++) {
       var p = document.createElement("i");
-      p.style.background = colors[i % colors.length];
+      if (vitri === "nhagai") p.style.color = colors[i % colors.length];
+      else p.style.background = colors[i % colors.length];
       burst.appendChild(p);
       var ang = Math.random() * Math.PI * 2;
       var dist = 120 + Math.random() * 220;
@@ -581,19 +569,20 @@
     layer.setAttribute("aria-hidden", "true");
     document.body.appendChild(layer);
     var kinds = vitri === "nhagai"
-      ? ["p-red", "p-red", "p-rose", "p-white"]
+      ? ["p-heart-red", "p-heart-burgundy", "p-heart-pink", "p-heart-red"]
       : ["p-leaf", "p-leaf", "p-white", "p-white"];
-    var N = window.innerWidth < 500 ? 14 : 22;
+    var N = window.innerWidth < 500 ? 18 : 26;
     for (var i = 0; i < N; i++) {
       var p = document.createElement("i");
-      var size = 8 + Math.random() * 10;
+      var size = (vitri === "nhagai" ? 13 : 9) + Math.random() * 10;
       p.className = "petal " + kinds[i % kinds.length];
-      p.style.left = Math.random() * 100 + "%";
+      p.style.left = (i % 3 === 0 ? 22 + Math.random() * 56 : i % 2 ? 78 + Math.random() * 18 : 4 + Math.random() * 18) + "%";
       p.style.width = size + "px";
-      p.style.height = size * 1.3 + "px";
-      p.style.animationDuration = 9 + Math.random() * 9 + "s, " + (2.5 + Math.random() * 2.5) + "s";
+      p.style.height = (vitri === "nhagai" ? size : size * 1.3) + "px";
+      if (vitri === "nhagai") p.style.fontSize = (size * 1.5) + "px";
+      p.style.animationDuration = 5.8 + Math.random() * 5.5 + "s, " + (2.5 + Math.random() * 2.5) + "s";
       p.style.animationDelay = -Math.random() * 18 + "s, " + -Math.random() * 4 + "s";
-      p.style.opacity = 0.55 + Math.random() * 0.4;
+      p.style.opacity = 0.35 + Math.random() * 0.35;
       layer.appendChild(p);
     }
   })();

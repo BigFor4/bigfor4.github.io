@@ -1,370 +1,450 @@
-/* ==========================================================================
-   HIỆU ỨNG THEO TỪNG PHẦN (đi cùng effects.js)
-   ========================================================================== */
+/* Wedding motion system: continuous ambient motion and coordinated section entrances. */
+:root {
+  --motion-ease: cubic-bezier(.22,1,.36,1);
+  --motion-duration: .6s;
+  --floral-corner: url("./source/florals/ivory-rose-upper-right.png");
+  --floral-base: url("./source/florals/ivory-roses-lower-left.png");
+}
+html[data-vitri="nhagai"] {
+  --floral-corner: url("./source/florals/burgundy-rose-upper-right.png");
+  --floral-base: url("./source/florals/burgundy-roses-lower-left.png");
+}
 
-/* ---------- Màn phong bì ---------- */
-/* tên khách hiện như đang viết tay (quét từ trái sang phải) */
+/* Envelope: the seal breathes and its light ring invites interaction. */
 .quylam-scope .ql_guest {
   clip-path: inset(0 100% 0 0);
-  animation: fx-write 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1.4s forwards,
-    tc-shine 6s linear 3.2s infinite !important;
+  animation: wedding-write 1.6s ease .8s forwards, tc-shine 6s linear 2.4s infinite !important;
 }
-@keyframes fx-write { to { clip-path: inset(0 -5% 0 0); } }
-.quylam-scope .ql_caps { animation: fx-letter 1.4s var(--ease) both; }
-.quylam-scope .ql_caps:last-child { animation-delay: 2.6s; }
-@keyframes fx-letter {
-  from { letter-spacing: 0.35em; opacity: 0; filter: blur(4px); }
-  to { letter-spacing: 0.04em; opacity: 1; filter: none; }
-}
-/* vòng sáng toả ra quanh dấu niêm phong để mời bấm */
-.quylam-scope #IMAGE9::before,
-.quylam-scope #IMAGE9::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 236, 190, 0.9);
-  box-shadow: 0 0 14px rgba(255, 220, 150, 0.8);
-  animation: fx-seal 2.2s ease-out 2s infinite;
-  opacity: 0;
-  pointer-events: none;
-}
-.quylam-scope #IMAGE9::after { animation-delay: 3.1s; }
-@keyframes fx-seal {
-  0% { transform: scale(0.85); opacity: 0.9; }
-  100% { transform: scale(1.9); opacity: 0; }
-}
-/* phong bì "thở" nhẹ */
-.quylam-scope #GROUP4.ladi-animation > .ladi-group,
-.quylam-scope #IMAGE5 > .ladi-image {
-  animation: fx-breathe 5s ease-in-out 3s infinite;
-}
-@keyframes fx-breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-/* ngày cưới ánh vàng */
-.quylam-scope #HEADLINE5 .ladi-headline:first-child {
-  background: linear-gradient(100deg, var(--c-deep) 30%, var(--c-gold) 50%, var(--c-deep) 70%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  animation: tc-shine 5s linear infinite !important;
-}
-
-/* ---------- Ảnh bìa ---------- */
-.tc_hero > img { translate: 0 var(--py, 0); }
-.tc_hero_names span {
-  display: inline-block;
-  clip-path: inset(0 100% 0 0);
-  animation: fx-write 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards !important;
-}
-.tc_hero_names span:last-child { animation-delay: 1.3s !important; }
-.tc_hero_names i { animation: tc-beat 1.6s ease-in-out infinite; display: inline-block; }
-
-/* ---------- Ảnh vòm giới thiệu: parallax + vệt sáng ---------- */
-.gt_img img {
-  transform: scale(1.1);
-  translate: 0 var(--py, 0);
-  transition: transform 1.2s var(--ease);
-}
-.gt_img:active img { transform: scale(1.14); }
-.gt_img::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-  transform: translateX(-120%);
-  pointer-events: none;
-}
-.gt_img.fx-in::after { animation: fx-sweep 1.6s var(--ease) 0.6s; }
-@keyframes fx-sweep { to { transform: translateX(120%); } }
-
-/* ---------- Xuất hiện lần lượt (stagger) ---------- */
-[data-fx="stagger"] > * {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms + 150ms);
-}
-[data-fx="stagger"].fx-in > * { opacity: 1; transform: none; }
-/* viền hoa văn của thẻ tự vẽ ra */
-.tc_card::before {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.6s var(--ease) 0.2s;
-}
-.tc_card.fx-in::before { clip-path: inset(0 0 0 0); }
-/* chùm hoa ở góc thẻ xoay nhẹ */
-.tc_card.fx-in::after { animation: fx-spin-slow 24s linear infinite; }
-@keyframes fx-spin-slow { to { transform: rotate(360deg); } }
-/* chữ "GIA ĐÌNH NHÀ ..." giãn ra */
-.tc_card.fx-in .tc_place { animation: fx-letter 1.4s var(--ease) 0.5s both; }
-
-/* ---------- Lịch: các ngày hiện theo đợt sóng ---------- */
-[data-fx="cal"] .tc_cal_grid > span {
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 0.45s var(--ease), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--i, 0) * 18ms + 200ms);
-}
-[data-fx="cal"].fx-in .tc_cal_grid > span { opacity: 1; transform: none; }
-[data-fx="cal"] .tc_cal_main::before { box-shadow: 0 0 0 4px var(--c-tint), 0 0 0 0 var(--c-light); }
-[data-fx="cal"].fx-in .tc_cal_main::before { animation: tc-beat 1.4s ease-in-out infinite, fx-halo 2s ease-out 1.6s infinite; }
-@keyframes fx-halo {
-  0% { box-shadow: 0 0 0 4px var(--c-tint), 0 0 0 0 rgba(255, 255, 255, 0); }
-  30% { box-shadow: 0 0 0 4px var(--c-tint), 0 0 0 4px var(--c-light); }
-  100% { box-shadow: 0 0 0 4px var(--c-tint), 0 0 0 18px rgba(255, 255, 255, 0); }
-}
-
-/* ---------- Đếm ngược: vòng nét đứt xoay quanh ---------- */
-.tc_cd > div { position: relative; }
-.tc_cd > div::after {
+@keyframes wedding-write { to { clip-path: inset(0 -5% 0 0); } }
+.quylam-scope .ql_caps { animation: wedding-rise .9s var(--motion-ease) both; }
+.quylam-scope .ql_caps:last-child { animation-delay: .45s; }
+.quylam-scope #IMAGE9::before, .quylam-scope #IMAGE9::after {
   content: "";
   position: absolute;
   inset: -5px;
+  border: 2px solid #f7e0aa;
   border-radius: 50%;
-  border: 1.5px dashed var(--c-light);
-  animation: fx-spin-slow 14s linear infinite;
-}
-.tc_cd > div:nth-child(even)::after { animation-direction: reverse; }
-
-/* ---------- Bản đồ: mở ra như ống kính ---------- */
-[data-fx="iris"] .tc_map_frame {
-  clip-path: circle(0% at 50% 50%);
-  transition: clip-path 1.4s var(--ease);
-}
-[data-fx="iris"].fx-in .tc_map_frame { clip-path: circle(75% at 50% 50%); }
-
-/* ---------- Hai họ: trượt vào từ hai bên, nhẫn xoay ---------- */
-[data-fx="family"] > .tc_family_side {
   opacity: 0;
-  transition: opacity 1s var(--ease) 0.3s, transform 1s var(--ease) 0.3s;
-}
-[data-fx="family"] > .tc_family_side { transform: translateX(-40px); }
-[data-fx="family"] > .tc_family_side ~ .tc_family_side { transform: translateX(40px); }
-[data-fx="family"].fx-in > .tc_family_side { opacity: 1; transform: none; }
-[data-fx="family"] .tc_family_sep::before { transform: scaleY(0); transition: transform 1.2s var(--ease) 0.2s; }
-[data-fx="family"].fx-in .tc_family_sep::before { transform: none; }
-[data-fx="family"].fx-in .tc_family_sep span { animation: fx-ring 3s ease-in-out 1s infinite; display: inline-block; }
-@keyframes fx-ring {
-  0%, 70%, 100% { transform: rotate(0) scale(1); }
-  80% { transform: rotate(-20deg) scale(1.25); }
-  90% { transform: rotate(20deg) scale(1.25); }
-}
-
-/* ---------- Lời mời ---------- */
-[data-fx="blur"] {
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(0.96);
-  transition: opacity 1.2s var(--ease), filter 1.2s var(--ease), transform 1.2s var(--ease);
-}
-[data-fx="blur"].fx-in { opacity: 1; filter: none; transform: none; }
-.moi_img .img_big { animation: fx-breathe 6s ease-in-out infinite; }
-
-/* ---------- Album: hiện ra từ dưới lên, lệch nhịp ---------- */
-.album_container > img.album_left,
-.album_container > img.album_right { transform: none; opacity: 1; }
-[data-fx="album"] {
-  opacity: 0 !important;
-  clip-path: inset(30% 0 0 0 round 18px);
-  transform: translateY(30px) scale(0.96) !important;
-  transition: opacity 0.9s var(--ease), clip-path 1.1s var(--ease), transform 1.1s var(--ease) !important;
-  transition-delay: calc(var(--i, 0) * 120ms) !important;
-}
-[data-fx="album"].fx-in {
-  opacity: 1 !important;
-  clip-path: inset(0 0 0 0 round 18px);
-  transform: none !important;
-}
-[data-fx="album"].fx-in:active { transform: scale(0.97) !important; }
-.album_header[data-fx="title"] { opacity: 0; transform: translateY(16px); transition: all 1s var(--ease); }
-.album_header.fx-in { opacity: 1; transform: none; }
-
-/* ---------- Form ---------- */
-.fx-confetti {
-  position: fixed;
-  z-index: 9700;
-  width: 9px;
-  height: 13px;
-  border-radius: 2px;
   pointer-events: none;
+  animation: wedding-halo 2.4s ease-out .8s infinite;
 }
-.fx-confetti.is-heart { width: auto; height: auto; font-size: 18px; line-height: 1; }
+.quylam-scope #IMAGE9::after { animation-delay: 1.8s; }
+.quylam-scope #GROUP4.ladi-animation > .ladi-group { animation: wedding-float 5s ease-in-out 1.7s infinite; }
+.quylam-scope #IMAGE5 > .ladi-image { animation: wedding-float 6s ease-in-out 2s infinite; }
+@keyframes wedding-halo { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes wedding-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
-/* ---------- Cảm ơn: tim bay lên ---------- */
-.thank_container { position: relative; }
-.fx-rise { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-.fx-rise span {
+/* All content is visible without JS. The motion-ready class is set only
+   once the envelope is opening, so first-view entrances are not wasted. */
+.fx-ready [data-fx]:not(.fx-in) {
+  opacity: .72;
+  transform: translateY(16px);
+}
+.fx-ready [data-fx] {
+  transition: opacity var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
+}
+.fx-ready [data-fx].fx-in { opacity: 1; transform: none; }
+@keyframes wedding-rise { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes wedding-pop { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes wedding-line { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes wedding-swing { 0%,100% { rotate: -1.5deg; } 50% { rotate: 2deg; } }
+@keyframes wedding-twinkle { 0%,100% { opacity: .12; transform: scale(.6); } 50% { opacity: .78; transform: scale(1.15); } }
+@keyframes wedding-bloom { from { opacity: .1; scale: .85; } to { opacity: 1; scale: 1; } }
+
+/* A lighter, paired portrait sequence. Floral assets stay attached to the
+   photograph frame, with their own subtle sway; no masks obscure faces. */
+.gt_des2 { position: relative; padding-bottom: 9px; }
+.gt_des2::after { width: 70%; transform-origin: center; }
+.gt_des2.fx-in::after { animation: wedding-line 1.1s var(--motion-ease) .18s both; }
+.portrait .gt_img { opacity: 1; transform: none; animation: none; }
+.portrait[data-fx="portrait-left"]:not(.fx-in) { transform: translate(-24px,20px) rotate(-3deg); }
+.portrait[data-fx="portrait-right"]:not(.fx-in) { transform: translate(24px,20px) rotate(3deg); }
+.portrait[data-fx="portrait-right"] { transition-delay: .14s; }
+.portrait.fx-in figcaption { animation: wedding-rise .65s var(--motion-ease) .22s both; }
+.portrait--groom.fx-in figcaption { animation-delay: .35s; }
+.portrait--bride .portrait-floral { transform-origin: 20% 85%; }
+.portrait.fx-in .portrait-frame { animation: wedding-portrait-float 4s ease-in-out infinite; }
+.portrait--groom.fx-in .portrait-frame { animation-delay: -2s; }
+.portrait.fx-in .gt_img img { animation: wedding-photo-breathe 7s ease-in-out infinite; }
+/* The flower is attached to the moving frame (no independent movement). */
+@keyframes wedding-portrait-float {
+  0%,100% { transform: translateY(2px) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes wedding-photo-breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.065); }
+}
+.portrait-amp[data-fx]:not(.fx-in) { transform: scale(.65); }
+.portrait-amp.fx-in { animation: wedding-amp-pulse 2.4s ease-in-out infinite; }
+@keyframes wedding-amp-pulse {
+  0%,100% { transform: scale(1); opacity: .8; }
+  45% { transform: scale(1.18); opacity: 1; }
+}
+.portrait-note.fx-in { animation: wedding-rise .8s var(--motion-ease); }
+.portrait img { transition: transform .6s var(--motion-ease); }
+
+/* Hero: slow camera push while on screen, with the names revealing in
+   sequence. The photo retains its original proportions. */
+.tc { width: 100%; }
+.tc_hero { isolation: isolate; position: relative; }
+.tc_hero_photo { position: relative; border: 5px solid var(--c-cream); outline: 1px solid var(--c-gold); }
+.tc_hero.fx-in .tc_hero_photo img { animation: wedding-camera 8s ease-in-out infinite alternate; }
+@keyframes wedding-camera { from { transform: scale(1); } to { transform: scale(1.07); } }
+.tc_hero_names { align-items: center; }
+.tc_hero_names.fx-in span { animation: wedding-rise .75s var(--motion-ease) .18s both; }
+.tc_hero_names.fx-in span:last-child { animation-delay: .36s; }
+.tc_hero_names.fx-in i { animation: wedding-pop .7s var(--motion-ease) .28s both; }
+
+/* Invitation and ceremony: stationery borders, a floral corner, and a
+   deliberately short hierarchy of entrance delays. */
+.tc_card { isolation: isolate; padding: 35px 22px 28px; }
+.tc_card::before { border-color: var(--c-gold); opacity: .52; inset: 8px; }
+.tc_card::after {
+  display: block;
+  content: "";
   position: absolute;
-  bottom: -30px;
-  opacity: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  animation: fx-rise linear infinite;
-}
-@keyframes fx-rise {
-  0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
-  10% { opacity: 0.9; }
-  50% { transform: translateY(-50vh) translateX(20px) scale(1); }
-  100% { transform: translateY(-105vh) translateX(-10px) scale(0.8); opacity: 0; }
-}
-.thank_desc { position: relative; z-index: 2; }
-
-/* ---------- Chạm tạo tim ---------- */
-.fx-heart {
-  position: fixed;
-  z-index: 9800;
+  top: -19px; right: -18px;
+  width: clamp(80px, 22%, 135px);
+  height: clamp(80px, 22vw, 135px);
+  background: var(--floral-corner) center / contain no-repeat;
+  border-radius: 0;
+  opacity: .64;
+  z-index: -1;
   pointer-events: none;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  line-height: 1;
+  transform-origin: top right;
 }
+.tc_card.fx-in::after { animation: wedding-swing 8s ease-in-out infinite; }
+.tc_card.fx-in > :not(.fx-accents):not(.frame-trim) {
+  animation: wedding-rise .6s var(--motion-ease) calc(var(--i,0) * 55ms + 100ms) both;
+}
+.tc_card .tc_dots { transform-origin: center; }
+.tc_card.fx-in .tc_dots { animation: wedding-line .85s var(--motion-ease) .28s both; }
+.tc_couple { font-size: clamp(40px, 9vw, 54px); }
+.tc_time b { font-size: clamp(20px, 4.6vw, 28px); }
+.tc_bigdate { font-size: clamp(28px, 6vw, 38px); font-variant-numeric: tabular-nums; }
 
-/* ---------- Thanh tiến trình cuộn ---------- */
-.fx-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 9590;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--c-light), var(--c-main), var(--c-gold));
-  box-shadow: 0 0 8px var(--c-light);
+/* Calendar: reveal by rows and mark the wedding date with a warm halo. */
+.tc_cal { position: relative; isolation: isolate; padding: 24px 14px 20px; }
+.tc_cal_grid span { border-radius: 50%; }
+.tc_cal.fx-in .tc_cal_grid > span {
+  animation: wedding-pop .45s var(--motion-ease) calc(var(--i,0) * 24ms + 75ms) both;
+}
+.tc_cal_main::before { animation: wedding-date-beat 1.8s ease-in-out infinite !important; }
+@keyframes wedding-date-beat {
+  0%,100% { transform: scale(1); }
+  40% { transform: scale(1.13); }
+  60% { transform: scale(1.03); }
+}
+.tc_cal_main::after { animation: wedding-float 2.8s ease-in-out infinite; }
+
+/* Countdown: numbered medallions rather than noisy spinning dashed rings. */
+.tc_countdown {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 12px;
+  border: 1px solid var(--c-tint);
+  border-radius: var(--r-lg);
+  background: linear-gradient(155deg, var(--c-cream), var(--c-tint));
+}
+.tc_cd { gap: clamp(6px, 2vw, 13px); }
+.tc_cd > div { width: clamp(53px, 17vw, 78px) !important; height: auto; aspect-ratio: 1; position: relative; flex: 0 0 auto; }
+.tc_cd > div::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--c-gold);
+  pointer-events: none;
+  border-top: 2px solid var(--c-main);
+  animation: wedding-orbit 3s linear infinite;
+}
+@keyframes wedding-orbit { to { transform: rotate(360deg); } }
+.tc_countdown.fx-in .tc_cd > div { animation: wedding-pop .65s var(--motion-ease) calc(var(--i,0) * 90ms + 110ms) both; }
+.tc_cd b { font-variant-numeric: tabular-nums; }
+.tc_countdown.fx-active .tc_cd b.tick { animation: wedding-tick .35s var(--motion-ease); }
+@keyframes wedding-tick { from { opacity: .55; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+.tc_btn::after { left: 0; transform: translateX(-120%); animation: wedding-sheen 5.5s ease-in-out infinite; }
+@keyframes wedding-sheen { 0%,65% { transform: translateX(-120%); } 92%,100% { transform: translateX(330%); } }
+.tc_btn:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 4px; }
+
+/* Map and the two family panels: non-overlapping opposing entrances. */
+.tc_map { padding: 6px 0 8px; }
+.tc_map, .album_header { isolation: isolate; position: relative; }
+.tc_map.fx-in .tc_map_frame { animation: wedding-pop .7s var(--motion-ease) .08s both; }
+.tc_map.fx-in > p { animation: wedding-rise .65s var(--motion-ease) .25s both; }
+.tc_family { position: relative; overflow: hidden; isolation: isolate; padding: 24px 12px; }
+.tc_family::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--c-tint); border-radius: 20px; pointer-events: none; z-index: -1; }
+.tc_family_side { padding: 6px 3px; }
+.tc_family.fx-in .tc_family_side { animation: wedding-from-left .8s var(--motion-ease) .12s both; }
+.tc_family.fx-in .tc_family_side ~ .tc_family_side { animation: wedding-from-right .8s var(--motion-ease) .22s both; }
+.tc_family_sep span { display: block; }
+.tc_family.fx-in .tc_family_sep span { animation: wedding-amp-pulse 2.5s ease-in-out infinite; }
+@keyframes wedding-from-left { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes wedding-from-right { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+
+/* Invitation triptych: spread into a fan, then hold a stable composition. */
+.moi_img { overflow: clip; padding: 14px 18px 20px; }
+.moi_img img { opacity: 1; transform: none; transition: transform .45s var(--motion-ease), opacity .45s; }
+.moi_img .img_small:first-child { rotate: -4deg; }
+.moi_img .img_small:last-child { rotate: 4deg; }
+.moi_img.fx-in img { animation: wedding-triptych 4.2s ease-in-out infinite; }
+.moi_img.fx-in img:nth-child(2) { animation: wedding-triptych 4.2s ease-in-out -1.4s infinite; }
+.moi_img.fx-in img:last-child { animation: wedding-triptych 4.2s ease-in-out -2.8s infinite; }
+@keyframes wedding-triptych {
+  0%,100% { transform: translateY(2px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+@keyframes wedding-fan-left { from { opacity: 0; transform: translateX(24px) rotate(7deg); } to { opacity: 1; transform: none; } }
+@keyframes wedding-fan-right { from { opacity: 0; transform: translateX(-24px) rotate(-7deg); } to { opacity: 1; transform: none; } }
+.moi_desc3 { border: 1px solid var(--c-tint); overflow: hidden; padding: 29px 23px 31px; }
+.moi_desc3::before { content: "“"; color: var(--c-gold); font-size: 68px; }
+.moi_desc3::after { content: ""; display: block; margin: 17px auto 0; width: 58%; height: 1px; background: linear-gradient(90deg, transparent, var(--c-gold), transparent); }
+.moi_desc3.fx-in::after { animation: wedding-line 1s var(--motion-ease) .4s both; }
+
+/* Album: each image slides in gently from alternating directions. */
+.album_header { flex-wrap: wrap; }
+.album_header span { width: 100%; text-align: center; }
+.album_header .line { max-width: 220px; flex-basis: 70%; }
+.album_header.fx-in .line { animation: wedding-line 1s var(--motion-ease) .15s both; }
+.album_container { overflow: clip; }
+.album_container > img {
+  border: 4px solid var(--c-cream);
+  transition: opacity .65s var(--motion-ease), transform .65s var(--motion-ease), box-shadow .25s !important;
+  transition-delay: calc(var(--i,0) * 55ms) !important;
+}
+.album_container > img.fx-in { animation: wedding-album-float 5.6s ease-in-out infinite; animation-delay: calc(var(--i,0) * -1.4s); }
+@keyframes wedding-album-float {
+  0%,100% { translate: 0 2px; }
+  50% { translate: 0 -4px; }
+}
+.fx-ready .album_container > img:not(.fx-in) { transform: translate(-14px,20px) scale(.965); }
+.fx-ready .album_container > img:nth-child(even):not(.fx-in) { transform: translate(14px,20px) scale(.965); }
+@media (hover:hover) {
+  .portrait:hover img { transform: scale(1.04); }
+  .moi_img img:hover, .album_container > img.fx-in:hover { transform: scale(1.025); }
+  .tc_btn:hover { transform: translateY(-2px); }
+}
+.album_container > img:focus-visible, .moi_img img:focus-visible, .gt_img img:focus-visible, .tc_hero_photo img:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+/* Finale: gently move the full-bleed photo behind a stable caption. */
+.thank_container {
+  isolation: isolate;
+  min-height: 420px;
+  height: min(100svh, 850px);
+  background-position: center;
+}
+.thank_container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+.thank_container.fx-in::before { animation: wedding-camera 8s ease-in-out infinite alternate; }
+.thank_container::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(12,15,10,.7), transparent 52%);
   pointer-events: none;
 }
+.thank_desc { position: relative; z-index: 2; opacity: 1; transform: none; backdrop-filter: none; }
+.thank_desc img { width: min(44%, 190px); height: auto; }
+.thank_desc.fx-in { animation: wedding-rise 1s var(--motion-ease) .2s both; }
+.thank_desc.fx-in img { animation: wedding-pop .9s var(--motion-ease) .36s both; }
+
+/* Decorative particles only at the edges, behind important content. */
+.fx-accents { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.fx-accents i { display: block; position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); }
+/* The original shapes return in a balanced, theme-coloured edge layout. */
+.fx-celestial {
+  --motif-main: var(--c-main);
+  --motif-gold: var(--c-gold);
+  --motif-margin: clamp(19px, 5%, 34px);
+}
+.fx-celestial .motif {
+  left: auto;
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  opacity: .65;
+  color: var(--motif-main);
+  will-change: transform;
+}
+.fx-celestial .motif-left { left: var(--motif-margin); }
+.fx-celestial .motif-right { left: calc(100% - var(--motif-margin)); }
+.fx-celestial .motif-tone-gold { color: var(--motif-gold); opacity: .76; }
+.fx-celestial .motif-tone-big { opacity: .26; }
+.fx-celestial .motif-tone-big.motif-left { left: 0; }
+.fx-celestial .motif-tone-big.motif-right { left: 97%; }
+.fx-celestial svg { width: 100%; height: 100%; display: block; }
+.fx-celestial .motif-spin svg { animation: motif-spin var(--duration) linear var(--delay) infinite; }
+.fx-celestial .motif-spin-reverse svg { animation: motif-spin var(--duration) linear var(--delay) infinite reverse; }
+.fx-celestial .motif-sway { animation: motif-sway var(--duration) ease-in-out var(--delay) infinite; }
+.fx-celestial .motif-float { animation: motif-float var(--duration) ease-in-out var(--delay) infinite; }
+.fx-celestial .motif-pulse { animation: motif-pulse var(--duration) ease-in-out var(--delay) infinite; }
+.fx-celestial .motif-twinkle { animation: motif-twinkle var(--duration) ease-in-out var(--delay) infinite; }
+.fx-celestial .motif-flutter { animation: motif-flutter var(--duration) ease-in-out var(--delay) infinite; }
+/* New companions: a faceted diamond, paired wedding rings and a butterfly. */
+.fx-celestial .motif-diamond {
+  background: currentColor;
+  clip-path: polygon(50% 0,90% 37%,50% 100%,10% 37%);
+}
+.fx-celestial .motif-doubleRing::before,
+.fx-celestial .motif-doubleRing::after {
+  content: ""; position: absolute; width: 58%; height: 58%;
+  border: 1.5px solid currentColor; border-radius: 50%; top: 19%;
+}
+.fx-celestial .motif-doubleRing::before { left: 0; }
+.fx-celestial .motif-doubleRing::after { right: 0; }
+.fx-celestial .motif-butterfly::before,
+.fx-celestial .motif-butterfly::after {
+  content: ""; position: absolute; width: 49%; height: 86%; top: 7%;
+  background: currentColor; border-radius: 75% 60% 40% 10%;
+}
+.fx-celestial .motif-butterfly::before { left: 0; transform: rotate(-22deg); }
+.fx-celestial .motif-butterfly::after { right: 0; transform: scaleX(-1) rotate(-22deg); }
+@keyframes motif-spin { to { transform: rotate(360deg); } }
+@keyframes motif-sway {
+  0%,100% { transform: translateY(3px) rotate(-16deg); }
+  50% { transform: translateY(-6px) rotate(16deg); }
+}
+@keyframes motif-float {
+  0%,100% { transform: translateY(5px) rotate(-9deg); }
+  50% { transform: translateY(-9px) rotate(9deg); }
+}
+@keyframes motif-twinkle {
+  0%,100% { transform: scale(.65) rotate(-12deg); opacity: .38; }
+  50% { transform: scale(1.12) rotate(30deg); opacity: .88; }
+}
+@keyframes motif-pulse {
+  0%,100% { transform: scale(.78); opacity: .46; }
+  50% { transform: scale(1.12); opacity: .82; }
+}
+@keyframes motif-flutter {
+  0%,100% { transform: translateY(4px) rotate(-18deg) scaleX(.78); }
+  50% { transform: translateY(-8px) rotate(16deg) scaleX(1.08); }
+}
+/* Photo margins are narrower, with photos/text above the ornament layer. */
+.fx-celestial.motifs-photo { --motif-margin: clamp(11px, 3%, 20px); }
+.fx-celestial.motifs-compact { --motif-margin: clamp(12px, 3.5%, 22px); }
+.fx-celestial.motifs-dark { --motif-main: #fff8e3; --motif-gold: #e8cc8d; z-index: 1; }
+.fx-celestial.motifs-dark .motif { opacity: .51; }
+.fx-celestial.motifs-dark .motif-tone-big { opacity: .24; }
+.fx-celestial.motifs-finale { --motif-margin: 14px; }
+.moi_desc3 { position: relative; isolation: isolate; }
+@media (max-width: 480px) {
+  .fx-celestial { --motif-margin: 13px; }
+  .fx-celestial.motifs-photo, .fx-celestial.motifs-compact { --motif-margin: 10px; }
+  .fx-celestial .motif { width: var(--mobile-size); height: var(--mobile-size); }
+  .fx-celestial .motif-tone-big { opacity: .19; }
+  .fx-celestial.motifs-dark { --motif-margin: 10px; }
+}
+.fx-finale-petals { z-index: 1; }
+.fx-finale-petals i {
+  top: auto; bottom: -20px;
+  background: linear-gradient(120deg, var(--c-cream), var(--c-light));
+  border-radius: 80% 0 80% 0;
+  animation: wedding-petal-rise calc(var(--duration) + 5s) linear var(--delay) infinite;
+}
+@keyframes wedding-petal-rise {
+  0% { opacity: 0; transform: translate(0,0) rotate(0); }
+  15%,70% { opacity: .75; }
+  100% { opacity: 0; transform: translate(23px,-95vh) rotate(200deg); }
+}
+
+/* Ambient loops remain continuous while the invitation is open.
+   Pause only when the entire browser tab is hidden. */
+.fx-page-hidden *, .fx-page-hidden *::before, .fx-page-hidden *::after { animation-play-state: paused !important; }
+
+/* Pop-up, hearts and confetti. QR stays perfectly still and scannable. */
+.gift.show .gift_title, .gift.show .gift_to { animation: wedding-rise .5s var(--motion-ease) .1s both; }
+.gift.show .gift_info { animation: wedding-rise .6s var(--motion-ease) .2s both; }
+.fx-confetti { position: fixed; z-index: 9700; width: 9px; height: 13px; border-radius: 2px; pointer-events: none; }
+.fx-confetti.is-heart { width: auto; height: auto; font-size: 18px; line-height: 1; }
+.fx-heart { position: fixed; z-index: 9800; pointer-events: none; text-shadow: 0 2px 6px rgba(0,0,0,.2); line-height: 1; }
+.fx-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9590; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,var(--c-light),var(--c-main),var(--c-gold)); pointer-events: none; }
 html.quylam-locked .fx-progress { opacity: 0; }
 
-/* ---------- Xem ảnh phóng to ---------- */
-.fx-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 9900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 12, 10, 0.88);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s, visibility 0.35s;
-}
+/* Photo lightbox */
+.fx-lightbox { position: fixed; inset: 0; z-index: 9900; display: flex; align-items: center; justify-content: center; background: rgba(15,12,10,.9); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .fx-lightbox.show { opacity: 1; visibility: visible; }
-.fx-lightbox img {
-  max-width: 92vw;
-  max-height: 82vh;
-  border-radius: 18px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-  object-fit: contain;
-}
-.fx-lightbox button {
-  position: absolute;
-  border: 0;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  font-size: 30px;
-  line-height: 1;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.15);
-  cursor: pointer;
-}
+.fx-lightbox img { max-width: 90vw; max-height: 82vh; border-radius: 16px; box-shadow: 0 30px 60px rgba(0,0,0,.5); object-fit: contain; }
+.fx-lightbox button { position: absolute; z-index: 5; box-sizing: border-box; padding: 0; display: grid; place-items: center; touch-action: manipulation; pointer-events: auto; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; width: 44px; height: 44px; font-size: 30px; line-height: 1; color: white; background: rgba(15,12,10,.55); cursor: pointer; }
 .fx-lb-close { top: 14px; right: 14px; }
+.fx-lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .fx-lb-nav.prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .fx-lb-nav.next { right: 10px; top: 50%; transform: translateY(-50%); }
-.fx-lb-count {
-  position: absolute;
-  bottom: 18px;
-  color: #fff;
-  font: 14px "Montserrat", sans-serif;
-  opacity: 0.8;
-}
+.fx-lb-count { position: absolute; bottom: 18px; color: white; font: 14px "Montserrat",sans-serif; }
 html.fx-noscroll { overflow: hidden; }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-fx], [data-fx] > *, [data-fx] .tc_cal_grid > span, [data-fx] .tc_map_frame {
-    opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important;
+@media(max-width: 420px) {
+  .tc_card { padding: 30px 17px 23px; }
+  .tc_card::after { width: 90px; height: 90px; top: -20px; right: -20px; opacity: .44; }
+  .tc_countdown { padding: 20px 9px; }
+  .tc_cd b { font-size: 21px !important; }
+  .tc_family { padding: 20px 9px; }
+  .album_container > img { border-width: 3px; }
+  /* Reserve the bottom-right floating-controls area on phone screens. */
+  .thank_desc { padding: 36px 20px 126px !important; font-size: clamp(25px, 7.3vw, 30px) !important; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .fx-ready [data-fx], [data-fx], [data-fx] > *, .thank_desc, .portrait .gt_img {
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+    animation: none !important; transition: none !important;
   }
-  .quylam-scope .ql_guest, .tc_hero_names span { clip-path: none !important; }
+  .quylam-scope .ql_guest { clip-path: none; }
+  .fx-accents { display: none; }
 }
 
-/* ==========================================================================
-   HOẠ TIẾT TRANG TRÍ NỀN (trăng khuyết, sao, vòng, tim, hoa) — tạo bởi effects.js
-   Nằm dưới chữ (z-index:-1 trong khối isolate) nên không bao giờ che nội dung.
-   ========================================================================== */
-.has-deco { position: relative; isolation: isolate; }
-.album_container.has-deco { padding-top: 12px !important; }
-.deco {
-  position: absolute !important;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 1 !important;
-  transform: none !important;
+/* Bride: falling and rising hearts, not leaf silhouettes. */
+.p-heart-red { color: #d72c49; }
+.p-heart-burgundy { color: #a91c3b; }
+.p-heart-pink { color: #ee8da5; }
+html[data-vitri="nhagai"] .petal {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  animation-name: wedding-heart-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
 }
-.deco i {
-  position: absolute;
+html[data-vitri="nhagai"] .petal::before {
+  content: "\2665";
   display: block;
-  translate: -50% -50%;
-  opacity: 0.55;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 3px #8f0a1425;
 }
-.deco svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.deco .c1 { color: var(--c-light); }
-.deco .c2 { color: var(--c-gold); }
-.deco .big { color: var(--c-light); opacity: 0.28; translate: 0 0; }
-.deco--dark .c1 { color: #fff; opacity: 0.4; }
-.deco--dark .c2 { color: #fff1c9; opacity: 0.55; }
-.deco--dark .big { color: #fff; opacity: 0.22; }
-
-/* chuyển động */
-.d-spin svg { animation: deco-spin var(--d) linear var(--dl, 0s) infinite; }
-.d-spin-r svg { animation: deco-spin var(--d) linear var(--dl, 0s) infinite reverse; }
-.d-float { animation: deco-float var(--d) ease-in-out var(--dl, 0s) infinite; }
-.d-float svg { animation: deco-spin calc(var(--d) * 3) linear infinite; }
-.d-twinkle { animation: deco-twinkle calc(var(--d) * 0.6) ease-in-out var(--dl, 0s) infinite; }
-.d-sway { animation: deco-sway var(--d) ease-in-out var(--dl, 0s) infinite; transform-origin: 50% 10%; }
-@keyframes deco-spin { to { transform: rotate(360deg); } }
-@keyframes deco-float {
-  0%, 100% { transform: translateY(0) ; }
-  50% { transform: translateY(-14px); }
+@keyframes wedding-heart-fall {
+  0% { transform: translate3d(-6px,-5vh,0) rotate(-22deg); }
+  25% { transform: translate3d(21px,25vh,0) rotate(19deg); }
+  50% { transform: translate3d(-15px,55vh,0) rotate(-20deg); }
+  75% { transform: translate3d(23px,85vh,0) rotate(24deg); }
+  100% { transform: translate3d(-8px,115vh,0) rotate(-16deg); }
 }
-@keyframes deco-twinkle {
-  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.15; }
-  50% { transform: scale(1) rotate(45deg); opacity: 0.85; }
+.fx-finale-hearts i { background: none; border-radius: 0; }
+.fx-finale-hearts i::before {
+  content: "\2665"; display: block; color: #ed8097;
+  font: 18px/1 Arial,sans-serif; text-shadow: 0 1px 4px #64112466;
 }
-@keyframes deco-sway {
-  0%, 100% { transform: rotate(-16deg) translateY(0); }
-  50% { transform: rotate(16deg) translateY(-6px); }
-}
-
-/* bỏ chấm tròn ở góc thẻ (thay bằng hoạ tiết) */
-.tc_card::after,
-.tc_card.fx-in::after { display: none !important; }
-
-/* Portrait sequence: reveal, botanical sway and a moving border highlight. */
-.portrait .gt_img { opacity: 1; transform: none; animation: none; }
-[data-fx="portrait"] { opacity: 0; translate: 0 32px; transition: opacity 1.2s var(--ease), translate 1.2s var(--ease); }
-[data-fx="portrait"].fx-in { opacity: 1; translate: 0 0; }
-.portrait--groom[data-fx="portrait"] { transition-delay: .2s; }
-.portrait.fx-in figcaption { animation: portrait-caption 1.2s var(--ease) .25s both; }
-.portrait .gt_img::before { content: ""; position: absolute; inset: 3px; z-index: 2; border: 1px solid var(--c-gold); border-radius: inherit; opacity: .5; pointer-events: none; }
-.portrait .gt_img img { scale: 1; }
-@keyframes portrait-caption { from { opacity: 0; translate: 0 10px; filter: blur(3px); } to { opacity: 1; translate: 0 0; filter: none; } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portrait:hover .gt_img img { transform: scale(1.15); }
-  .portrait:hover .gt_img::after { animation: fx-sweep 1.4s var(--ease); }
-}
+.fx-finale-hearts i:nth-child(3n)::before { color: #ffe3e9; }
+.fx-heart { font-family: Arial,sans-serif; user-select: none; }
+.fx-heart-trail { z-index: 10020; text-shadow: 0 1px 2px #ffffff9c, 0 2px 7px #70482735; }
 @media (prefers-reduced-motion: reduce) {
-  [data-fx="portrait"], .portrait figcaption { opacity: 1; translate: none; }
-  .gt_img img, .tc_hero > img { translate: none; transform: none; }
+  .fx-heart-trail { display: none; }
 }
-
-/* Photographs stay free of decorative layers and reveal masks. */
-.portrait .gt_img::before, .portrait .gt_img::after { content: none; }
-.tc_hero_names span { clip-path: none; animation: none !important; }
-.tc_hero_names i { animation: none; }
-[data-fx="album"], [data-fx="album"].fx-in { clip-path: none; }
+.burst--hearts i { background: none; border-radius: 0; }
+.burst--hearts i::before {
+  content: "\2665";
+  font: 20px/1 Arial,sans-serif;
+  text-shadow: 0 1px 3px #7b0d253a;
+}

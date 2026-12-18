@@ -1,0 +1,257 @@
+/* Botanical stationery: tinted paper, sculpted corners, moving satin light. */
+:root {
+  --page-wash: #e9efde;
+  --paper-base: #f6f8ee;
+  --paper-edge: #dbe6cb;
+  --paper-light: #fcfdf6;
+  --frame-line: #a5b58a;
+  --frame-accent: #66854c;
+  --frame-gold: #bda76f;
+  --frame-glow: #ffffed;
+  --frame-paper:
+    radial-gradient(ellipse at 5% 4%, var(--paper-edge), transparent 48%),
+    radial-gradient(ellipse at 94% 96%, var(--paper-edge), transparent 46%),
+    linear-gradient(150deg, var(--paper-light) 8%, var(--paper-base) 55%, var(--paper-light) 100%);
+}
+html[data-vitri="nhagai"] {
+  --page-wash: #f5e1de;
+  --paper-base: #fdf0eb;
+  --paper-edge: #f2d7d1;
+  --paper-light: #fff8f3;
+  --frame-line: #d29b99;
+  --frame-accent: #ac5358;
+  --frame-gold: #c7a16e;
+  --frame-glow: #fff5e2;
+}
+html { background: var(--page-wash) !important; }
+body, .tc { background: var(--page-wash) !important; }
+.quylam-scope, .quylam-scope .quylam-stage,
+.quylam-scope #SECTION1, .quylam-scope .ladi-section-background,
+.quylam-scope .ladi-container,
+.quylam-scope #IMAGE1 > .ladi-image > .ladi-image-background,
+.quylam-scope #IMAGE8 > .ladi-image > .ladi-image-background {
+  background-color: var(--page-wash) !important;
+}
+.quylam-scope { background: var(--page-wash) !important; }
+.wedding-frame {
+  --frame-radius: 38px;
+  --frame-small-radius: 17px;
+  --frame-inset: 5px;
+  --frame-duration: 6s;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--frame-line) !important;
+  border-radius: var(--frame-radius) var(--frame-small-radius) var(--frame-radius) var(--frame-small-radius) !important;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--c-deep) 10%, transparent),
+    0 2px 7px color-mix(in srgb, var(--c-deep) 7%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--frame-glow) 42%, transparent) !important;
+}
+.frame-trim {
+  position: absolute;
+  inset: var(--frame-inset);
+  z-index: 4;
+  border: 0;
+  border-radius: calc(var(--frame-radius) - var(--frame-inset)) calc(var(--frame-small-radius) - var(--frame-inset))
+    calc(var(--frame-radius) - var(--frame-inset)) calc(var(--frame-small-radius) - var(--frame-inset));
+  pointer-events: none;
+  user-select: none;
+}
+.frame-trim::before, .frame-trim::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+/* Open corner filigree instead of another full rectangular outline. */
+.frame-trim::before {
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--frame-accent);
+  mask:
+    radial-gradient(ellipse at 0 0, #000 16%, transparent 71%) top left / 118px 118px no-repeat,
+    radial-gradient(ellipse at 100% 0, #000 16%, transparent 71%) top right / 77px 77px no-repeat,
+    radial-gradient(ellipse at 0 100%, #000 16%, transparent 71%) bottom left / 77px 77px no-repeat,
+    radial-gradient(ellipse at 100% 100%, #000 16%, transparent 71%) bottom right / 118px 118px no-repeat;
+  animation: frame-corner-breathe var(--frame-duration) ease-in-out infinite;
+}
+@keyframes frame-corner-breathe {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+/* Diffused reflection sweeps the rim without a moving dot. */
+.frame-trim::after {
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(125deg, transparent 28%, var(--frame-gold) 42%,
+    var(--frame-glow) 49%, color-mix(in srgb, var(--frame-accent) 68%, transparent) 53%, transparent 67%);
+  background-size: 270% 270%;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: frame-satin var(--frame-duration) ease-in-out infinite alternate;
+}
+@keyframes frame-satin {
+  from { background-position: 100% 100%; opacity: .48; }
+  to { background-position: 0% 0%; opacity: .94; }
+}
+.wedding-frame:nth-child(even) > .frame-trim::before { animation-delay: -3s; }
+.wedding-frame:nth-child(even) > .frame-trim::after { animation-delay: -4s; }
+/* Existing photo introduction / invitation / family frames retain their
+   artwork; the single shared trim replaces the duplicate old inset lines. */
+.gt_container.wedding-frame { --frame-radius: 38px; }
+.gt_container.wedding-frame::before,
+.tc_card.wedding-frame::before,
+.tc_family.wedding-frame::after,
+.rsvp.wedding-frame::before { display: none; }
+.gt_container.wedding-frame > .frame-trim { z-index: 5; }
+.portrait-story { z-index: 1; }
+
+/* First envelope: separate perimeter outside the scaled artboard. */
+.opening-frame {
+  --frame-radius: 39px; --frame-small-radius: 18px;
+  --frame-inset: 12px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  isolation: auto;
+}
+.opening-frame > .frame-trim {
+  z-index: 100;
+  border: 1px solid var(--frame-line);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--frame-glow) 43%, transparent), 0 9px 25px color-mix(in srgb, var(--c-deep) 10%, transparent);
+}
+html:not(.quylam-locked) .opening-frame > .frame-trim::before,
+html:not(.quylam-locked) .opening-frame > .frame-trim::after { animation-play-state: paused; }
+
+/* Previously unframed hero, map, triptych, album and final photo. */
+.tc_hero.wedding-frame,
+.moi_container.wedding-frame,
+.album_frame.wedding-frame,
+.thank_container.wedding-frame {
+  width: calc(100% - 24px);
+  margin: 20px auto;
+  border-radius: var(--frame-radius);
+  box-shadow: 0 14px 35px var(--c-shadow);
+  overflow: hidden;
+}
+.tc_hero.wedding-frame,
+.tc_map.wedding-frame,
+.moi_container.wedding-frame,
+.album_frame.wedding-frame {
+  background: var(--frame-paper);
+}
+.tc_hero.wedding-frame { padding: 26px 0 18px; }
+.tc_hero.wedding-frame .tc_hero_photo { width: 88%; }
+.tc_hero_names { position: relative; justify-content: center; padding-bottom: 17px; }
+.tc_hero_names::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  translate: -50% 0;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--frame-gold), transparent);
+  transform-origin: center;
+  animation: frame-line-breathe 3s ease-in-out infinite;
+}
+@keyframes frame-line-breathe {
+  0%,100% { transform: scaleX(.58); opacity: .5; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+.tc_card.wedding-frame, .tc_cal.wedding-frame, .tc_countdown.wedding-frame,
+.tc_map.wedding-frame, .tc_family.wedding-frame {
+  margin-inline: 12px !important;
+  border: 1px solid var(--frame-line);
+}
+.tc_cal.wedding-frame { padding: 26px 17px 24px; }
+.tc_countdown.wedding-frame { padding: 26px 13px; }
+.tc_map.wedding-frame {
+  padding: 17px 17px 24px;
+  box-shadow: 0 14px 35px var(--c-shadow);
+  overflow: hidden;
+}
+.tc_map.wedding-frame .tc_map_frame {
+  border: 1px solid var(--c-tint);
+  box-shadow: none !important;
+  border-radius: 18px !important;
+}
+.tc_family.wedding-frame { padding: 25px 17px; }
+.moi_container.wedding-frame { padding: 13px 0 10px; }
+.moi_container.wedding-frame .moi_img { margin: 10px 0 0; padding: 18px 17px; }
+.moi_container.wedding-frame .moi_desc3 { margin: 8px 17px 12px !important; }
+/* The album header and silk are part of the SAME outer frame as all photos. */
+.album_frame.wedding-frame { --frame-duration: 13s; padding-bottom: 14px; }
+.album_frame > .silk--divider { margin-top: 0; }
+.album_frame > .album_header { padding-top: 14px; }
+.album_frame > .album_container { padding: 15px 19px 6px !important; }
+.album_frame .album_header .line { animation: frame-line-breathe 3s ease-in-out infinite; }
+
+/* Light gold is more readable on the darker RSVP and final photograph. */
+.rsvp.wedding-frame, .thank_container.wedding-frame {
+  --frame-line: color-mix(in srgb, var(--paper-edge) 60%, var(--c-main)); --frame-accent: #fff1d5;
+  --frame-gold: #e4c785;
+  --frame-glow: #fff9de;
+  --frame-duration: 9s;
+}
+.rsvp.wedding-frame { --frame-radius: 38px; }
+.thank_container.wedding-frame { --frame-radius: 38px; }
+.thank_container.wedding-frame > .frame-trim { z-index: 3; }
+.gift_box.wedding-frame { --frame-radius: 24px; }
+.gift_box > .frame-trim { z-index: 0; }
+
+@media (max-width: 420px) {
+  .wedding-frame { --frame-radius: 31px; --frame-small-radius: 13px; --frame-inset: 5px; }
+  .gt_container.wedding-frame, .rsvp.wedding-frame,
+  .thank_container.wedding-frame { --frame-radius: 31px; }
+  .tc_hero.wedding-frame, .moi_container.wedding-frame,
+  .album_frame.wedding-frame, .thank_container.wedding-frame { width: calc(100% - 16px); }
+  .tc_card.wedding-frame, .tc_cal.wedding-frame, .tc_countdown.wedding-frame,
+  .tc_map.wedding-frame, .tc_family.wedding-frame { margin-inline: 8px !important; }
+  .tc_hero.wedding-frame { padding: 20px 0 14px; }
+  .tc_map.wedding-frame { padding: 12px 12px 20px; }
+  .tc_family.wedding-frame { padding: 22px 11px; }
+  .tc_cal.wedding-frame { padding: 22px 11px 20px; }
+  .tc_countdown.wedding-frame { padding: 24px 10px; }
+  .moi_container.wedding-frame .moi_img { padding-inline: 10px; }
+  .moi_container.wedding-frame .moi_desc3 { margin-inline: 11px !important; }
+  .album_frame > .album_container { padding: 12px 12px 3px !important; }
+  .opening-frame { --frame-radius: 39px; --frame-small-radius: 18px; --frame-inset: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-trim::before, .frame-trim::after, .tc_hero_names::after,
+  .album_frame .album_header .line { animation: none !important; }
+  .frame-trim::after { display: none; }
+}
+.fx-page-hidden .frame-trim::before, .fx-page-hidden .frame-trim::after {
+  animation-play-state: paused !important;
+}
+
+/* Apply the actual themed wash to each light card, including former white cards. */
+.gt_container.wedding-frame,
+.tc_hero.wedding-frame, .tc_card.wedding-frame,
+.tc_cal.wedding-frame, .tc_countdown.wedding-frame,
+.tc_map.wedding-frame, .tc_family.wedding-frame,
+.moi_container.wedding-frame, .album_frame.wedding-frame,
+.gift_box.wedding-frame {
+  background: var(--frame-paper) !important;
+}
+.moi_container.wedding-frame .moi_desc3 {
+  background: color-mix(in srgb, var(--paper-light) 75%, var(--paper-base)) !important;
+}
+/* Envelope remains an unmodified fixed-size artboard. */
+.opening-frame { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.frame-trim { z-index: 4; }
+.gift_box > .frame-trim { z-index: 0; }
+/* The stage owns the frame, not the clipped 420 x 761.5 artboard.
+   fit() reserves 28px total; the frame adds 12px around the rendered art. */
+.quylam-stage.opening-frame > .frame-trim {
+  z-index: 100;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: calc(420px * var(--quylam-scale) + 12px);
+  height: calc(761.5px * var(--quylam-scale) + 12px);
+  transform: translate(-50%, -50%);
+  border-radius: 38px 17px 38px 17px;
+  box-sizing: border-box;
+}

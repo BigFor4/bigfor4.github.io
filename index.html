@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="./style2.css?v=19.9" />
     <link rel="stylesheet" href="./quylam.css?v=19.9" />
     <link rel="stylesheet" href="./quylam-thiep.css?v=19.9" />
-    <link rel="stylesheet" href="./app.css?v=7" />
-    <link rel="stylesheet" href="./theme.css?v=12" />
-    <link rel="stylesheet" href="./effects.css?v=6" />
+    <link rel="stylesheet" href="./app.css?v=8" />
+    <link rel="stylesheet" href="./theme.css?v=16" />
+    <link rel="stylesheet" href="./effects.css?v=15" />
     <link rel="stylesheet" href="./rsvp.css?v=1" />
+    <link rel="stylesheet" href="./frames.css?v=4" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
       (function () {
@@ -19,7 +20,7 @@
         document.documentElement.setAttribute("data-vitri", /g[aá]i/.test(v) ? "nhagai" : "nhatrai");
       })();
     </script>
-    <script src="js.js?v=20"></script>
+    <script src="js.js?v=21"></script>
     <script src="config.js?v=7"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,7 +82,8 @@
       </g>
     </defs></svg>
 
-    <div class="gt_container">
+    <div class="gt_container wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
       <div class="silk silk--band silk--top" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
       <div class="gt_des font_montserrat">Giới thiệu</div>
       <div class="gt_des2 font_thanh_dam">Chú Rể và Cô Dâu</div>
@@ -107,7 +109,8 @@
 
     <!-- intro QuyLam (bê từ thiepcuoi/QuyLam/index-1.htm) -->
     <div class="quylam-scope ladi-scope">
-      <div class="quylam-stage">
+      <div class="quylam-stage wedding-frame opening-frame">
+        <span class="frame-trim" aria-hidden="true"></span>
         <div class="ladi-wraper">
           <div id="SECTION1" class="ladi-section">
             <div class="ladi-section-background"></div>
@@ -188,7 +191,8 @@
 
     <!-- Thiệp: nội dung đổi theo ?vitri=nhatrai|nhagai (xem config.js) -->
     <section class="tc" id="thiep">
-      <div class="tc_hero">
+      <div class="tc_hero wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
         <div class="tc_hero_photo"><img src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG" alt="Khoảnh khắc bên nhau của Hải Đăng và Vũ Điệp" /></div>
         <div class="tc_hero_names">
           <span data-bind="chuRe"></span>
@@ -197,7 +201,8 @@
         </div>
       </div>
 
-      <div class="tc_card tc_reveal">
+      <div class="tc_card tc_reveal wedding-frame">
+        <span class="frame-trim" aria-hidden="true"></span>
         <p class="tc_caps">Trân trọng kính mời</p>
         <p class="tc_guest" data-bind="khach"></p>
         <div class="tc_dots"></div>
@@ -226,7 +231,8 @@
         <p class="tc_italic">Rất hân hạnh được đón tiếp!</p>
       </div>
 
-      <div class="tc_card tc_reveal">
+      <div class="tc_card tc_reveal wedding-frame">
+        <span class="frame-trim" aria-hidden="true"></span>
         <p class="tc_script tc_title" data-bind="le.ten"></p>
         <p class="tc_caps tc_small">Được tổ chức tại:</p>
         <p class="tc_place" data-bind="noiToChuc"></p>
@@ -245,13 +251,15 @@
       </div>
 
       <!-- Lịch tháng -->
-      <div class="tc_cal tc_reveal">
+      <div class="tc_cal tc_reveal wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
         <p class="tc_script tc_title" data-bind="lich.tieuDe"></p>
         <div class="tc_cal_grid" id="tcCalendar"></div>
       </div>
 
       <!-- Đếm ngược -->
-      <div class="tc_countdown tc_reveal">
+      <div class="tc_countdown tc_reveal wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
         <p class="tc_caps tc_small">Wedding countdown</p>
         <div class="tc_cd" id="tcCountdown">
           <div><b data-cd="d">0</b><small>Ngày</small></div>
@@ -270,7 +278,8 @@
       </div>
 
       <!-- Bản đồ -->
-      <div class="tc_map tc_reveal">
+      <div class="tc_map tc_reveal wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
         <div class="tc_map_frame">
           <iframe
             id="tcMap"
@@ -285,7 +294,8 @@
       </div>
 
       <!-- Hai bên gia đình -->
-      <div class="tc_family tc_reveal">
+      <div class="tc_family tc_reveal wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
         <div class="tc_family_side">
           <p class="tc_family_t" data-bind="giaDinh.nhatrai.tieuDe"></p>
           <p>Ông: <span data-bind="giaDinh.nhatrai.ong"></span></p>
@@ -305,20 +315,21 @@
     </section>
 
     <!-- Mời -->
-    <div class="moi_container">
+    <div class="moi_container wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
       <div class="moi_img">
         <img
-          class="img_small js_l js_left"
+          class="img_small"
           src="./anhchungta/2026_08_01_22_23_14_IMG_3255.JPG"
           alt=""
         />
         <img
-          class="img_big js_center"
+          class="img_big"
           src="./anhchungta/2026_06_06_23_52_25_IMG_2388.JPG"
           alt=""
         />
         <img
-          class="img_small js_r js_right"
+          class="img_small"
           src="./anhchungta/2026_04_30_10_47_53_IMG_2064.JPG"
           alt=""
         />
@@ -334,7 +345,8 @@
     </div>
 
     <!-- confirm -->
-    <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <section class="rsvp wedding-frame" id="rsvp" aria-labelledby="rsvpTitle">
+      <span class="frame-trim" aria-hidden="true"></span>
       <div class="rsvp_ornaments" aria-hidden="true">
         <span class="rsvp_flower rsvp_flower--top"></span>
         <span class="rsvp_flower rsvp_flower--bottom"></span>
@@ -393,7 +405,8 @@
 
     <!-- pop-up -->
     <div class="gift" id="gift" aria-hidden="true">
-      <div class="gift_box" role="dialog" aria-modal="true" aria-label="Gửi quà mừng">
+      <div class="gift_box wedding-frame" role="dialog" aria-modal="true" aria-label="Gửi quà mừng">
+      <span class="frame-trim" aria-hidden="true"></span>
         <button class="gift_close" type="button" aria-label="Đóng">&times;</button>
         <p class="gift_title">Gửi quà mừng</p>
         <p class="gift_to" data-bind="qua.tieuDe"></p>
@@ -409,77 +422,81 @@
     </div>
     <div id="copy-toast">Đã copy!</div>
 
-    <div class="silk silk--band silk--divider" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
-    <div class="album_header">
-      <span>Album ảnh cưới</span>
-      <div class="line"></div>
-    </div>
-    <div class="album_container">
-      <img
-        class="js_album album_left"
-        src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_left"
-        src="./anhchungta/DGL14026.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_left"
-        src="./anhchungta/2026_08_04_14_59_27_IMG_3281.JPG"
-        alt=""
-      />
+    <section class="album_frame wedding-frame" aria-label="Album ảnh cưới">
+      <span class="frame-trim" aria-hidden="true"></span>
+      <div class="silk silk--band silk--divider" aria-hidden="true"><svg viewBox="0 0 1200 210" focusable="false"><use href="#silk-band-art"/></svg></div>
+      <div class="album_header">
+        <span>Album ảnh cưới</span>
+        <div class="line"></div>
+      </div>
+      <div class="album_container">
+        <img
+          class="js_album"
+          src="./anhchungta/2026_07_19_14_38_16_IMG_3095.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/DGL14026.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_08_04_14_59_27_IMG_3281.JPG"
+          alt=""
+        />
 
-      <img
-        class="js_album album_left"
-        src="./anhchungta/2026_05_15_21_42_48_IMG_2189.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_left"
-        src="./anhchungta/2026_07_14_15_34_53_IMG_3001.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_left"
-        src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_07_11_11_06_22_IMG_2788.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_08_04_22_01_49_IMG_3289.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_07_06_20_25_00_IMG_2623.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_05_19_21_42_52_IMG_2220.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_06_06_18_52_31_IMG_2357.JPG"
-        alt=""
-      />
-      <img
-        class="js_album album_right"
-        src="./anhchungta/2026_06_21_15_34_03_IMG_2515.JPG"
-        alt=""
-      />
-    </div>
+        <img
+          class="js_album"
+          src="./anhchungta/2026_05_15_21_42_48_IMG_2189.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_07_14_15_34_53_IMG_3001.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_07_11_11_06_22_IMG_2788.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_08_04_22_01_49_IMG_3289.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_07_06_20_25_00_IMG_2623.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_05_19_21_42_52_IMG_2220.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_06_06_18_52_31_IMG_2357.JPG"
+          alt=""
+        />
+        <img
+          class="js_album"
+          src="./anhchungta/2026_06_21_15_34_03_IMG_2515.JPG"
+          alt=""
+        />
+      </div>
+    </section>
 
     <!-- Thanks -->
-    <div class="thank_container">
+    <div class="thank_container wedding-frame">
+      <span class="frame-trim" aria-hidden="true"></span>
       <div class="thank_desc">
         <img src="./source/thank.svg" alt="" />
         <p>Rất hân hạnh được đón tiếp!</p>
@@ -508,9 +525,9 @@
           if (!t.el) return;
           var w = t.el.clientWidth;
           if (!w) return;
-          var s = w / t.w;
+          var s = (contain ? Math.max(1, w - 28) : w) / t.w;
           if (contain) {
-            var byHeight = t.el.clientHeight / t.h;
+            var byHeight = Math.max(1, t.el.clientHeight - 28) / t.h;
             if (byHeight > 0) s = Math.min(s, byHeight);
           }
           if (s > 0 && s !== t.last) {
@@ -635,5 +652,5 @@
 
 </script>
 <script src="google-data.js?v=2"></script>
-<script src="app.js?v=13"></script>
-<script src="effects.js?v=5"></script>
+<script src="app.js?v=18"></script>
+<script src="effects.js?v=9"></script>
