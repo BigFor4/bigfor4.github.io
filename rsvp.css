@@ -49,24 +49,19 @@ html[data-vitri="nhagai"] .rsvp {
   z-index: 0;
 }
 .rsvp_flower {
-  position: absolute;
-  width: clamp(120px, 29%, 210px);
+  position: relative;
+  display: block;
+  width: min(100%, 142px);
+  justify-self: center;
   aspect-ratio: 1;
   background: center / contain no-repeat;
   filter: drop-shadow(0 7px 9px rgba(30, 20, 10, .16));
   animation: rsvp-sway 8s ease-in-out infinite;
-}
-.rsvp_flower--top {
-  right: -12px;
-  top: -24px;
-  display: none;
-  transform-origin: top right;
+  pointer-events: none;
 }
 .rsvp_flower--bottom {
-  left: 5px;
-  bottom: 0;
   background-image: var(--rsvp-flower-bottom);
-  transform-origin: bottom left;
+  transform-origin: 50% 80%;
   animation-delay: -4s;
 }
 .rsvp_sparkle {
@@ -77,10 +72,10 @@ html[data-vitri="nhagai"] .rsvp {
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   animation: rsvp-twinkle 4s ease-in-out infinite;
 }
-.rsvp_sparkle:nth-of-type(3) { left: 12%; top: 9%; }
-.rsvp_sparkle:nth-of-type(4) { left: 5%; top: 47%; width: 8px; height: 8px; animation-delay: -2s; }
-.rsvp_sparkle:nth-of-type(5) { right: 7%; top: 38%; animation-delay: -1s; }
-.rsvp_sparkle:nth-of-type(6) { right: 13%; bottom: 8%; width: 9px; height: 9px; animation-delay: -3s; }
+.rsvp_sparkle:nth-of-type(1) { left: 12%; top: 9%; }
+.rsvp_sparkle:nth-of-type(2) { left: 5%; top: 47%; width: 8px; height: 8px; animation-delay: -2s; }
+.rsvp_sparkle:nth-of-type(3) { right: 7%; top: 38%; animation-delay: -1s; }
+.rsvp_sparkle:nth-of-type(4) { right: 13%; bottom: 8%; width: 9px; height: 9px; animation-delay: -3s; }
 .rsvp_header, .rsvp_form, .rsvp_footer { position: relative; z-index: 2; }
 .rsvp_header { margin: 0 auto 24px; max-width: 420px; padding: 0 12px; }
 .rsvp_divider {
@@ -272,8 +267,23 @@ html[data-vitri="nhagai"] .rsvp {
 .rsvp_msg.err { background: #fff0ef; border-color: #e6bdba; color: #952b36; }
 .rsvp_msg.err::before { content: "!"; font-weight: 700; }
 .rsvp_msg.is-fresh { animation: rsvp-reveal .5s var(--ease) both; }
-.rsvp_footer { margin: 24px auto 0; }
+.rsvp_footer {
+  /* Equal side tracks keep the gift button on the actual card centerline. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin: 19px auto 0;
+  padding: 6px 4px;
+}
+.rsvp_footer > .rsvp_flower { grid-column: 1; grid-row: 1; }
 .rsvp_gift {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  min-width: 0;
   min-height: 46px;
   padding: 10px 23px;
   border-radius: 999px;
@@ -282,6 +292,50 @@ html[data-vitri="nhagai"] .rsvp {
   color: #fffdf7;
   font: 600 19px/1.4 var(--tc-serif);
   box-shadow: 0 6px 16px rgba(25, 15, 10, .12);
+  white-space: nowrap;
+  animation: rsvp-gift-glow 3.8s ease-in-out infinite;
+}
+.rsvp_footer_charm {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
+  display: block;
+  width: 53px;
+  height: 38px;
+  position: relative;
+  color: var(--rsvp-gold);
+  pointer-events: none;
+  animation: rsvp-charm-float 4.6s ease-in-out infinite;
+}
+.rsvp_footer_charm::before, .rsvp_footer_charm::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 29px;
+  height: 29px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #ffffff24, 0 0 9px #f7dfa32c;
+}
+.rsvp_footer_charm::before { left: 2px; }
+.rsvp_footer_charm::after { right: 2px; }
+.rsvp_footer_charm i {
+  position: absolute;
+  top: -7px;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: rsvp-twinkle 2.2s ease-in-out infinite;
+}
+@keyframes rsvp-charm-float {
+  0%,100% { transform: translateY(3px) rotate(-8deg); opacity: .63; }
+  50% { transform: translateY(-5px) rotate(8deg); opacity: 1; }
+}
+@keyframes rsvp-gift-glow {
+  0%,100% { box-shadow: 0 5px 14px #0002, 0 0 0 0 #f3d9a422; }
+  50% { box-shadow: 0 5px 18px #0003, 0 0 0 5px #f3d9a418, 0 0 19px #f3d9a42e; }
 }
 .rsvp_gift span { display: inline-block; animation: rsvp-gift 4s ease-in-out infinite; }
 .rsvp button:focus-visible, .rsvp_choice input:focus-visible { outline: 2px solid #b98b39; outline-offset: 3px; }
@@ -294,7 +348,7 @@ html[data-vitri="nhagai"] .rsvp {
 .rsvp.fx-in .rsvp_form { animation: rsvp-reveal .8s var(--ease) .12s both; }
 .rsvp.fx-in .rsvp_footer { animation: rsvp-reveal .7s var(--ease) .24s both; }
 @keyframes rsvp-reveal { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
-@keyframes rsvp-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes rsvp-sway { 0%, 100% { transform: translateY(1px) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
 @keyframes rsvp-twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: .9; transform: scale(1.15); } }
 @keyframes rsvp-beat { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.2); } }
 @keyframes rsvp-sheen { 0%, 65% { transform: translateX(-120%); } 95%, 100% { transform: translateX(120%); } }
@@ -304,11 +358,30 @@ html[data-vitri="nhagai"] .rsvp {
   .rsvp { width: calc(100% - 16px); border-radius: 24px; padding: 35px 15px 28px; }
   .rsvp::before { inset: 6px; border-radius: 19px; }
   .rsvp_header { padding: 0 8px; margin-bottom: 20px; }
-  .rsvp_flower--top { width: 116px; right: -35px; top: -18px; opacity: .8; }
-  .rsvp_flower--bottom { width: 88px; left: 4px; bottom: 0; }
+  .rsvp_gift { padding-inline: 16px; font-size: 18px; }
   .rsvp_form { gap: 15px; border-radius: 16px; padding: 16px 14px; }
   .rsvp_field > label { font-size: 12px; }
   .rsvp_form select { flex-basis: 65px; width: 65px; }
+}
+@media (max-width: 460px) {
+  .rsvp_footer { gap: 8px; padding: 4px 0 0; }
+  .rsvp_footer > .rsvp_gift { grid-column: 1 / -1; grid-row: 1; }
+  .rsvp_footer > .rsvp_flower { grid-column: 2; grid-row: 2; width: 116px; }
+  .rsvp_footer_charm { display: none; }
+  .rsvp_footer::before, .rsvp_footer::after {
+    content: "";
+    grid-row: 2;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rsvp-gold), transparent);
+    animation: rsvp-flourish 3.8s ease-in-out infinite;
+  }
+  .rsvp_footer::before { grid-column: 1; }
+  .rsvp_footer::after { grid-column: 3; animation-delay: -1.9s; }
+}
+@keyframes rsvp-flourish {
+  0%,100% { opacity: .3; transform: scaleX(.5); }
+  50% { opacity: .85; transform: scaleX(.95); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rsvp *, .rsvp *::before, .rsvp *::after { animation: none !important; transition: none !important; }
