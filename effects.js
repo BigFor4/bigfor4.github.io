@@ -211,7 +211,7 @@
       blockers.push({ l: r.left - rect.left - pad, r: r.right - rect.left + pad,
         t: r.top - rect.top - pad, b: r.bottom - rect.top + pad });
     }
-    $$(".gt_img, img, iframe, button, a, input, textarea, select, .tc_time, .tc_cd > div, .tc_cal_mark, .tc_cal_main, .rsvp_form, .gift_img, .portrait-floral, .floral-header, .rsvp_flower", group.el)
+    $$(".gt_img, img, iframe, button, a, input, textarea, select, .tc_time, .tc_cd > div, .tc_cal_mark, .tc_cal_main, .rsvp_form, .gift_img, .portrait-floral, .floral-header, .rsvp_flower, .section-flower", group.el)
       .forEach(function (node) { add(node.getBoundingClientRect(), 5); });
     var walk = document.createTreeWalker(group.el, NodeFilter.SHOW_TEXT);
     var text, range = document.createRange();

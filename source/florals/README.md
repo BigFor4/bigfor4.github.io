@@ -32,3 +32,29 @@ specific section; the original rose cutouts now remain on the portraits only.
 The artwork is rendered as transparent backgrounds and keeps the existing
 motion and reduced-motion settings. No shared floral corner is reused across
 these sections.
+
+## Additional artwork for the remaining sections
+
+Two new eight-specimen transparent imagegen sheets and a separate two-bouquet
+opening sheet were split at clear
+transparent seams and trimmed to each specimen's alpha bounds, retaining the
+full stems and petals. These eighteen separate PNGs are never reused between
+sections; the theme selects one palette at a time.
+
+| Asset suffix | Sage / groom | Red / bride | Section |
+| --- | --- | --- | --- |
+| opening-gardenia / opening-amaryllis | Ivory gardenia and fern | Wine-red amaryllis and buds | Outside envelope |
+| hero-calla | White calla lilies | Wine-red calla lilies | Main couple photo |
+| calendar-freesia | Ivory freesia | Red and blush freesia | Calendar heading |
+| countdown-bells | Lily of the valley | Bleeding heart | Countdown footer |
+| map-anemone | Ivory anemone | Red anemone | Location footer |
+| family-tulips | Ivory tulips | Red and pink tulips | Two families |
+| quote-cosmos | White cosmos | Red and pink cosmos | Invitation letter |
+| finale-hellebore | Green hellebore | Wine and pink hellebore | Thank-you |
+| gift-posy | Snowdrops | Miniature carnations | Gift dialog |
+
+`florals.css` paints the new cutouts in the existing frame without increasing
+the frame's height. Translucent artwork sits behind any overlapping text,
+while an independently scaled corner ornament decorates the opening envelope.
+The motif collision detector treats these new ornaments as
+obstacles, just like existing floral assets.

@@ -1,0 +1,185 @@
+/* Unique botanical illustrations are painted inside each existing frame.
+   Their absolute, low stacking layers never enlarge the cards or intercept
+   taps; text and photographs are always painted above the artwork. */
+:root {
+  --flower-opening: url("./source/florals/sage-opening-gardenia.png");
+  --flower-hero: url("./source/florals/sage-hero-calla.png");
+  --flower-calendar: url("./source/florals/sage-calendar-freesia.png");
+  --flower-countdown: url("./source/florals/sage-countdown-bells.png");
+  --flower-map: url("./source/florals/sage-map-anemone.png");
+  --flower-family: url("./source/florals/sage-family-tulips.png");
+  --flower-quote: url("./source/florals/sage-quote-cosmos.png");
+  --flower-finale: url("./source/florals/sage-finale-hellebore.png");
+  --flower-gift: url("./source/florals/sage-gift-posy.png");
+}
+html[data-vitri="nhagai"] {
+  --flower-opening: url("./source/florals/red-opening-amaryllis.png");
+  --flower-hero: url("./source/florals/red-hero-calla.png");
+  --flower-calendar: url("./source/florals/red-calendar-freesia.png");
+  --flower-countdown: url("./source/florals/red-countdown-bells.png");
+  --flower-map: url("./source/florals/red-map-anemone.png");
+  --flower-family: url("./source/florals/red-family-tulips.png");
+  --flower-quote: url("./source/florals/red-quote-cosmos.png");
+  --flower-finale: url("./source/florals/red-finale-hellebore.png");
+  --flower-gift: url("./source/florals/red-gift-posy.png");
+}
+.section-flower {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  background: var(--section-bloom) center / contain no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(43, 33, 16, .12));
+  transform-origin: 50% 80%;
+  animation: section-botanical-sway var(--flower-speed, 5.8s) ease-in-out var(--flower-delay, 0s) infinite;
+}
+@keyframes section-botanical-sway {
+  0%,100% { transform: translateY(2px) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes section-botanical-breathe {
+  0%,100% { transform: translateY(1px) scale(.97); }
+  50% { transform: translateY(-3px) scale(1.035); }
+}
+/* Fixed-scale envelope artboard: the reserved lower corner is below the
+   wedding date, follows the artboard scale, and never intercepts the seal. */
+.quylam-scope .section-flower--opening {
+  --section-bloom: var(--flower-opening);
+  position: absolute;
+  z-index: 8;
+  width: 106px;
+  height: 104px;
+  right: 12px;
+  bottom: 13px;
+  transform-origin: 80% 90%;
+  animation: opening-bloom-appear 1.6s ease .5s both,
+    section-botanical-sway 5.8s ease-in-out 2.1s infinite;
+}
+@keyframes opening-bloom-appear {
+  from { opacity: 0; scale: .88; }
+  to { opacity: 1; scale: 1; }
+}
+html:not(.quylam-locked) .section-flower--opening { animation-play-state: paused; }
+/* Hero: a floral corner inside the existing caption band. */
+.section-flower--hero {
+  --section-bloom: var(--flower-hero);
+  --flower-speed: 6.6s;
+  width: clamp(100px, 25%, 176px);
+  height: clamp(49px, 12vw, 68px);
+  right: 13px;
+  bottom: 7px;
+  opacity: .64;
+}
+/* Calendar: flower beside the title, above the date grid. */
+.calendar-floral-heading {
+  display: flow-root;
+  position: relative;
+}
+.calendar-floral-heading > .tc_title {
+  margin: 0 0 10px !important;
+  font-size: clamp(28px, 7vw, 42px);
+}
+.section-flower--calendar {
+  --section-bloom: var(--flower-calendar);
+  --flower-delay: -2s;
+  --flower-speed: 5.2s;
+  left: 9px;
+  top: -8px;
+  width: clamp(57px, 15%, 100px);
+  height: clamp(53px, 11vw, 72px);
+  opacity: .78;
+}
+/* Countdown: curved sprig in the top corner behind the heading. */
+.section-flower--countdown {
+  --section-bloom: var(--flower-countdown);
+  --flower-speed: 5.4s;
+  --flower-delay: -2.7s;
+  right: 13px;
+  top: 8px;
+  width: clamp(81px, 25%, 158px);
+  height: clamp(44px, 10vw, 60px);
+  opacity: .63;
+  animation-name: section-botanical-breathe;
+}
+/* Map: a compact floral corner next to the address, not the map controls. */
+.map-floral-end {
+  position: absolute;
+  z-index: -1;
+  right: 12px;
+  bottom: 8px;
+  width: clamp(52px, 15%, 94px);
+  height: clamp(49px, 12vw, 70px);
+  pointer-events: none;
+}
+.section-flower--map {
+  --section-bloom: var(--flower-map);
+  --flower-delay: -1.5s;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: auto;
+  opacity: .57;
+}
+/* Family: offset tulips behind the lower corner of the groom's details. */
+.section-flower--family {
+  --section-bloom: var(--flower-family);
+  --flower-speed: 7s;
+  --flower-delay: -3.1s;
+  width: clamp(79px, 23%, 132px);
+  height: clamp(88px, 23vw, 142px);
+  left: 9px;
+  bottom: 9px;
+  opacity: .40;
+}
+/* Quote: translucent cosmos beneath the text at the lower-right corner. */
+.section-flower--quote {
+  --section-bloom: var(--flower-quote);
+  --flower-speed: 6.1s;
+  --flower-delay: -1.9s;
+  width: clamp(95px, 27%, 170px);
+  height: clamp(95px, 23vw, 151px);
+  right: 14px;
+  bottom: 10px;
+  opacity: .38;
+}
+/* Gift: a petite bouquet beside the existing header, no extra modal height. */
+.gift-floral-heading {
+  position: relative;
+}
+.gift-floral-heading > .gift_title {
+  font-size: clamp(30px, 8.8vw, 40px);
+}
+.section-flower--gift {
+  --section-bloom: var(--flower-gift);
+  --flower-speed: 4.9s;
+  left: -4px;
+  top: -8px;
+  width: 54px;
+  height: 50px;
+  opacity: .80;
+}
+.gift:not(.show) .section-flower--gift { animation-play-state: paused; }
+/* Finale: a botanical signature inside the existing dark caption. */
+.section-flower--finale {
+  --section-bloom: var(--flower-finale);
+  --flower-speed: 6.7s;
+  --flower-delay: -4s;
+  width: clamp(100px, 26%, 170px);
+  height: clamp(65px, 15vw, 92px);
+  right: 13px;
+  bottom: 12px;
+  opacity: .62;
+  filter: drop-shadow(0 3px 7px #0006);
+  animation-name: section-botanical-breathe;
+}
+@media (max-width: 420px) {
+  .calendar-floral-heading > .tc_title { font-size: clamp(25px, 7.5vw, 34px); }
+  .section-flower--calendar { left: 0; }
+  .section-flower--countdown { right: 5px; opacity: .52; }
+  .section-flower--gift { width: 43px; height: 43px; }
+  .section-flower--finale { right: 25px; opacity: .68; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-flower { animation: none !important; }
+}

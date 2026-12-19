@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./effects.css?v=26" />
     <link rel="stylesheet" href="./rsvp.css?v=4" />
     <link rel="stylesheet" href="./frames.css?v=5" />
+    <link rel="stylesheet" href="./florals.css?v=4" />
     <script>
       // đặt tông màu trước khi vẽ trang để không bị nháy màu
       (function () {
@@ -170,6 +171,7 @@
                   data-bind="le.amLich"
                 ></p>
               </div>
+              <span class="section-flower section-flower--opening" aria-hidden="true"></span>
             </div>
           </div>
         </div>
@@ -180,6 +182,7 @@
     <section class="tc" id="thiep">
       <div class="tc_hero wedding-frame">
       <span class="frame-trim" aria-hidden="true"></span>
+        <span class="section-flower section-flower--hero" aria-hidden="true"></span>
         <div class="tc_hero_photo"><img src="./anhchungta/2026_07_06_20_25_02_IMG_2624.JPG" alt="Khoảnh khắc bên nhau của Hải Đăng và Vũ Điệp" /></div>
         <div class="tc_hero_names">
           <span data-bind="chuRe"></span>
@@ -241,7 +244,10 @@
       <!-- Lịch tháng -->
       <div class="tc_cal tc_reveal wedding-frame">
       <span class="frame-trim" aria-hidden="true"></span>
-        <p class="tc_script tc_title" data-bind="lich.tieuDe"></p>
+        <div class="calendar-floral-heading">
+          <span class="section-flower section-flower--calendar" aria-hidden="true"></span>
+          <p class="tc_script tc_title" data-bind="lich.tieuDe"></p>
+        </div>
         <div class="tc_cal_grid" id="tcCalendar"></div>
       </div>
 
@@ -263,6 +269,7 @@
             >Chỉ đường</a
           >
         </div>
+        <span class="section-flower section-flower--countdown" aria-hidden="true"></span>
       </div>
 
       <!-- Bản đồ -->
@@ -279,11 +286,13 @@
         </div>
         <p class="tc_caps" data-bind="taiTuGia"></p>
         <p class="tc_addr" data-bind="diaChi"></p>
+        <div class="map-floral-end" aria-hidden="true"><span class="section-flower section-flower--map"></span></div>
       </div>
 
       <!-- Hai bên gia đình -->
       <div class="tc_family tc_reveal wedding-frame">
       <span class="frame-trim" aria-hidden="true"></span>
+        <span class="section-flower section-flower--family" aria-hidden="true"></span>
         <div class="tc_family_side">
           <p class="tc_family_t" data-bind="giaDinh.nhatrai.tieuDe"></p>
           <p>Ông: <span data-bind="giaDinh.nhatrai.ong"></span></p>
@@ -329,6 +338,7 @@
         lại bên nhau. Chúng tôi, bằng cả tấm lòng, xin chân thành mời bạn đến
         chung vui trong ngày lễ trọng đại này. Sự hiện diện của bạn sẽ làm cho
         ngày vui của chúng tôi càng thêm phần ý nghĩa!
+        <span class="section-flower section-flower--quote" aria-hidden="true"></span>
       </div>
     </div>
 
@@ -396,7 +406,10 @@
       <div class="gift_box wedding-frame" role="dialog" aria-modal="true" aria-label="Gửi quà mừng">
       <span class="frame-trim" aria-hidden="true"></span>
         <button class="gift_close" type="button" aria-label="Đóng">&times;</button>
-        <p class="gift_title">Gửi quà mừng</p>
+        <div class="gift-floral-heading">
+          <span class="section-flower section-flower--gift" aria-hidden="true"></span>
+          <p class="gift_title">Gửi quà mừng</p>
+        </div>
         <p class="gift_to" data-bind="qua.tieuDe"></p>
         <div class="gift_img"><img id="giftImg" alt="Mã QR chuyển khoản" /></div>
         <div class="gift_info">
@@ -488,6 +501,7 @@
       <div class="thank_desc">
         <img src="./source/thank.svg" alt="" />
         <p>Rất hân hạnh được đón tiếp!</p>
+        <span class="section-flower section-flower--finale" aria-hidden="true"></span>
       </div>
     </div>
 
@@ -641,4 +655,4 @@
 </script>
 <script src="google-data.js?v=2"></script>
 <script src="app.js?v=19"></script>
-<script src="effects.js?v=13"></script>
+<script src="effects.js?v=14"></script>
